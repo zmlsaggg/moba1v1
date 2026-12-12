@@ -367,13 +367,105 @@ async function syncBrawlStars() {
   console.log(`Brawl Stars: ${mapped.length} brawlers, ${gameItems.filter(x=>x.game==="brawl-stars").length} loadout abilities`);
 }
 
+async function syncArenaOfValor() {
+  const base="https://raw.githubusercontent.com/MLuc24/lien-quan-data/main/data/";
+  const [rows,itemRows,aliases]=await Promise.all([
+    json(base+"heroes.json"),json(base+"items.json"),json(base+"name-aliases.json").catch(()=>({en:{}}))
+  ]);
+  const roleMap={"Sát thủ":"Assassin","Đấu sĩ":"Fighter","Pháp sư":"Mage","Xạ thủ":"Marksman","Trợ thủ":"Support","Đỡ đòn":"Tank"};
+  const mapped=asArray(rows).map(h=>{
+    const skills=asArray(h.skills);
+    const abilityDetails=skills.map((skill,index)=>({
+      id:"aov:"+h.slug+":skill:"+skill.slot,
+      name:skill.name||skill.slotLabel||"Ability "+(index+1),
+      nativeName:skill.name,
+      kind:skill.slot==="passive"?"passive":"active",
+      icon:skill.icon,
+      description:cleanText(skill.description||""),
+      source:"lien-quan-data · Garena / Arena of Valor Wiki"
+    }));
+    const stat=id=>Number(String(asArray(h.stats).find(x=>x.id===id)?.value||"").replace(/[^d.]/g,""))||0;
+    const ranged=/ranged|tầm xa/i.test(String(h.stats?.find?.(x=>x.id==="attackrange")?.value||""))||stat("attackrange")>250;
+    const englishAlias=aliases?.en?.[h.slug];
+    const lore=asArray(h.lore).filter(Boolean).join("\\n\\n");
+    const portrait=h.portrait||h.skins?.[0]?.thumb;
+    return {
+      id:"aov:"+h.slug,name:englishAlias||h.name,nativeName:h.name,game:"aov",gameLabel:"Arena of Valor",
+      title:h.title||h.faction||h.name,image:portrait,battleImage:h.skins?.[0]?.splash||portrait,
+      roles:asArray(h.classes).map(x=>roleMap[x]||x),attackType:ranged?"ranged":"melee",
+      stats:{health:stat("maxhp")||620,attack:stat("attackdamage")||58,armor:stat("armor")||25,speed:stat("movementspeed")||340,range:ranged?480:170,attackRate:1.55},
+      abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
+      source:"lien-quan-data (Garena + Arena of Valor Wiki)",sourceUrl:h.sources?.garena||"https://github.com/MLuc24/lien-quan-data",
+      description:asArray(h.tags).join(" · "),lore,loreSource:lore?"Arena of Valor Wiki · CC BY-SA 3.0":undefined
+    };
+  }).filter(h=>h.id&&h.name);
+  const items=asArray(itemRows).map(item=>({
+    id:"aov:"+item.slug,game:"aov",name:item.name,nativeName:item.name,kind:"item",category:item.group||item.tier||"Equipment",
+    cost:Number(item.gold)||0,icon:item.icon,stats:asArray(item.stats).map(cleanText),
+    description:asArray(item.passives).map(cleanText).join(" "),
+    tags:[item.group,item.tier].filter(Boolean),source:"lien-quan-data · Garena / Arena of Valor Wiki"
+  }));
+  if(mapped.length<90||items.length<50)throw new Error("Arena of Valor snapshot unexpectedly incomplete ("+mapped.length+" heroes, "+items.length+" items).");
+  heroes.push(...mapped);gameItems.push(...items);
+  const url="https://github.com/MLuc24/lien-quan-data";
+  sources.push({id:"aov-data",label:"Arena of Valor · lien-quan-data",status:"weekly snapshot · heroes, skills, skins and English lore",count:mapped.length,url});
+  itemSources.push({game:"aov",label:"Arena of Valor item catalog",count:items.length,url});
+  console.log("Arena of Valor: "+mapped.length+" heroes, "+items.length+" items");
+}
+
+async function syncSmite2() {
+  const base="https://raw.githubusercontent.com/rearview-1/smite-2-calculator-and-optimizer/master/data/";
+  const [godCatalog,itemCatalog]=await Promise.all([json(base+"gods-catalog.json"),json(base+"items-catalog.json")]);
+  const godRows=Object.values(godCatalog||{});
+  const atLevelOne=value=>{
+    const keys=value?.keys||[];
+    return Number(keys.find(x=>Number(x.t)===1)?.v??keys[0]?.v)||0;
+  };
+  const mapped=godRows.map(g=>{
+    const stats=g.stats||{};
+    const abilityDetails=[
+      ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),source:"SMITE 2 data catalog"}]:[]),
+      ...Object.entries(g.abilities||{}).map(([slot,ability])=>({
+        id:"smite2:"+g.god+":"+slot,name:ability.name||slot,kind:"active",
+        description:cleanText(ability.description||""),source:"SMITE 2 data catalog"
+      }))
+    ];
+    const health=atLevelOne(stats.MaxHealth)||650,attack=atLevelOne(stats.InhandPower)||55;
+    const physical=atLevelOne(stats.PhysicalProtection)||20,magical=atLevelOne(stats.MagicalProtection)||20;
+    const speed=atLevelOne(stats.MovementSpeed)||350,attackRate=atLevelOne(stats.BaseAttackSpeed)||1;
+    const ranged=/ranged|hunter|mage/i.test(g.role||"");
+    const damageTypes=Object.values(g.abilities||{}).map(a=>a.damageType).filter(Boolean);
+    const roles=[g.role||"God",...(damageTypes.includes("magical")?["Magical"]:["Physical"])];
+    return {
+      id:"smite2:"+String(g.god||"").toLowerCase().replace(/[^a-z0-9]+/g,"-"),
+      name:g.god,game:"smite2",gameLabel:"SMITE 2",title:g.title||roles[0],
+      roles,attackType:ranged?"ranged":"melee",
+      stats:{health:health,attack:attack,armor:physical+magical,speed:speed,range:ranged?500:175,attackRate:attackRate||1.6},
+      abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
+      source:"SMITE 2 community data catalog",sourceUrl:"https://github.com/rearview-1/smite-2-calculator-and-optimizer"
+    };
+  }).filter(h=>h.name);
+  const items=Object.values(itemCatalog||{}).map(item=>({
+    id:"smite2:"+String(item.internalKey||item.displayName).toLowerCase().replace(/[^a-z0-9]+/g,"-"),
+    game:"smite2",name:item.displayName||item.internalKey,kind:"item",category:item.tier||asArray(item.categories).join(" · ")||"Equipment",
+    cost:Number(item.cost)||0,description:cleanText(item.passive||item.passiveRaw||""),
+    stats:asArray(item.statTags).concat(asArray(item.keywords)),tags:asArray(item.categories),source:"SMITE 2 community item catalog"
+  }));
+  if(mapped.length<60||items.length<180)throw new Error("SMITE 2 snapshot unexpectedly incomplete ("+mapped.length+" gods, "+items.length+" items).");
+  heroes.push(...mapped);gameItems.push(...items);
+  const url="https://github.com/rearview-1/smite-2-calculator-and-optimizer";
+  sources.push({id:"smite2-catalog",label:"SMITE 2 community data catalog",status:"weekly snapshot · god kits and level-one stats",count:mapped.length,url});
+  itemSources.push({game:"smite2",label:"SMITE 2 item catalog",count:items.length,url});
+  console.log("SMITE 2: "+mapped.length+" gods, "+items.length+" items");
+}
+
 async function main() {
   const old=JSON.parse(await readFile(OUTPUT,"utf8").catch(()=>"{\"heroes\":[],\"sources\":[]}"));
   previousHeroLore=new Map((old.heroes||[]).filter(hero=>hero.lore).map(hero=>[hero.id,cleanText(hero.lore)]));
   const oldItems=JSON.parse(await readFile(ITEMS_OUTPUT,"utf8").catch(()=>"{\"items\":[],\"sources\":[]}"));
   hokSkillTranslations=JSON.parse(await readFile(new URL("../data/hok-skill-translation-cache.json",import.meta.url),"utf8").catch(()=>"{}"));
-  const results=await Promise.allSettled([syncDota(),syncLeague(),syncMlbb(),syncHonorOfKings(),syncBrawlStars()]);
-  const failedGames=new Set(results.map((result,index)=>result.status==="rejected"?["dota2","lol","mlbb","hok","brawl-stars"][index]:null).filter(Boolean));
+  const results=await Promise.allSettled([syncDota(),syncLeague(),syncMlbb(),syncHonorOfKings(),syncBrawlStars(),syncSmite2(),syncArenaOfValor()]);
+  const failedGames=new Set(results.map((result,index)=>result.status==="rejected"?["dota2","lol","mlbb","hok","brawl-stars","smite2","aov"][index]:null).filter(Boolean));
   for(const failure of results.filter(r=>r.status==="rejected"))console.warn("Source unavailable; preserving previous data:",failure.reason?.message||failure.reason);
   const oldHeroesById=new Map((old.heroes||[]).map(hero=>[hero.id,hero]));
   const refreshedHeroes=heroes.map(hero=>{
