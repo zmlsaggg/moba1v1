@@ -621,5 +621,8 @@ window.addEventListener("keydown", e => {
   if (e.key.toLowerCase() === "r" && !["INPUT","TEXTAREA"].includes((e.target as HTMLElement).tagName)) resetDuel();
 });
 
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load",()=>navigator.serviceWorker.register("/moba1v1/sw.js").catch(()=>undefined),{once:true});
+}
 renderFilters(); renderGrid(); renderSelection(); resetDuel(); drawArena(); renderItemFilters(); renderHeroDbFilters(); renderItemDatabase(); renderHeroDatabase(); renderRanked(); switchView("ranked");
 $("data-updated").textContent = "DATA UPDATED · " + new Date(data.generatedAt).toLocaleDateString();
