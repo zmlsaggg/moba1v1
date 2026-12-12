@@ -78,7 +78,7 @@ function extractMlbbLore(html) {
   return "";
 }
 const hasCjk = value => /[\u3400-\u9FFF]/u.test(String(value || ""));
-const cleanText = value => String(value ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+const cleanText = value => String(value ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&apos;/g, "'").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16))).replace(/\s+/g, " ").trim();
 
 async function syncDota() {
   const url = "https://api.opendota.com/api/heroStats";
@@ -115,7 +115,7 @@ async function syncDota() {
   heroes.push(...mapped);
   const items = Object.entries(itemConstants || {}).map(([key,item]) => ({
     id:`dota2:${key}`,game:"dota2",name:item.dname||item.name||key.replace(/^item_/,"").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()),
-    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,stats:asArray(item.attrib).map(value=>cleanText(typeof value==="string"?value:value?.header||value?.name||"")).filter(Boolean),
+    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,stats:asArray(item.attrib).map(value=>cleanText(typeof value==="string"?value:[value?.header||value?.name,value?.value||value?.footer].filter(Boolean).join(" "))).filter(Boolean),
     icon:`https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${key.replace(/^item_/,"")}.png`,
     description:cleanText(item.desc||item.notes||""),tags:[item.qual,item.dmg_type].filter(Boolean),source:"OpenDota item constants"
   }));
@@ -180,7 +180,7 @@ async function syncMlbb() {
     id:"mlbb:"+(item.slug||item.id||item.name),game:"mlbb",name:item.name,kind:"item",category:item.category||"Equipment",
     cost:Number(item.price?.gold ?? item.price ?? item.cost ?? item.total_price)||0,
     icon:(item.icon||item.iconUrl||item.image||item.imageUrl)?((item.icon||item.iconUrl||item.image||item.imageUrl).startsWith("http")?(item.icon||item.iconUrl||item.image||item.imageUrl):(item.icon||item.iconUrl||item.image||item.imageUrl).startsWith("//")?"https:"+(item.icon||item.iconUrl||item.image||item.imageUrl):base+(item.icon||item.iconUrl||item.image||item.imageUrl)):undefined,
-    description:cleanText([item.summary,item.bonus,item.passive,item.active].filter(Boolean).join(" · ")),stats:asArray(item.stats).map(value=>cleanText(typeof value==="string"?value:value?.name||value?.value||"")).filter(Boolean),
+    description:cleanText([item.summary,item.bonus,item.passive,item.active].filter(Boolean).join(" · ")),stats:[...asArray(item.stats).map(value=>cleanText(typeof value==="string"?value:value?.name||value?.value||"")),...[item.summary,item.bonus,item.passive,item.active].flatMap(value=>String(value||"").split(/[·;|\n]+/).map(cleanText))].filter(Boolean),
     tags:[item.category].filter(Boolean),source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
   })).filter(item=>item.name);
   if (!items.length) { itemSyncFailures.add("mlbb"); console.warn("MLBB item catalog empty; preserving previous catalog."); }
@@ -300,6 +300,7 @@ async function syncHonorOfKings() {
 
   const translations=await translateHokNames([
     ...details.flatMap(record=>record.skills.map(skill=>skill.nativeName||skill.name)),
+    ...details.map(record=>String(record.lore||"").slice(0,700)),
     ...itemRows.flatMap(item=>[item.item_name||item.name,item.des1,item.des2])
   ]);
   const mapped=details.map(({hero:h,skills,officialUrl,lore})=>{
@@ -309,6 +310,8 @@ async function syncHonorOfKings() {
     const image=h.iconUrl||(id?"https://game.gtimg.cn/images/yxzj/img201606/heroimg/"+id+"/"+id+".jpg":undefined);
     const roleNames={"1":"Fighter","2":"Mage","3":"Tank","4":"Assassin","5":"Marksman","6":"Support"};
     const roles=[h.hero_type,h.new_type].filter(Boolean).map(value=>roleNames[String(value)]||String(value));
+    const loreSnippet=String(lore||"").slice(0,700);
+    const translatedLore=translations[loreSnippet]||hokSkillTranslations[loreSnippet]||"";
     const abilityDetails=skills.map((skill,index)=>{
       const native=skill.nativeName||skill.name;
       const translated=translations[native]||hokSkillTranslations[native];
@@ -318,7 +321,7 @@ async function syncHonorOfKings() {
       attackType:roles.some(role=>["Mage","Marksman","Support"].includes(role))?"ranged":"melee",
       stats:{health:700,attack:58,armor:28,speed:330,range:170,attackRate:1.65},
       abilities:abilityDetails.filter(skill=>skill.kind==="active").map(skill=>skill.name),abilityDetails,
-      source:"Tencent official hero catalog + bulk skill dataset",sourceUrl:officialUrl,description:h.skin_name||"",lore,loreSource:lore?"Tencent official hero story":undefined};
+      source:"Tencent official hero catalog + bulk skill dataset",sourceUrl:officialUrl,description:h.skin_name||"",lore:translatedLore,nativeLore:lore,loreSource:lore?"Tencent official hero story · translated synopsis":undefined};
   });
   heroes.push(...mapped);
   const items=itemRows.map(item=>{
@@ -351,7 +354,7 @@ async function syncBrawlStars() {
     return {id:`brawl-stars:${h.id}`,name:h.name,game:"brawl-stars",gameLabel:"Brawl Stars",title:h.rarity?.name?`${h.rarity.name} · ${className}`:className,
       image,battleImage:"https://cdn.brawlify.com/brawlers/model/"+h.id+".png",roles:[className,h.rarity?.name].filter(Boolean),attackType:ranged||support?"ranged":"melee",
       stats:{health:tank?900:support?650:600,attack:assassin?72:ranged?58:62,armor:tank?38:20,speed:300,range:ranged?500:180,attackRate:1.45},
-      abilities:gadgets.map(x=>x.name).filter(Boolean),abilityDetails,source:"BrawlAPI / Brawlify",sourceUrl:h.link||url,description:h.description||""};
+      abilities:gadgets.map(x=>x.name).filter(Boolean),abilityDetails,source:"BrawlAPI / Brawlify",sourceUrl:h.link||url,description:h.description||"",lore:h.description||"",loreSource:"BrawlAPI / Brawlify brawler bio"};
   });
   heroes.push(...mapped);
   for(const h of rows){
