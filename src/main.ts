@@ -58,7 +58,7 @@ const ctx = canvas.getContext("2d")!;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const portraitCache = new Map<string, HTMLImageElement>();
 function getHeroPortrait(hero: Hero): HTMLImageElement | null {
-  const source = hero.battleImage || hero.image;
+  const source = hero.image;
   if (!source) return null;
   let image = portraitCache.get(source);
   if (!image) {
