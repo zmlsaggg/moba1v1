@@ -39,7 +39,7 @@ jobs:
           cp /tmp/hero-versus-rosters.json data/heroes.json
           cp /tmp/hero-versus-items.json data/game-items.json
           cp /tmp/hero-versus-hok-translations.json data/hok-skill-translation-cache.json
-          if git diff --quiet -- data/heroes.json data/game-items.json; then
+          if git diff --quiet -- data/heroes.json data/game-items.json data/hok-skill-translation-cache.json; then
             echo "Roster data already matches the latest main branch."
             exit 0
           fi
