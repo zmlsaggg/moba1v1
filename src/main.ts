@@ -721,7 +721,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load",()=>navigator.serviceWorker.register("/moba1v1/sw.js").catch(()=>undefined),{once:true});
 }
 $("arena-map-select").innerHTML=ARENA_MAPS.map(map=>`<option value="${map.id}">${map.name}</option>`).join("");
-$("arena-map-select").value=selectedMapId;
+($("arena-map-select") as HTMLSelectElement).value=selectedMapId;
 $("arena-map-select").addEventListener("change",event=>{selectedMapId=(event.target as HTMLSelectElement).value;resetDuel();});
 renderFilters(); renderGrid(); renderSelection(); resetDuel(); drawArena(); renderItemFilters(); renderHeroDbFilters(); renderItemDatabase(); renderHeroDatabase(); renderRanked(); switchView("ranked");
 $("data-updated").textContent = "DATA UPDATED · " + new Date(data.generatedAt).toLocaleDateString();
