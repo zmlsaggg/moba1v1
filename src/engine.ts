@@ -71,7 +71,11 @@ export class Duel{
   ];
   this.log("THE BELL RINGS — FIGHT!","system","system");
   for(const f of this.fighters){
-   for(const passive of passiveAbilities(f.hero).slice(0,2))this.log(f.hero.name+" passive active: "+passive.name,f.side,"passive",undefined,passive.icon);
+   for(const passive of passiveAbilities(f.hero).slice(0,2)){
+    this.log(f.hero.name+" passive active: "+passive.name,f.side,"passive",undefined,passive.icon);
+    const passiveText=(passive.name+" "+(passive.description||"")).toLowerCase();
+    if(/counterspell|anti.magic shell|shield|barrier|absorb/.test(passiveText))this.applyStatus(f,"shield","SHIELDED",5,Math.max(1,f.hero.stats.health*.1),passive.name);
+   }
   }
  }
  private log(text:string,side:BattleEvent["side"],kind:CombatKind,amount?:number,icon?:string,itemId?:string){
