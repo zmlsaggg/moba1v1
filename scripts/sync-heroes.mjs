@@ -110,15 +110,19 @@ async function syncMlbb() {
 async function syncHonorOfKings() {
   const url = "https://pvp.qq.com/web201605/js/herolist.json";
   const rows = await json(url);
+  const names = JSON.parse(await readFile(new URL("../data/hok-name-map.json", import.meta.url), "utf8"));
   const mapped = rows.map(h => {
     const id = Number(h.ename);
+    const nativeName = String(h.cname || "").trim();
+    const romanized = String(h.id_name || "").replace(/[_-]+/g, " ").replace(/\b[a-z]/g, c => c.toUpperCase()).trim();
+    const name = names[String(id)] || romanized || `Hero ${id || ""}`.trim();
     const image = h.iconUrl || (id ? `https://game.gtimg.cn/images/yxzj/img201606/heroimg/${id}/${id}.jpg` : undefined);
     const roleNames = { "1":"Fighter", "2":"Mage", "3":"Tank", "4":"Assassin", "5":"Marksman", "6":"Support" };
     const roles = [h.hero_type, h.new_type].filter(Boolean).map(value => roleNames[String(value)] || String(value));
     const attackType = roles.some(role => ["Mage", "Marksman", "Support"].includes(role)) ? "ranged" : "melee";
     return {
-      id: `hok:${id || encodeURIComponent(h.cname)}`, name: h.cname || String(h.ename),
-      game: "hok", gameLabel: "Honor of Kings", title: h.title || h.cname,
+      id: `hok:${id || encodeURIComponent(nativeName)}`, name, nativeName,
+      game: "hok", gameLabel: "Honor of Kings", title: roles.join(" / ") || "Hero",
       image, roles, attackType,
       stats: { health: 700, attack: 58, armor: 28, speed: 330, range: 170, attackRate: 1.65 },
       abilities: [], source: "Tencent / Honor of Kings official hero catalogue", sourceUrl: url,
