@@ -316,10 +316,10 @@ function renderItemFilters() {
 
 function renderItemDatabase() {
   const filtered=gameItems.filter(item=>(itemGameFilter==="all"||item.game===itemGameFilter)&&(`${item.name} ${item.nativeName||""} ${item.description||""} ${(item.stats||[]).join(" ")} ${(item.tags||[]).join(" ")}`).toLowerCase().includes(itemQuery.toLowerCase()));
+  if(!selectedItemId||!filtered.some(item=>item.id===selectedItemId))selectedItemId=filtered[0]?.id||"";
   $("item-total").textContent=gameItems.length+" ITEMS";
   $("item-grid").innerHTML=filtered.map(item=>`<button class="database-card ${selectedItemId===item.id?"selected":""}" data-item-id="${escapeHtml(item.id)}"><span class="database-card-icon">${item.icon?`<img src="${escapeHtml(item.icon)}" alt="" loading="lazy"/>`:`<b>${escapeHtml(item.name.slice(0,2).toUpperCase())}</b>`}</span><span class="database-card-copy"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.game)} · ${escapeHtml(item.category||item.kind)}</small></span><i>${item.cost?numberFormat(item.cost):item.kind.toUpperCase()}</i></button>`).join("")||`<div class="no-results">No items match this search.</div>`;
   $("item-grid").querySelectorAll<HTMLButtonElement>("[data-item-id]").forEach(button=>button.addEventListener("click",()=>{selectedItemId=button.dataset.itemId!;renderItemDatabase();renderItemDetail();}));
-  if(!selectedItemId||!filtered.some(item=>item.id===selectedItemId))selectedItemId=filtered[0]?.id||"";
   renderItemDetail();
 }
 
@@ -338,10 +338,10 @@ function renderHeroDbFilters() {
 
 function renderHeroDatabase() {
   const filtered=heroes.filter(hero=>(databaseHeroFilter==="all"||hero.game===databaseHeroFilter)&&(`${hero.name} ${hero.nativeName||""} ${hero.title} ${hero.gameLabel} ${hero.roles.join(" ")} ${hero.lore||""} ${hero.description||""}`).toLowerCase().includes(databaseHeroQuery.toLowerCase()));
+  if(!filtered.some(hero=>hero.id===selectedDatabaseHeroId))selectedDatabaseHeroId=filtered[0]?.id||"";
   $("database-hero-total").textContent=heroes.length+" HEROES";
   $("hero-db-grid").innerHTML=filtered.map(hero=>`<button class="database-card hero-database-card ${selectedDatabaseHeroId===hero.id?"selected":""}" data-db-hero="${escapeHtml(hero.id)}"><span class="database-card-icon">${hero.image?`<img src="${escapeHtml(hero.image)}" alt="" loading="lazy"/>`:""}</span><span class="database-card-copy"><b>${escapeHtml(hero.name)}</b><small>${escapeHtml(hero.gameLabel)} · ${escapeHtml(hero.roles.slice(0,2).join(" / ")||hero.title)}</small></span><i>OPEN</i></button>`).join("")||`<div class="no-results">No heroes match this search.</div>`;
   $("hero-db-grid").querySelectorAll<HTMLButtonElement>("[data-db-hero]").forEach(button=>button.addEventListener("click",()=>{selectedDatabaseHeroId=button.dataset.dbHero!;renderHeroDatabase();renderHeroDetail();}));
-  if(!filtered.some(hero=>hero.id===selectedDatabaseHeroId))selectedDatabaseHeroId=filtered[0]?.id||"";
   renderHeroDetail();
 }
 
@@ -357,7 +357,7 @@ function renderHeroDetail() {
 
 function pickHeroForArena(heroId:string) {
   if(heroId===rightId&&activeSide==="left"||heroId===leftId&&activeSide==="right"){const temp=leftId;leftId=rightId;rightId=temp;}
-  else if(activeSide==="left")leftId=heroId;else rightId=heroId;
+  else if(activeSide==="left"){leftId=heroId;activeSide="right";setActiveSide("right");}else{rightId=heroId;activeSide="left";setActiveSide("left");}
   rankedSession=null;rankedChosenHeroId="";rankedOpponentId="";
   resetDuel();renderGrid();renderSelection();switchView("arena");
 }
