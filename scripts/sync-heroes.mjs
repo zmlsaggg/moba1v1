@@ -88,8 +88,11 @@ async function syncDota() {
     description:cleanText(item.desc||item.notes||""),tags:[item.qual,item.dmg_type].filter(Boolean),source:"OpenDota item constants"
   }));
   const feedItems = itemFeed?.result?.data?.itemabilities || itemFeed?.data?.itemabilities || [];
+  if (!items.length) for (const feed of feedItems) items.push({id:`dota2:${String(feed.name||"").replace(/^item_/,"")}`,game:"dota2",name:feed.name_english_loc||feed.name_loc||feed.name,kind:"item",category:Number(feed.neutral_item_tier)>=0?"Neutral":"Equipment",cost:0,icon:`https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${String(feed.name||"").replace(/^item_/,"")}.png`,description:"",source:"Valve Dota item data feed"});
+  if (!items.length) throw new Error("Dota item catalog returned no items; preserving previous item snapshot.");
   const feedByName = new Map(feedItems.map(item=>[item.name, item]));
   for(const item of items){const feed=feedByName.get(`item_${item.id.split(":")[1]}`);if(feed){item.name=feed.name_english_loc||feed.name_loc||item.name;item.neutralTier=Number(feed.neutral_item_tier);}}
+  heroes.push(...mapped);
   gameItems.push(...items);
   sources.push({id:"opendota",label:"OpenDota + Valve Dota data feed",status:"live · abilities and item catalog",count:mapped.length,url});
   itemSources.push({game:"dota2",label:"OpenDota constants + Valve item list",count:items.length,url:"https://www.dota2.com/datafeed/itemlist?language=english"});
@@ -126,6 +129,7 @@ async function syncLeague() {
     cost:Number(item.gold?.total)||0,icon:`https://ddragon.leagueoflegends.com/cdn/${version}/img/item/${id}.png`,
     description:cleanText(item.description),tags:item.tags||[],source:"Riot Data Dragon"
   })).filter(item=>item.cost>0);
+  if (!items.length) throw new Error("Riot item catalog returned no purchasable items; preserving previous item snapshot.");
   gameItems.push(...items);
   sources.push({id:"riot",label:"Riot Data Dragon",status:`live · patch ${version} · champion spell detail`,count:mapped.length,url:base+"champion.json"});
   itemSources.push({game:"lol",label:"Riot Data Dragon item catalog",count:items.length,url:base+"item.json"});
@@ -165,6 +169,7 @@ async function syncMlbb() {
     description:cleanText(item.passive||item.description||item.stats||""),tags:[item.category,item.type].filter(Boolean),
     source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
   })).filter(item=>item.name);
+  if (!items.length) throw new Error("MLBB item catalog returned no items; preserving previous item snapshot.");
   gameItems.push(...items);
   sources.push({id:"mlbbdex",label:"MLBBDex hero profiles",status:"live · detailed skills and profile data",count:mapped.length,url});
   itemSources.push({game:"mlbb",label:"MLBBDex item catalog",count:items.length,url:base+"/api/v1/items"});
@@ -210,6 +215,7 @@ async function syncHonorOfKings() {
   const items=itemRows.map(item=>({id:`hok:${item.item_id||item.id}`,game:"hok",name:item.item_name||item.name,kind:"item",category:item.item_type||"Equipment",
     cost:Number(item.total_price||item.price)||0,icon:`https://game.gtimg.cn/images/yxzj/img201606/itemimg/${item.item_id||item.id}.jpg`,
     description:cleanText(item.des1||item.des2||""),tags:[item.item_type].filter(Boolean),source:"Tencent item catalog"})).filter(item=>item.name);
+  if (!items.length) throw new Error("HoK item catalog returned no items; preserving previous item snapshot.");
   gameItems.push(...items);
   sources.push({id:"hok-tencent",label:"Tencent official hero list + hero detail pages",status:"live · English names and parsed native skill names",count:mapped.length,url});
   itemSources.push({game:"hok",label:"Tencent item catalog",count:items.length,url:itemUrl});
@@ -238,6 +244,7 @@ async function syncBrawlStars() {
     for(const gadget of h.gadgets||[])gameItems.push({id:`brawl-stars:gadget:${gadget.id}`,game:"brawl-stars",name:gadget.name,kind:"gadget",category:"Gadget",icon:gadget.imageUrl,description:cleanText(gadget.description),source:"BrawlAPI / Brawlify"});
     for(const star of h.starPowers||[])gameItems.push({id:`brawl-stars:star-power:${star.id}`,game:"brawl-stars",name:star.name,kind:"star-power",category:"Star Power",icon:star.imageUrl,description:cleanText(star.description),source:"BrawlAPI / Brawlify"});
   }
+  if (!gameItems.some(item=>item.game==="brawl-stars")) throw new Error("BrawlAPI returned no gadgets or Star Powers; preserving previous snapshot.");
   sources.push({id:"brawlapi",label:"BrawlAPI / Brawlify",status:"live · gadgets and star powers included",count:mapped.length,url});
   itemSources.push({game:"brawl-stars",label:"BrawlAPI gadgets and star powers",count:gameItems.filter(x=>x.game==="brawl-stars").length,url});
   console.log(`Brawl Stars: ${mapped.length} brawlers, ${gameItems.filter(x=>x.game==="brawl-stars").length} loadout abilities`);
