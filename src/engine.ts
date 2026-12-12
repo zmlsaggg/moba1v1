@@ -8,7 +8,7 @@ export const ARENA_OBSTACLES:ArenaObstacle[] = [
   {id:"south-crate",x1:.735,x2:.785,d1:.72,d2:.86,kind:"crate"}
 ];
 export interface NavTarget {x:number;depth:number;obstacleId:string}
-export interface Fighter { hero:Hero; hp:number; maxHp:number; x:number; depth:number; navTarget?:NavTarget; side:"left"|"right"; attackCooldown:number; abilityCooldown:number; blockCooldown:number; flash:number; recoil:number; action:"idle"|"walk"|"attack"|"cast"|"block"|"hit"|"victory"; actionTime:number; lastDamage:number; lastBlocked:number; }
+export interface Fighter { hero:Hero; hp:number; maxHp:number; x:number; depth:number; navTarget?:NavTarget; side:"left"|"right"; attackCooldown:number; abilityCooldown:number; blockCooldown:number; flash:number; recoil:number; action:"idle"|"walk"|"attack"|"cast"|"block"|"hit"|"victory"; actionTime:number; lastDamage:number; lastBlocked:number; popupText:string; popupTime:number; popupKind:"hit"|"critical"|"block"|"ability"|"none"; }
 export interface BattleEvent {time:number;text:string;side:"left"|"right"|"system";kind:CombatKind;amount?:number}
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
 const pick=<T,>(items:T[],fallback:T):T=>items.length?items[Math.floor(Math.random()*items.length)]:fallback;
@@ -30,12 +30,12 @@ function chooseDetour(f:Fighter,target:Fighter,o:ArenaObstacle):NavTarget{
 }
 export class Duel {
  fighters:[Fighter,Fighter];events:BattleEvent[]=[];elapsed=0;running=false;finished=false;winner:Fighter|null=null;
- constructor(left:Hero,right:Hero){this.fighters=[{hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.19,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:4,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0},{hero:right,hp:right.stats.health,maxHp:right.stats.health,x:.81,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:6,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0}];this.log("THE BELL RINGS — FIGHT!","system","system");}
+ constructor(left:Hero,right:Hero){this.fighters=[{hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.19,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:4,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none"},{hero:right,hp:right.stats.health,maxHp:right.stats.health,x:.81,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:6,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none"}];this.log("THE BELL RINGS — FIGHT!","system","system");}
  private log(text:string,side:BattleEvent["side"],kind:CombatKind,amount?:number){this.events.unshift({time:this.elapsed,text,side,kind,amount});this.events=this.events.slice(0,12);}
  private damage(attacker:Fighter,target:Fighter,base:number,kind:"hit"|"ability"){
   const raw=base*(.88+Math.random()*.24),critical=kind==="hit"&&Math.random()<.14,amount=Math.max(1,raw*(critical?1.75:1)*100/(100+Math.max(0,target.hero.stats.armor)*.8));
-  if(target.blockCooldown<=0&&Math.random()<.19){const blocked=Math.round(amount*.72),dealt=amount-blocked;target.lastBlocked=blocked;target.blockCooldown=2.2;target.action="block";target.actionTime=.42;target.hp=Math.max(0,target.hp-dealt);if(dealt>0)target.lastDamage=dealt;this.log(target.hero.name+" PERFECT GUARD · "+blocked+" damage blocked",target.side,"block",blocked);return;}
-  target.hp=Math.max(0,target.hp-amount);target.lastDamage=Math.round(amount);target.flash=.28;target.recoil=.035;target.action="hit";target.actionTime=.24;
+  if(target.blockCooldown<=0&&Math.random()<.19){const blocked=Math.round(amount*.72),dealt=amount-blocked;target.lastBlocked=blocked;target.popupText="BLOCK";target.popupTime=.82;target.popupKind="block";target.blockCooldown=2.2;target.action="block";target.actionTime=.42;target.hp=Math.max(0,target.hp-dealt);if(dealt>0)target.lastDamage=dealt;this.log(target.hero.name+" PERFECT GUARD · "+blocked+" damage blocked",target.side,"block",blocked);return;}
+  target.hp=Math.max(0,target.hp-amount);target.lastDamage=Math.round(amount);target.popupText=(critical?"CRIT ":"")+("-"+Math.round(amount));target.popupTime=.88;target.popupKind=critical?"critical":kind;target.flash=.28;target.recoil=.035;target.action="hit";target.actionTime=.24;
   if(critical)this.log("CRITICAL! "+attacker.hero.name+" lands "+Math.round(amount)+" damage",attacker.side,"critical",Math.round(amount));else this.log(attacker.hero.name+" hits "+target.hero.name+" · "+Math.round(amount)+" damage",attacker.side,kind,Math.round(amount));
  }
  private move(f:Fighter,target:Fighter,dt:number,speed:number){
@@ -49,7 +49,7 @@ export class Duel {
  step(dt:number){
   if(!this.running||this.finished)return;this.elapsed+=dt;const [a,b]=this.fighters;
   for(let i=0;i<2;i++){
-   const f=this.fighters[i],target=this.fighters[1-i];f.attackCooldown-=dt;f.abilityCooldown-=dt;f.blockCooldown-=dt;f.flash=Math.max(0,f.flash-dt);f.recoil=Math.max(0,f.recoil-dt*.12);f.actionTime=Math.max(0,f.actionTime-dt);
+   const f=this.fighters[i],target=this.fighters[1-i];f.attackCooldown-=dt;f.abilityCooldown-=dt;f.blockCooldown-=dt;f.flash=Math.max(0,f.flash-dt);f.recoil=Math.max(0,f.recoil-dt*.12);f.popupTime=Math.max(0,f.popupTime-dt);f.actionTime=Math.max(0,f.actionTime-dt);
    if(f.actionTime===0&&["attack","cast","block","hit"].includes(f.action))f.action="idle";
    let distance=metric(f.x,f.depth,target.x,target.depth);const reach=f.hero.attackType==="melee"?.115:.245;
    if(distance>reach){this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35));if(f.action==="idle")f.action="walk";}
@@ -57,7 +57,7 @@ export class Duel {
    distance=metric(f.x,f.depth,target.x,target.depth);
    if(f.attackCooldown<=0&&distance<=reach+.025&&target.hp>0){f.action="attack";f.actionTime=.28;this.damage(f,target,f.hero.stats.attack*(.72+Math.random()*.2),"hit");f.attackCooldown=clamp(f.hero.stats.attackRate,.62,1.8);}
    const abilityReach=f.hero.attackType==="melee"?.29:.43;
-   if(f.abilityCooldown<=0&&distance<=abilityReach&&target.hp>0){const ability=String(pick(f.hero.abilities,"Signature move"));const dx=target.x-f.x;f.x=clamp(f.x+Math.sign(dx)*.025,.07,.93);f.action="cast";f.actionTime=.55;this.damage(f,target,f.hero.stats.attack*(1.35+Math.random()*.55),"ability");f.abilityCooldown=7+Math.random()*2.5;this.log(f.hero.name+" casts "+ability.toUpperCase(),f.side,"ability");}
+   if(f.abilityCooldown<=0&&distance<=abilityReach&&target.hp>0){const ability=String(pick(f.hero.abilities,"Signature move"));const dx=target.x-f.x;f.x=clamp(f.x+Math.sign(dx)*.025,.07,.93);f.action="cast";f.actionTime=.55;f.popupText=ability.toUpperCase().slice(0,16);f.popupTime=.72;f.popupKind="ability";this.damage(f,target,f.hero.stats.attack*(1.35+Math.random()*.55),"ability");f.abilityCooldown=7+Math.random()*2.5;this.log(f.hero.name+" casts "+ability.toUpperCase(),f.side,"ability");}
   }
   if(a.hp<=0||b.hp<=0){this.finished=true;this.running=false;this.winner=a.hp>b.hp?a:b;this.winner.action="victory";this.log(this.winner.hero.name+" TAKES THE WIN!","system","system");}
   else if(this.elapsed>=90){this.finished=true;this.running=false;this.winner=a.hp/a.maxHp>=b.hp/b.maxHp?a:b;this.winner.action="victory";this.log("TIME — "+this.winner.hero.name+" wins on remaining health.","system","system");}
