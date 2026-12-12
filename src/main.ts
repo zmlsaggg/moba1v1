@@ -309,7 +309,7 @@ function drawArena() {
 }
 
 function showSources() {
-  $("source-list").innerHTML = data.sources.map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>${escapeHtml(s.status)}</small></div><span>${s.count} HEROES</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + `<div class="source-row planned"><div><b>Community JSON import</b><small>Local custom roster · works now</small></div><span>READY</span><span>＋</span></div>`;
+  $("source-list").innerHTML = data.sources.map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>${escapeHtml(s.status)}</small></div><span>${s.count} HEROES</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + (itemData.sources || []).map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>Match items and loadout data</small></div><span>${s.count} ITEMS</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + `<div class="source-row planned"><div><b>Community JSON import</b><small>Local custom roster · works now</small></div><span>READY</span><span>＋</span></div>`;
   ($("sources-dialog") as HTMLDialogElement).showModal();
 }
 
@@ -327,6 +327,7 @@ $("hero-import").addEventListener("change", async e => {
     const valid = incoming.filter(h => h && typeof h.id==="string" && typeof h.name==="string" && h.stats && Number(h.stats.health)>0 && Number(h.stats.attack)>0);
     if (!valid.length) throw new Error("No valid heroes found. Expected a hero object or { heroes: [...] }.");
     for(const h of valid){h.game ??= "custom";h.gameLabel ??= "Custom";h.title ??= h.name;h.roles ??= ["Custom"];h.attackType ??= "melee";h.abilities ??= [];h.source ??= "User import";h.sourceUrl ??= "local JSON";h.stats.armor ??= 0;h.stats.speed ??= 300;h.stats.range ??= 150;h.stats.attackRate ??= 1.5;}
+    for (const h of valid) { h.abilityDetails ??= []; }
     heroes = [...heroes.filter(h=>!valid.some(n=>n.id===h.id)),...valid];
     gameFilter = "all"; renderFilters(); renderGrid(); renderSelection();
     alert(`Imported ${valid.length} hero(es).`);
