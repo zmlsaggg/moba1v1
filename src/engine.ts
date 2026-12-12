@@ -109,7 +109,7 @@ export class Duel{
   if(f.hero.game!=="brawl-stars"||f.gadgetCount>=2||this.elapsed<15||this.elapsed-f.lastGadgetAt<20)return;
   const gadget=(f.hero.abilityDetails||[]).filter(a=>a.kind==="gadget");
   if(!gadget.length)return;
-  const selected=gadget[f.gadgetCount%gadget.length];f.gadgetCount++;f.lastGadgetAt=this.elapsed;
+  const selected=gadget[f.gadgetCount%gadget.length];f.gadgetCount++;f.abilityIndex=f.gadgetCount;f.lastGadgetAt=this.elapsed;
   f.action="cast";f.actionTime=.42;f.popupText=selected.name.toUpperCase().slice(0,16);f.popupTime=.85;f.popupKind="ability";
   this.log(f.hero.name+" activates gadget: "+selected.name,f.side,"gadget",undefined,selected.icon);
  }
