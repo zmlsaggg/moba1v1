@@ -55,6 +55,7 @@ export interface Hero {
   updatedAt?: string;
   description?: string;
   lore?: string;
+  nativeLore?: string;
   loreSource?: string;
 }
 
