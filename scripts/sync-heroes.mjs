@@ -415,14 +415,26 @@ async function syncArenaOfValor() {
 
 async function syncSmite2() {
   const base="https://raw.githubusercontent.com/rearview-1/smite-2-calculator-and-optimizer/master/data/";
-  const [godCatalog,itemCatalog]=await Promise.all([json(base+"gods-catalog.json"),json(base+"items-catalog.json")]);
+  const [godCatalog,itemCatalog,wikiHtml]=await Promise.all([
+    json(base+"gods-catalog.json"),json(base+"items-catalog.json"),
+    text("https://wiki.smite2.com/w/List_of_gods").catch(()=> "")
+  ]);
+  const wikiMeta=new Map();
+  for(const row of wikiHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)){
+    const cells=[...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(match=>match[1]);
+    if(cells.length<4)continue;
+    const name=cleanText(cells[0]);
+    if(!name||name.toLowerCase()==="god")continue;
+    const image=cells[0].match(/<img[^>]+src=["']([^"']+)["']/i)?.[1];
+    wikiMeta.set(name.toLowerCase(),{pantheon:cleanText(cells[1]),attackType:cleanText(cells[2]),role:cleanText(cells[3]),image:absoluteAsset("https://wiki.smite2.com",image)});
+  }
   const godRows=Object.values(godCatalog||{});
   const atLevelOne=value=>{
     const keys=value?.keys||[];
     return Number(keys.find(x=>Number(x.t)===1)?.v??keys[0]?.v)||0;
   };
   const mapped=godRows.map(g=>{
-    const stats=g.stats||{};
+    const stats=g.stats||{},meta=wikiMeta.get(String(g.god||"").toLowerCase())||{};
     const abilityDetails=[
       ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),source:"SMITE 2 data catalog"}]:[]),
       ...Object.entries(g.abilities||{}).map(([slot,ability])=>({
@@ -433,16 +445,16 @@ async function syncSmite2() {
     const health=atLevelOne(stats.MaxHealth)||650,attack=atLevelOne(stats.InhandPower)||55;
     const physical=atLevelOne(stats.PhysicalProtection)||20,magical=atLevelOne(stats.MagicalProtection)||20;
     const speed=atLevelOne(stats.MovementSpeed)||350,attackRate=atLevelOne(stats.BaseAttackSpeed)||1;
-    const ranged=/ranged|hunter|mage/i.test(g.role||"");
+    const ranged=/ranged/i.test(meta.attackType||"");
     const damageTypes=Object.values(g.abilities||{}).map(a=>a.damageType).filter(Boolean);
-    const roles=[g.role||"God",...(damageTypes.includes("magical")?["Magical"]:["Physical"])];
+    const roles=[meta.role||"God",meta.pantheon||"Mythology",...(damageTypes.includes("magical")?["Magical"]:["Physical"])];
     return {
       id:"smite2:"+String(g.god||"").toLowerCase().replace(/[^a-z0-9]+/g,"-"),
       name:g.god,game:"smite2",gameLabel:"SMITE 2",title:g.title||roles[0],
       roles,attackType:ranged?"ranged":"melee",
       stats:{health:health,attack:attack,armor:physical+magical,speed:speed,range:ranged?500:175,attackRate:attackRate||1.6},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
-      source:"SMITE 2 community data catalog",sourceUrl:"https://github.com/rearview-1/smite-2-calculator-and-optimizer"
+      source:"SMITE 2 community data catalog + SMITE 2 Wiki",sourceUrl:"https://wiki.smite2.com/w/"+encodeURIComponent(g.god||"")
     };
   }).filter(h=>h.name);
   const items=Object.values(itemCatalog||{}).map(item=>({
