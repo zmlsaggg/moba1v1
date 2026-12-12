@@ -52,15 +52,40 @@ async function mapLimit(items, limit, mapper) {
 }
 
 const asArray = value => Array.isArray(value) ? value : [];
+const absoluteAsset = (base, value) => !value ? undefined : String(value).startsWith("http") ? String(value) : String(value).startsWith("//") ? "https:" + String(value) : base + String(value);
+function extractTencentLore(html) {
+  const plain = cleanText(String(html || "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " "));
+  const headings = [...plain.matchAll(/英雄故事/gu)].map(match => match.index ?? -1).filter(index => index >= 0);
+  for (const index of headings.reverse()) {
+    const end = plain.indexOf("历史上的TA", index + 4);
+    if (end < 0) continue;
+    const story = cleanText(plain.slice(index + 4, end));
+    if (story.length > 100) return story.slice(0, 3600);
+  }
+  return "";
+}
+function extractMlbbLore(html) {
+  const plain = cleanText(String(html || "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " "));
+  const headings = [...plain.matchAll(/Lore/gi)].map(match => match.index ?? -1).filter(index => index >= 0);
+  for (const index of headings.reverse()) {
+    const storyIndex = plain.indexOf("Story", index + 4);
+    if (storyIndex < 0 || storyIndex - index > 90) continue;
+    const end = plain.indexOf("Skills", storyIndex + 5);
+    const story = cleanText(plain.slice(storyIndex + 5, end > storyIndex ? end : storyIndex + 2600));
+    if (story.length > 100) return story.slice(0, 4200);
+  }
+  return "";
+}
 const hasCjk = value => /[\u3400-\u9FFF]/u.test(String(value || ""));
 const cleanText = value => String(value ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 
 async function syncDota() {
   const url = "https://api.opendota.com/api/heroStats";
-  const [rows, heroAbilities, abilityConstants, itemConstants, itemFeed] = await Promise.all([
+  const [rows, heroAbilities, abilityConstants, heroLore, itemConstants, itemFeed] = await Promise.all([
     json(url),
     json("https://api.opendota.com/api/constants/hero_abilities").catch(() => ({})),
     json("https://api.opendota.com/api/constants/abilities").catch(() => ({})),
+    json("https://api.opendota.com/api/constants/hero_lore").catch(() => ({})),
     json("https://api.opendota.com/api/constants/items").catch(() => ({})),
     json("https://www.dota2.com/datafeed/itemlist?language=english").catch(() => null)
   ]);
@@ -75,7 +100,7 @@ async function syncDota() {
       return { id:key, name, kind:(/PASSIVE/i.test(String(meta.behavior||""))||/passive/i.test(cleanText(meta.desc||""))?"passive":"active"), icon: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${key}.png`, description:cleanText(meta.desc || meta.dname || ""), cooldown:Number(String(meta.cd || "").split(" ")[0]) || undefined, source:"OpenDota constants" };
     });
     return {
-      id: `dota2:${short}`, name: h.localized_name || h.name,
+      id: `dota2:${short}`, name: h.localized_name || h.name, lore:typeof heroLore[short]==="string"?heroLore[short]:heroLore[short]?.bio_loc||heroLore[short]?.lore||"", loreSource:"OpenDota hero_lore constants",
       game:"dota2",gameLabel:"Dota 2",title:h.localized_name||h.name,
       image:h.img? `https://cdn.cloudflare.steamstatic.com${h.img.split("?")[0]}`:undefined,
       battleImage:undefined,
@@ -89,7 +114,7 @@ async function syncDota() {
   heroes.push(...mapped);
   const items = Object.entries(itemConstants || {}).map(([key,item]) => ({
     id:`dota2:${key}`,game:"dota2",name:item.dname||item.name||key.replace(/^item_/,"").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()),
-    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,
+    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,stats:asArray(item.attrib).map(value=>cleanText(typeof value==="string"?value:value?.header||value?.name||"")).filter(Boolean),
     icon:`https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${key.replace(/^item_/,"")}.png`,
     description:cleanText(item.desc||item.notes||""),tags:[item.qual,item.dmg_type].filter(Boolean),source:"OpenDota item constants"
   }));
