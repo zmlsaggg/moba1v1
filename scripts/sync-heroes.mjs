@@ -422,8 +422,8 @@ async function syncSmite2() {
   ]);
   const smiteImages=new Map();
   for(const file of Object.values(artworkPayload?.query?.pages||{})){
-    const filename=String(file.title||"").replace(/^File:/i,"").replace(/\\.[^.]+$/,"");
-    const match=filename.match(/^T\\s*(.+?)S2\\s+Default$/i);
+    const filename=String(file.title||"").replace(/^File:/i,"").replace(/\.[^.]+$/,"");
+    const match=filename.match(/^T\s*(.+?)S2\s+Default$/i);
     const image=file.imageinfo?.[0]?.thumburl||file.imageinfo?.[0]?.url;
     if(match&&image)smiteImages.set(match[1].toLowerCase().replace(/[^a-z0-9]/g,""),image);
   }
