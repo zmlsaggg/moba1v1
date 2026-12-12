@@ -46,7 +46,7 @@ app.innerHTML = `
     <section class="stat-section"><div class="section-head"><div><span class="eyebrow">03 / MATCHUP INTEL</span><h2>THE NUMBERS</h2></div><span class="muted">CROSS-GAME COMBAT PROFILE</span></div><div class="compare-grid" id="compare-grid"></div></section>
     <footer><span>HERO VERSUS <b>© 2026</b></span><span>FAN-MADE CROSSOVER EXPERIMENT · NOT AFFILIATED WITH GAME PUBLISHERS</span><span id="data-updated">DATA SNAPSHOT</span></footer>
   </main>
-  <dialog id="sources-dialog"><div class="dialog-head"><div><span class="eyebrow">ROSTER PIPELINE</span><h2>DATA SOURCES</h2></div><button id="dialog-close">✕</button></div><div id="source-list"></div><p class="dialog-note">Rosters are imported from public data endpoints. Character artwork and trademarks belong to their respective publishers. Brawl Stars, MLBB and Honor of Kings adapters are planned; no live feed is claimed until a supported source is connected.</p><a class="source-link" href="https://github.com/zmlsaggg/mobaherocomp" target="_blank" rel="noreferrer">VIEW SOURCE CODE ↗</a></dialog>
+  <dialog id="sources-dialog"><div class="dialog-head"><div><span class="eyebrow">ROSTER PIPELINE</span><h2>DATA SOURCES</h2></div><button id="dialog-close">✕</button></div><div id="source-list"></div><p class="dialog-note">Rosters and portraits sync from the listed public sources. Character artwork and trademarks belong to their respective publishers.</p><a class="source-link" href="https://github.com/zmlsaggg/mobaherocomp" target="_blank" rel="noreferrer">VIEW SOURCE CODE ↗</a></dialog>
 `;
 
 const grid = document.querySelector<HTMLDivElement>("#hero-grid")!;
