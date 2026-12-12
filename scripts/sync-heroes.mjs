@@ -418,7 +418,7 @@ async function syncSmite2() {
   const [godCatalog,itemCatalog,wikiHtml,artworkPayload]=await Promise.all([
     json(base+"gods-catalog.json"),json(base+"items-catalog.json"),
     text("https://wiki.smite2.com/w/List_of_gods").catch(()=> ""),
-    json("https://smite.fandom.com/api.php?action=query&generator=categorymembers&gcmtitle=Category%3AGod_skin_artwork_%28SMITE_2%29&gcmtype=file&gcmlimit=max&prop=imageinfo&iiprop=url&iiurlwidth=360&format=json").catch(()=>null)
+    Promise.resolve(null)
   ]);
   const smiteImages=new Map();
   for(const file of Object.values(artworkPayload?.query?.pages||{})){
@@ -436,6 +436,10 @@ async function syncSmite2() {
     const image=cells[0].match(/<img[^>]+src=["']([^"']+)["']/i)?.[1];
     wikiMeta.set(name.toLowerCase(),{pantheon:cleanText(cells[1]),attackType:cleanText(cells[2]),role:cleanText(cells[3]),image:absoluteAsset("https://wiki.smite2.com",image)});
   }
+  const smiteArt={
+    achilles:"T AchillesS2 Default.png",agni:"T AgniS2 Default.png",amaterasu:"T AmaterasuS2 Default.png",aphrodite:"T AphroditeS2 Default.png",artemis:"T ArtemisS2 Default.png",awilix:"T AwilixS2 Default.png",baronsamedi:"T BaronSamediS2 Default.png",cabrakan:"T CabrakanS2 Default.png",cerberus:"T CerberusS2 Default.png",danzaburou:"T DanzaburouS2 Default.png",geb:"T GebS2 Default.png",guanyu:"T GuanYuS2 Default.png",hercules:"T HerculesS2 Default.png",huamulan:"T HuaMulanS2 Default.png",izanami:"T IzanamiS2 Default.png",kali:"T KaliS2 Default.png",khepri:"T KhepriS2 Default.png",medusa:"T MedusaS2 Default.png",merlin:"T MerlinS2 Default.png",nemesis:"T NemesisS2 Default.png",nuwa:"T NuWaS2 Default.png",pele:"T PeleS2 Default.png",poseidon:"T PoseidonS2 Default.png",rama:"T RamaS2 Default.png",ra:"T RaS2 Default.png",sobek:"T SobekS2 Default.png",susano:"T SusanoS2 Default.png",thor:"T ThorS2 Default.png",ullr:"T UllrS2 Default.png",yemoja:"T YemojaS2 Default.png",
+    anhur:"SkinArt AnhurS2 Default.jpg",anubis:"SkinArt AnubisS2 Default.jpg",ares:"SkinArt AresS2 Default.jpg",athena:"SkinArt AthenaS2 Default.jpg",bacchus:"SkinArt BacchusS2 Default.jpg",bellona:"SkinArt BellonaS2 Default.jpg",cernunnos:"SkinArt CernunnosS2 Default.jpg",chaac:"SkinArt ChaacS2 Default.jpg",cupid:"SkinArt CupidS2 Default.png",fenrir:"SkinArt FenrirS2 Default.jpg",hades:"SkinArt HadesS2 Default.jpg",hunbatz:"SkinArt HunBatzS2 Default.png",jingwei:"SkinArt Jing WeiS2 Default.jpg",kukulkan:"SkinArt KukulkanS2 Default.jpg",loki:"SkinArt LokiS2 Default.jpg",neith:"SkinArt NeithS2 Default.jpg",odin:"SkinArt OdinS2 Default.jpg",sol:"SkinArt SolS2 Default.jpg",thanatos:"SkinArt ThanatosS2 Default.jpg",themorrigan:"SkinArt The MorriganS2 Default.jpg",vulcan:"SkinArt VulcanS2 Default.png",ymir:"SkinArt YmirS2 Default.jpg",zeus:"SkinArt ZeusS2 Default.jpg"
+  };
   const godRows=Object.values(godCatalog||{});
   const atLevelOne=value=>{
     const keys=value?.keys||[];
@@ -443,7 +447,7 @@ async function syncSmite2() {
   };
   const mapped=godRows.map(g=>{
     const stats=g.stats||{},meta=wikiMeta.get(String(g.god||"").toLowerCase())||{};
-    const portrait=meta.image||smiteImages.get(String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,""));
+    const godKey=String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,"");\n    const portrait=meta.image||smiteImages.get(godKey)||(smiteArt[godKey]?"https://smite.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(smiteArt[godKey]):undefined);
     const abilityDetails=[
       ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),source:"SMITE 2 data catalog"}]:[]),
       ...Object.entries(g.abilities||{}).map(([slot,ability])=>({
