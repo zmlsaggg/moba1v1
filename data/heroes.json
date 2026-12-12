@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T21:07:32.918Z",
+  "generatedAt": "2026-12-12T21:08:17.850Z",
   "sources": [
     {
       "id": "brawlapi",
@@ -40587,8 +40587,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Achilles",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20AchillesS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20AchillesS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Achilles%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Achilles%28S2%29_Default.png"
     },
     {
       "id": "smite2:agni",
@@ -40656,8 +40656,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Agni",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20AgniS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20AgniS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Agni%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Agni%28S2%29_Default.png"
     },
     {
       "id": "smite2:aladdin",
@@ -40724,7 +40724,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Aladdin",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Aladdin%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Aladdin%28S2%29_Default.png"
     },
     {
       "id": "smite2:amaterasu",
@@ -40792,8 +40794,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Amaterasu",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20AmaterasuS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20AmaterasuS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Amaterasu%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Amaterasu%28S2%29_Default.png"
     },
     {
       "id": "smite2:anhur",
@@ -40854,8 +40856,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Anhur",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20AnhurS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20AnhurS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Anhur%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Anhur%28S2%29_Default.png"
     },
     {
       "id": "smite2:anubis",
@@ -40923,8 +40925,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Anubis",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20AnubisS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20AnubisS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Anubis%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Anubis%28S2%29_Default.png"
     },
     {
       "id": "smite2:aphrodite",
@@ -40992,8 +40994,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Aphrodite",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20AphroditeS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20AphroditeS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Aphrodite%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Aphrodite%28S2%29_Default.png"
     },
     {
       "id": "smite2:apollo",
@@ -41060,7 +41062,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Apollo",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Apollo%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Apollo%28S2%29_Default.png"
     },
     {
       "id": "smite2:ares",
@@ -41128,8 +41132,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Ares",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20AresS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20AresS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Ares%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Ares%28S2%29_Default.png"
     },
     {
       "id": "smite2:artemis",
@@ -41197,8 +41201,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Artemis",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20ArtemisS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20ArtemisS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Artemis%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Artemis%28S2%29_Default.png"
     },
     {
       "id": "smite2:artio",
@@ -41265,7 +41269,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Artio",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Artio%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Artio%28S2%29_Default.png"
     },
     {
       "id": "smite2:athena",
@@ -41333,8 +41339,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Athena",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20AthenaS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20AthenaS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Athena%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Athena%28S2%29_Default.png"
     },
     {
       "id": "smite2:atlas",
@@ -41401,7 +41407,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Atlas",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Atlas%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Atlas%28S2%29_Default.png"
     },
     {
       "id": "smite2:awilix",
@@ -41469,8 +41477,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Awilix",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20AwilixS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20AwilixS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Awilix%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Awilix%28S2%29_Default.png"
     },
     {
       "id": "smite2:bacchus",
@@ -41538,8 +41546,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Bacchus",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20BacchusS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20BacchusS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Bacchus%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Bacchus%28S2%29_Default.png"
     },
     {
       "id": "smite2:bari",
@@ -41674,8 +41682,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Baron_Samedi",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20BaronSamediS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20BaronSamediS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_BaronSamediS2_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_BaronSamediS2_Default.png"
     },
     {
       "id": "smite2:bellona",
@@ -41743,8 +41751,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Bellona",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20BellonaS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20BellonaS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Bellona%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Bellona%28S2%29_Default.png"
     },
     {
       "id": "smite2:cabrakan",
@@ -41812,8 +41820,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Cabrakan",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20CabrakanS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20CabrakanS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Cabrakan%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Cabrakan%28S2%29_Default.png"
     },
     {
       "id": "smite2:cerberus",
@@ -41881,8 +41889,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Cerberus",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20CerberusS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20CerberusS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Cerberus%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Cerberus%28S2%29_Default.png"
     },
     {
       "id": "smite2:cernunnos",
@@ -41950,8 +41958,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Cernunnos",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20CernunnosS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20CernunnosS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Cernunnos%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Cernunnos%28S2%29_Default.png"
     },
     {
       "id": "smite2:chaac",
@@ -42019,8 +42027,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Chaac",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20ChaacS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20ChaacS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Chaac%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Chaac%28S2%29_Default.png"
     },
     {
       "id": "smite2:charon",
@@ -42087,7 +42095,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Charon",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Charon%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Charon%28S2%29_Default.png"
     },
     {
       "id": "smite2:chiron",
@@ -42154,7 +42164,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Chiron",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Chiron%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Chiron%28S2%29_Default.png"
     },
     {
       "id": "smite2:cupid",
@@ -42222,8 +42234,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Cupid",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20CupidS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20CupidS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Cupid%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Cupid%28S2%29_Default.png"
     },
     {
       "id": "smite2:daji",
@@ -42358,8 +42370,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Danzaburou",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20DanzaburouS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20DanzaburouS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_DanzaburouS2_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_DanzaburouS2_Default.png"
     },
     {
       "id": "smite2:discordia",
@@ -42426,7 +42438,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Discordia",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Discordia%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Discordia%28S2%29_Default.png"
     },
     {
       "id": "smite2:eset",
@@ -42493,7 +42507,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Eset",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Eset%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Eset%28S2%29_Default.png"
     },
     {
       "id": "smite2:fenrir",
@@ -42561,8 +42577,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Fenrir",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20FenrirS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20FenrirS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Fenrir%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Fenrir%28S2%29_Default.png"
     },
     {
       "id": "smite2:ganesha",
@@ -42629,7 +42645,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Ganesha",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Ganesha%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Ganesha%28S2%29_Default.png"
     },
     {
       "id": "smite2:geb",
@@ -42690,8 +42708,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Geb",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20GebS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20GebS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Geb%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Geb%28S2%29_Default.png"
     },
     {
       "id": "smite2:gilgamesh",
@@ -42758,7 +42776,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Gilgamesh",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Gilgamesh%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Gilgamesh%28S2%29_Default.png"
     },
     {
       "id": "smite2:guan-yu",
@@ -42819,8 +42839,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Guan_Yu",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20GuanYuS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20GuanYuS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Guan_Yu%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Guan_Yu%28S2%29_Default.png"
     },
     {
       "id": "smite2:hades",
@@ -42888,8 +42908,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Hades",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20HadesS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20HadesS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Hades%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Hades%28S2%29_Default.png"
     },
     {
       "id": "smite2:hecate",
@@ -42956,7 +42976,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Hecate",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Hecate%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Hecate%28S2%29_Default.png"
     },
     {
       "id": "smite2:hercules",
@@ -43024,8 +43046,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Hercules",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20HerculesS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20HerculesS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Hercules%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Hercules%28S2%29_Default.png"
     },
     {
       "id": "smite2:houyi",
@@ -43160,8 +43182,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Hun_Batz",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20HunBatzS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20HunBatzS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Hun_Batz%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Hun_Batz%28S2%29_Default.png"
     },
     {
       "id": "smite2:ishtar",
@@ -43228,7 +43250,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Ishtar",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Ishtar%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Ishtar%28S2%29_Default.png"
     },
     {
       "id": "smite2:izanami",
@@ -43296,8 +43320,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Izanami",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20IzanamiS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20IzanamiS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Izanami%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Izanami%28S2%29_Default.png"
     },
     {
       "id": "smite2:janus",
@@ -43364,7 +43388,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Janus",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Janus%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Janus%28S2%29_Default.png"
     },
     {
       "id": "smite2:jingwei",
@@ -43500,7 +43526,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Jormungandr",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Jormungandr%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Jormungandr%28S2%29_Default.png"
     },
     {
       "id": "smite2:kali",
@@ -43568,8 +43596,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Kali",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20KaliS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20KaliS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Kali%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Kali%28S2%29_Default.png"
     },
     {
       "id": "smite2:khepri",
@@ -43637,8 +43665,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Khepri",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20KhepriS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20KhepriS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Khepri%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Khepri%28S2%29_Default.png"
     },
     {
       "id": "smite2:kukulkan",
@@ -43706,8 +43734,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Kukulkan",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20KukulkanS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20KukulkanS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Kukulkan%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Kukulkan%28S2%29_Default.png"
     },
     {
       "id": "smite2:loki",
@@ -43775,8 +43803,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Loki",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20LokiS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20LokiS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Loki%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Loki%28S2%29_Default.png"
     },
     {
       "id": "smite2:medusa",
@@ -43844,8 +43872,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Medusa",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20MedusaS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20MedusaS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Medusa%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Medusa%28S2%29_Default.png"
     },
     {
       "id": "smite2:mercury",
@@ -43912,7 +43940,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Mercury",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Mercury%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Mercury%28S2%29_Default.png"
     },
     {
       "id": "smite2:merlin",
@@ -43980,8 +44010,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Merlin",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20MerlinS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20MerlinS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Merlin%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Merlin%28S2%29_Default.png"
     },
     {
       "id": "smite2:mordred",
@@ -44048,7 +44078,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Mordred",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Mordred%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Mordred%28S2%29_Default.png"
     },
     {
       "id": "smite2:morganlefay",
@@ -44249,7 +44281,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Ne_Zha",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Ne_Zha%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Ne_Zha%28S2%29_Default.png"
     },
     {
       "id": "smite2:neith",
@@ -44317,8 +44351,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Neith",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20NeithS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20NeithS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Neith%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Neith%28S2%29_Default.png"
     },
     {
       "id": "smite2:nu-wa",
@@ -44386,8 +44420,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Nu_Wa",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20NuWaS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20NuWaS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Nu_Wa%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Nu_Wa%28S2%29_Default.png"
     },
     {
       "id": "smite2:nut",
@@ -44454,7 +44488,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Nut",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Nut%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Nut%28S2%29_Default.png"
     },
     {
       "id": "smite2:odin",
@@ -44522,8 +44558,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Odin",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20OdinS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20OdinS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Odin%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Odin%28S2%29_Default.png"
     },
     {
       "id": "smite2:osiris",
@@ -44590,7 +44626,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Osiris",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Osiris%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Osiris%28S2%29_Default.png"
     },
     {
       "id": "smite2:pele",
@@ -44658,8 +44696,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Pele",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20PeleS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20PeleS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Pele%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Pele%28S2%29_Default.png"
     },
     {
       "id": "smite2:poseidon",
@@ -44727,8 +44765,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Poseidon",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20PoseidonS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20PoseidonS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Poseidon%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Poseidon%28S2%29_Default.png"
     },
     {
       "id": "smite2:ra",
@@ -44796,8 +44834,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Ra",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20RaS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20RaS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Ra%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Ra%28S2%29_Default.png"
     },
     {
       "id": "smite2:rama",
@@ -44865,8 +44903,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Rama",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20RamaS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20RamaS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Rama%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Rama%28S2%29_Default.png"
     },
     {
       "id": "smite2:ratatoskr",
@@ -44933,7 +44971,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Ratatoskr",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Ratatoskr%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Ratatoskr%28S2%29_Default.png"
     },
     {
       "id": "smite2:scylla",
@@ -45000,7 +45040,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Scylla",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Scylla%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Scylla%28S2%29_Default.png"
     },
     {
       "id": "smite2:sobek",
@@ -45068,8 +45110,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Sobek",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20SobekS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20SobekS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Sobek%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Sobek%28S2%29_Default.png"
     },
     {
       "id": "smite2:sol",
@@ -45137,8 +45179,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Sol",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20SolS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20SolS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Sol%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Sol%28S2%29_Default.png"
     },
     {
       "id": "smite2:sun-wukong",
@@ -45205,7 +45247,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Sun_Wukong",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Sun_Wukong%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Sun_Wukong%28S2%29_Default.png"
     },
     {
       "id": "smite2:susano",
@@ -45273,8 +45317,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Susano",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20SusanoS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20SusanoS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Susano%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Susano%28S2%29_Default.png"
     },
     {
       "id": "smite2:sylvanus",
@@ -45341,7 +45385,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Sylvanus",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Sylvanus%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Sylvanus%28S2%29_Default.png"
     },
     {
       "id": "smite2:thanatos",
@@ -45402,8 +45448,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Thanatos",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20ThanatosS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20ThanatosS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Thanatos%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Thanatos%28S2%29_Default.png"
     },
     {
       "id": "smite2:the-morrigan",
@@ -45471,8 +45517,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/The_Morrigan",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20The%20MorriganS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20The%20MorriganS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_The_Morrigan%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_The_Morrigan%28S2%29_Default.png"
     },
     {
       "id": "smite2:thor",
@@ -45540,8 +45586,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Thor",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20ThorS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20ThorS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Thor%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Thor%28S2%29_Default.png"
     },
     {
       "id": "smite2:tsukuyomi",
@@ -45608,7 +45654,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Tsukuyomi",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Tsukuyomi%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Tsukuyomi%28S2%29_Default.png"
     },
     {
       "id": "smite2:ullr",
@@ -45676,8 +45724,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Ullr",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20UllrS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20UllrS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Ullr%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Ullr%28S2%29_Default.png"
     },
     {
       "id": "smite2:vulcan",
@@ -45745,8 +45793,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Vulcan",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20VulcanS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20VulcanS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_Vulcan%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Vulcan%28S2%29_Default.png"
     },
     {
       "id": "smite2:xbalanque",
@@ -45813,7 +45861,9 @@
       ],
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Xbalanque",
-      "lore": ""
+      "lore": "",
+      "image": "https://wiki.smite2.com/images/T_Xbalanque%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Xbalanque%28S2%29_Default.png"
     },
     {
       "id": "smite2:yemoja",
@@ -45881,8 +45931,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Yemoja",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/T%20YemojaS2%20Default.png",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/T%20YemojaS2%20Default.png"
+      "image": "https://wiki.smite2.com/images/T_YemojaS2_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_YemojaS2_Default.png"
     },
     {
       "id": "smite2:ymir",
@@ -45950,8 +46000,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Ymir",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20YmirS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20YmirS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Ymir%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Ymir%28S2%29_Default.png"
     },
     {
       "id": "smite2:zeus",
@@ -46019,8 +46069,8 @@
       "source": "SMITE 2 community data catalog + SMITE 2 Wiki",
       "sourceUrl": "https://wiki.smite2.com/w/Zeus",
       "lore": "",
-      "image": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20ZeusS2%20Default.jpg",
-      "battleImage": "https://smite.fandom.com/wiki/Special:FilePath/SkinArt%20ZeusS2%20Default.jpg"
+      "image": "https://wiki.smite2.com/images/T_Zeus%28S2%29_Default.png",
+      "battleImage": "https://wiki.smite2.com/images/T_Zeus%28S2%29_Default.png"
     },
     {
       "id": "hok:105",
