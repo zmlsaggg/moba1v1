@@ -1,9 +1,12 @@
 import dataset from "../data/heroes.json";
-import type { Hero, HeroDataset, GameId } from "./types";
+import gameItemDataset from "../data/game-items.json";
+import type { Hero, HeroDataset, GameItemDataset, GameId } from "./types";
 import { ARENA_OBSTACLES, Duel, type Fighter } from "./engine";
 import "./style.css";
 
 const data = dataset as HeroDataset;
+const itemData = gameItemDataset as GameItemDataset;
+const gameItems = itemData.items || [];
 const app = document.querySelector<HTMLDivElement>("#app")!;
 const games: { id: GameId | "all"; label: string }[] = [
   { id: "all", label: "All universes" }, { id: "dota2", label: "Dota 2" }, { id: "lol", label: "League" },
@@ -37,9 +40,9 @@ app.innerHTML = `
       </aside>
       <section class="arena-panel">
         <div class="arena-head"><div><span class="eyebrow">02 / THE SHOWDOWN</span><h2>THE MIDDLE LANE</h2></div><span class="arena-tag">ARENA // 01 <i></i></span></div>
-        <div class="arena-wrap"><canvas id="arena" width="1000" height="560" aria-label="Pixel-art mid lane arena with two standing fighters"></canvas><div class="arena-overlay"><span>NEUTRAL TERRITORY</span><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
+        <div class="arena-wrap"><canvas id="arena" width="1000" height="640" aria-label="Pixel-art mid lane arena with two standing fighters"></canvas><div class="arena-overlay"><span>NEUTRAL TERRITORY</span><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
         <div class="versus-strip"><div class="versus-player blue"><div class="player-avatar" id="left-avatar"></div><div class="player-data"><small>BLUE SIDE · PLAYER 01</small><strong id="left-name">Select a hero</strong><span id="left-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="left-hp">—</b></div><div class="hp-track"><i id="left-hp-bar"></i></div></div></div><div class="versus-symbol">VS</div><div class="versus-player red"><div class="player-avatar" id="right-avatar"></div><div class="player-data"><small>RED SIDE · PLAYER 02</small><strong id="right-name">Select a hero</strong><span id="right-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="right-hp">—</b></div><div class="hp-track"><i id="right-hp-bar"></i></div></div></div></div>
-        <div class="skill-hud"><div class="skill-side blue"><small>BLUE · BOT SKILLS</small><div id="left-skills" class="skill-buttons"></div></div><div class="skill-side red"><small>RED · BOT SKILLS</small><div id="right-skills" class="skill-buttons"></div></div></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
+        <div class="skill-hud"><div class="skill-side blue"><small>BLUE · REAL ABILITIES</small><div id="left-skills" class="skill-buttons"></div><div id="left-passives" class="passive-list"></div></div><div class="skill-side red"><small>RED · REAL ABILITIES</small><div id="right-skills" class="skill-buttons"></div><div id="right-passives" class="passive-list"></div></div></div><div class="loadout-hud"><div class="loadout-side blue"><small>BLUE · MATCH INVENTORY</small><div id="left-build" class="loadout-slots"></div></div><div class="loadout-side red"><small>RED · MATCH INVENTORY</small><div id="right-build" class="loadout-slots"></div></div></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
         <div class="battle-feed"><div class="feed-title"><span class="eyebrow">COMBAT LOG</span><span id="battle-status">READY TO FIGHT</span></div><div id="battle-events" class="event-list"><span class="empty-feed">The arena is quiet. Pick your fighters.</span></div></div>
       </section>
     </section>
@@ -53,30 +56,65 @@ const grid = document.querySelector<HTMLDivElement>("#hero-grid")!;
 const canvas = document.querySelector<HTMLCanvasElement>("#arena")!;
 const ctx = canvas.getContext("2d")!;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const portraitCache = new Map<string, HTMLImageElement>();
-function getHeroPortrait(hero: Hero): HTMLImageElement | null {
-  const source = hero.battleImage || hero.image;
-  if (!source) return null;
-  let image = portraitCache.get(source);
-  if (!image) {
-    const created = new Image();
-    created.decoding = "async";
-    created.onload = () => drawArena();
-    created.onerror = () => {
-      // If the high-resolution arena asset is missing, fall back to the known picker portrait.
-      if (hero.image && hero.image !== source) {
-        created.onerror = () => { portraitCache.delete(source); drawArena(); };
-        created.src = hero.image;
-      } else {
-        portraitCache.delete(source);
-        drawArena();
-      }
-    };
-    created.src = source;
-    portraitCache.set(source, created);
-    image = created;
+const dotaRenderCache = new Map<string, { video: HTMLVideoElement; frame: HTMLCanvasElement; frameCtx: CanvasRenderingContext2D; failed: boolean }>();
+let arenaIdleAnimation = 0;
+function ensureDotaRender(hero: Hero) {
+  if (hero.game !== "dota2" || !hero.battleVideo) return;
+  if (dotaRenderCache.has(hero.id)) return;
+  const video = document.createElement("video");
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = "none";
+  const frame = document.createElement("canvas");
+  frame.width = 56; frame.height = 84;
+  const frameCtx = frame.getContext("2d");
+  if (!frameCtx) return;
+  const state = { video, frame, frameCtx, failed: false };
+  dotaRenderCache.set(hero.id, state);
+  video.addEventListener("loadeddata", () => {
+    if (state.failed) return;
+    video.play().then(() => { startArenaIdleAnimation(); drawArena(); }).catch(() => { state.failed = true; drawArena(); });
+  }, { once: true });
+  video.addEventListener("error", () => { state.failed = true; drawArena(); }, { once: true });
+  video.src = hero.battleVideo;
+  video.preload = "auto";
+  video.load();
+}
+function syncSelectedDotaRenders(selected: Hero[]) {
+  const keep = new Set(selected.filter(h => h.game === "dota2" && h.battleVideo).map(h => h.id));
+  for (const [id, state] of dotaRenderCache) {
+    if (!keep.has(id)) { state.video.pause(); state.video.removeAttribute("src"); state.video.load(); dotaRenderCache.delete(id); }
   }
-  return image.complete && image.naturalWidth > 0 ? image : null;
+  for (const hero of selected) ensureDotaRender(hero);
+  if (!keep.size) stopArenaIdleAnimation();
+}
+function drawDotaPixelFrame(hero: Hero): HTMLCanvasElement | null {
+  const state = dotaRenderCache.get(hero.id);
+  if (!state || state.failed || state.video.readyState < 2 || !state.video.videoWidth || !state.video.videoHeight) return null;
+  const video = state.video, targetAspect = state.frame.width / state.frame.height;
+  let sx = 0, sy = 0, sw = video.videoWidth, sh = video.videoHeight;
+  const aspect = sw / sh;
+  if (aspect > targetAspect) { sw = sh * targetAspect; sx = (video.videoWidth - sw) / 2; }
+  else { sh = sw / targetAspect; sy = (video.videoHeight - sh) / 2; }
+  state.frameCtx.clearRect(0, 0, state.frame.width, state.frame.height);
+  state.frameCtx.imageSmoothingEnabled = true;
+  state.frameCtx.drawImage(video, sx, sy, sw, sh, 0, 0, state.frame.width, state.frame.height);
+  return state.frame;
+}
+function idleArenaFrame() {
+  drawArena();
+  const activeVideo = [...dotaRenderCache.values()].some(state => !state.failed && !state.video.paused && state.video.readyState >= 2);
+  if (duel?.running || !activeVideo) { arenaIdleAnimation = 0; return; }
+  arenaIdleAnimation = requestAnimationFrame(idleArenaFrame);
+}
+function startArenaIdleAnimation() {
+  const activeVideo = [...dotaRenderCache.values()].some(state => !state.failed && !state.video.paused && state.video.readyState >= 2);
+  if (!duel?.running && activeVideo && !arenaIdleAnimation) arenaIdleAnimation = requestAnimationFrame(idleArenaFrame);
+}
+function stopArenaIdleAnimation() {
+  if (arenaIdleAnimation) cancelAnimationFrame(arenaIdleAnimation);
+  arenaIdleAnimation = 0;
 }
 
 function setActiveSide(side: "left" | "right") {
@@ -108,15 +146,17 @@ function renderGrid() {
 
 function renderSelection() {
   const a = getHero(leftId), b = getHero(rightId);
+  syncSelectedDotaRenders([a,b].filter(Boolean));
   for (const [side, h] of [["left",a],["right",b]] as const) {
     const avatar = $(side + "-avatar");
-    avatar.innerHTML = h?.image ? `<img src="${escapeHtml(h.image)}" alt="" onerror="this.remove()"/>` : "";
+    avatar.innerHTML = h?.image ? `<img src="${escapeHtml(h.image)}" alt="" onerror="this.remove()"/>` : `<span class="avatar-fallback">${escapeHtml((h?.name||"?").slice(0,2).toUpperCase())}</span>`;
     $(side + "-name").textContent = h?.name || "Select a hero";
     $(side + "-sub").textContent = h ? `${h.gameLabel} · ${h.title}` : "Awaiting champion";
   }
   $("hero-count").textContent = String(heroes.length).padStart(3,"0");
   renderCompare();
   drawArena();
+  startArenaIdleAnimation();
 }
 
 function renderCompare() {
@@ -131,12 +171,13 @@ function renderCompare() {
 
 function resetDuel() {
   if (animation) cancelAnimationFrame(animation);
-  duel = new Duel(getHero(leftId), getHero(rightId));
+  stopArenaIdleAnimation();
+  duel = new Duel(getHero(leftId), getHero(rightId), gameItems);
   $("arena-result").classList.remove("show");
   $("arena-clock").textContent = "00:00";
   $("battle-status").textContent = "READY TO FIGHT";
   $("start-btn").textContent = "▶ START DUEL";
-  renderEvents(); updateHealth(); renderSkills(); drawArena();
+  renderEvents(); updateHealth(); renderSkills(); renderBuilds(); drawArena();
 }
 
 function updateHealth() {
@@ -152,19 +193,33 @@ function updateHealth() {
 function renderSkills() {
   if (!duel) return;
   for (const fighter of duel.fighters) {
-    const node = $(fighter.side + "-skills");
-    const abilities = fighter.hero.abilities.filter(Boolean).slice(0, 4);
-    const labels = abilities.length ? abilities : ["Signature ability"];
-    node.innerHTML = labels.map((ability, index) => {
-      const active = fighter.action === "cast" && fighter.actionTime > .2 && index === 0;
-      const cooldown = Math.max(0, Math.min(100, (1 - fighter.abilityCooldown / 9) * 100));
-      return `<div class="skill-chip ${active ? "casting" : ""}" title="${escapeHtml(ability)}"><b>${["Q", "W", "E", "R"][index]}</b><span>${escapeHtml(ability)}</span><i style="--cooldown:${cooldown}%"></i></div>`;
-    }).join("");
+    const side = fighter.side;
+    const active = (fighter.hero.abilityDetails || []).filter(a => a.kind === "active" || a.kind === "gadget" || a.kind === "hypercharge");
+    const passives = (fighter.hero.abilityDetails || []).filter(a => a.kind === "passive" || a.kind === "star-power" || a.kind === "gear");
+    const currentIndex = active.length ? (fighter.abilityIndex - 1 + active.length) % active.length : -1;
+    $(side + "-skills").innerHTML = active.length ? active.slice(0, 4).map((ability, index) => {
+      const cooldown = index === currentIndex && fighter.abilityCooldown > 0 ? Math.max(0, Math.min(100, fighter.abilityCooldown / Math.max(3, ability.cooldown || 7) * 100)) : 0;
+      const casting = fighter.action === "cast" && fighter.actionTime > .15 && currentIndex === index;
+      const icon = ability.icon ? `<img src="${escapeHtml(ability.icon)}" alt="" loading="lazy"/>` : `<b>${["Q", "W", "E", "R"][index]}</b>`;
+      return `<div class="skill-chip ${casting ? "casting" : ""}" title="${escapeHtml(ability.description || ability.name)}">${icon}<span>${escapeHtml(ability.name)}</span><i style="--cooldown:${cooldown}%"></i></div>`;
+    }).join("") : `<div class="no-skill-data">NO VERIFIED ACTIVE SKILL DATA</div>`;
+    $(side + "-passives").innerHTML = passives.slice(0, 3).map(ability => `<span title="${escapeHtml(ability.description || ability.name)}">${escapeHtml(ability.kind === "star-power" ? "STAR" : ability.kind.toUpperCase())}: ${escapeHtml(ability.name)}</span>`).join("");
   }
 }
+
+function renderBuilds() {
+  if (!duel) return;
+  for (const fighter of duel.fighters) {
+    const slots = fighter.purchasedItems.slice(-6);
+    const html = slots.map(item => `<div class="item-slot" title="${escapeHtml(item.name)}">${item.icon ? `<img src="${escapeHtml(item.icon)}" alt="" loading="lazy"/>` : `<b>${escapeHtml(item.name.slice(0, 2).toUpperCase())}</b>`}<span>${escapeHtml(item.name)}</span></div>`).join("");
+    const gadgetCount = (fighter.hero.abilityDetails || []).filter(a => a.kind === "gadget").length;
+    $(fighter.side + "-build").innerHTML = html || (fighter.hero.game === "brawl-stars" && gadgetCount ? `<span class="loadout-empty">${gadgetCount} gadgets available · trigger in match</span>` : `<span class="loadout-empty">No purchases yet</span>`);
+  }
+}
+
 function renderEvents() {
   if (!duel) return;
-  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}"><time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
+  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}">${e.icon ? `<img class="event-icon" src="${escapeHtml(e.icon)}" alt="" loading="lazy"/>` : ""}<time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "purchase" ? "BUY" : e.kind === "gadget" ? "GADGET" : e.kind === "passive" ? "PASSIVE" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
 }
 
 function startDuel() {
@@ -174,7 +229,7 @@ function startDuel() {
   $("start-btn").textContent = duel!.running ? "Ⅱ PAUSE DUEL" : "▶ RESUME DUEL";
   $("battle-status").textContent = duel!.running ? "FIGHT IN PROGRESS" : "PAUSED";
   if (duel!.running) { lastFrame = performance.now(); animation = requestAnimationFrame(tick); }
-  else if (animation) cancelAnimationFrame(animation);
+  else { if (animation) cancelAnimationFrame(animation); startArenaIdleAnimation(); }
 }
 
 function tick(now: number) {
@@ -182,12 +237,13 @@ function tick(now: number) {
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
   duel.step(dt);
-  updateHealth(); renderEvents(); renderSkills(); drawArena();
+  updateHealth(); renderEvents(); renderSkills(); renderBuilds(); drawArena();
   if (duel.finished) {
     $("battle-status").textContent = "DUEL COMPLETE";
     $("start-btn").textContent = "↻ FIGHT AGAIN";
     $("arena-result").innerHTML = `<span>VICTOR</span><strong>${escapeHtml(duel.winner?.hero.name || "—")}</strong><small>CLAIMED THE MID</small>`;
     $("arena-result").classList.add("show");
+    startArenaIdleAnimation();
     return;
   }
   animation = requestAnimationFrame(tick);
@@ -198,74 +254,77 @@ function polygon(points: [number,number][], fill: string, stroke?: string) {
 }
 function laneY(x:number, depth:number) {
   const edge = 315 - 50 * (1 - Math.abs(x - .5) * 2);
-  return edge + (560 - edge) * depth;
+  return edge + (630 - edge) * depth;
 }
+function hashText(value:string){let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}return hash>>>0;}
 function drawFighter(f: Fighter, idx: number) {
-  const x = f.x * 1000;
-  const floor = laneY(f.x, f.depth) + Math.sin(x / 130) * 2;
-  const blue = f.side === "left";
-  const accent = blue ? "#69c8ff" : "#ff8589";
-  const facing = blue ? 1 : -1;
-  const actionDuration = f.action === "attack" ? .28 : f.action === "cast" ? .55 : f.action === "block" ? .42 : f.action === "hit" ? .24 : .35;
-  const progress = Math.max(0, Math.min(1, 1 - f.actionTime / actionDuration));
-  const walk = f.action === "walk" && duel?.running;
-  const bob = walk ? Math.sin((duel?.elapsed || 0) * 13 + idx) * 4 : Math.sin((duel?.elapsed || 0) * 3 + idx) * 1.8;
-  const lunge = f.action === "attack" ? facing * Math.sin(progress * Math.PI) * 24 : f.action === "cast" ? facing * Math.sin(progress * Math.PI) * 13 : 0;
-  const recoil = f.action === "hit" ? -facing * (5 + Math.sin(progress * Math.PI * 3) * 3) : 0;
-  const tilt = f.action === "attack" ? facing * .12 * Math.sin(progress * Math.PI) : f.action === "hit" ? -facing * .09 : walk ? facing * .025 * Math.sin((duel?.elapsed || 0) * 13 + idx) : 0;
-  const art = getHeroPortrait(f.hero);
-
-  ctx.save();
-  ctx.translate(x + lunge + recoil, floor + bob);
-  ctx.rotate(tilt);
-  ctx.fillStyle = "rgba(5,10,14,.48)";
-  ctx.beginPath(); ctx.ellipse(0, 5, f.action === "cast" ? 48 : 40, 12, 0, 0, Math.PI * 2); ctx.fill();
-  const aura = ctx.createRadialGradient(0, -72, 10, 0, -72, 94);
-  aura.addColorStop(0, blue ? "rgba(67,174,235,.22)" : "rgba(235,92,110,.22)");
-  aura.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = aura; ctx.beginPath(); ctx.ellipse(0, -75, 78, 94, 0, 0, Math.PI * 2); ctx.fill();
-  if (f.action === "cast") {
-    ctx.strokeStyle = accent; ctx.globalAlpha = .45 + Math.sin(progress * Math.PI) * .45; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(0, -77, 54 + progress * 12, 73 + progress * 9, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
-  }
-  const frameX = -78, frameY = -232, frameW = 156, frameH = 216;
-  ctx.fillStyle = "rgba(9,17,22,.92)"; ctx.fillRect(frameX - 5, frameY - 5, frameW + 10, frameH + 10);
-  ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.globalAlpha = .9; ctx.strokeRect(frameX - 5, frameY - 5, frameW + 10, frameH + 10); ctx.globalAlpha = 1;
-  ctx.save(); ctx.beginPath(); ctx.rect(frameX, frameY, frameW, frameH); ctx.clip();
-  const panel = ctx.createLinearGradient(0, frameY, 0, 0);
-  panel.addColorStop(0, blue ? "#18384b" : "#4b252d"); panel.addColorStop(1, "#10191e");
-  ctx.fillStyle = panel; ctx.fillRect(frameX, frameY, frameW, frameH);
-  if (art) {
-    const scale = Math.min((frameW - 8) / art.naturalWidth, (frameH - 8) / art.naturalHeight);
-    const drawW = art.naturalWidth * scale, drawH = art.naturalHeight * scale;
-    ctx.drawImage(art, -drawW / 2, frameY + (frameH - drawH) / 2, drawW, drawH);
+  const worldX=f.x*1000,floor=laneY(f.x,f.depth),blue=f.side==="left",facing=blue?1:-1;
+  const t=duel?.elapsed||0,walk=f.action==="walk"&&duel?.running;
+  const walkPhase=t*11+(idx?Math.PI:0),bob=walk?Math.abs(Math.sin(walkPhase))*3:Math.sin(t*2.7+idx)*1.5;
+  const progress=Math.max(0,Math.min(1,1-f.actionTime/(f.action==="cast"?.55:f.action==="attack"?.3:.4)));
+  const swing=f.action==="attack"?Math.sin(progress*Math.PI):0;
+  const recoil=f.action==="hit"?-facing*(4+Math.sin(progress*Math.PI*2)*2):0;
+  const hash=hashText(f.hero.id),game=f.hero.game,roles=f.hero.roles.join(" ").toLowerCase();
+  const isTank=/tank|durable|initiator/.test(roles),isMage=/mage|support|nuker/.test(roles),isAssassin=/assassin|escape/.test(roles),isRanged=f.hero.attackType==="ranged";
+  const palettes:Record<string,string[]>={dota2:["#7861a8","#c5a5e8","#253047"],lol:["#4c8b9b","#b2d8d2","#273f59"],mlbb:["#9a654b","#e6bd84","#29374b"],hok:["#9b7950","#e7d19a","#283a4b"],"brawl-stars":["#bf8740","#f0ca73","#573b46"],custom:["#788a83","#c8d6ca","#293c44"]};
+  const palette=palettes[game]||palettes.custom,armor=palette[hash%palette.length],trim=palette[(hash>>>4)%palette.length],dark=palette[2];
+  const skin=["#d9aa81","#b87957","#edc59d","#926149"][(hash>>>8)%4],hair=["#211e26","#392a24","#c7b9a2","#7d4930","#d3c7ac"][(hash>>>12)%5];
+  const px=game==="brawl-stars"?3.5:4;
+  const p=(x:number,y:number,w:number,h:number,color:string)=>{ctx.fillStyle=color;ctx.fillRect(x*px,y*px,w*px,h*px);};
+  ctx.save();ctx.translate(worldX+recoil,floor+bob);
+  // Pixel contact shadow and side-colored ground marker.
+  ctx.fillStyle="rgba(5,9,12,.52)";ctx.beginPath();ctx.ellipse(0,5,isTank?39:31,9,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle=blue?"rgba(96,190,239,.65)":"rgba(236,120,128,.65)";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,7,33,8,0,0,Math.PI*2);ctx.stroke();
+  const dotaFrame = f.hero.game === "dota2" ? drawDotaPixelFrame(f.hero) : null;
+  if (dotaFrame) {
+    // The Valve looping hero render is reduced to a 56×84 pixel buffer and enlarged without smoothing.
+    ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(dotaFrame, -54, -160, 108, 160); ctx.restore();
   } else {
-    ctx.fillStyle = accent; ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(0, frameY + 68, 42, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = "#f3eee1"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "900 38px Barlow Condensed, sans-serif"; ctx.fillText(f.hero.name.slice(0, 2).toUpperCase(), 0, frameY + 72);
+  const legSwing=walk?Math.round(Math.sin(walkPhase)*2):0;
+  const bodyWidth=isTank?8:isAssassin?5:6,torsoX=-Math.floor(bodyWidth/2);
+  // Back silhouette, cape and shoulder shape.
+  if(isMage||isTank||hash%3===0){p(torsoX-1,-18,bodyWidth+2,11,dark);p(torsoX-2,-15,2,8,armor);p(torsoX+bodyWidth,-15,2,8,armor);}
+  // Legs and boots use alternating walk frames.
+  p(torsoX,-8,2,6,dark);p(torsoX+bodyWidth-2,-8,2,6,dark);
+  p(torsoX+legSwing,-3,3,2,"#22232b");p(torsoX+bodyWidth-3-legSwing,-3,3,2,"#22232b");
+  p(torsoX+1,-9,2,5,trim);p(torsoX+bodyWidth-3,-9,2,5,trim);
+  // Torso, shoulder armor, belt and sash.
+  p(torsoX-1,-19,bodyWidth+2,10,dark);p(torsoX,-19,bodyWidth,9,armor);p(torsoX+1,-18,Math.max(2,bodyWidth-2),5,trim);
+  p(torsoX-2,-19,2,3,trim);p(torsoX+bodyWidth,-19,2,3,trim);p(torsoX,-10,bodyWidth,1,"#e3cf9d");
+  // Head, face, hair, helmet and role silhouette.
+  p(-3,-27,6,6,skin);p(-4,-28,8,2,hair);p(-4,-26,2,3,hair);p(2,-26,2,2,hair);p(facing>0?1:-2,-25,1,1,"#201d22");
+  if(isTank){p(-5,-21,2,5,dark);p(3,-21,2,5,dark);p(-4,-30,8,2,trim);}
+  if(isMage){p(-4,-30,8,2,trim);p(-1,-33,2,3,armor);}
+  if(game==="brawl-stars"){p(-5,-28,10,3,trim);p(-3,-31,6,3,hair);}
+  if(hash%5===0){p(-5,-26,2,6,trim);p(3,-26,2,6,trim);}
+  // Articulated arms with wind-up and recovery frames.
+  const armSwing=f.action==="attack"?Math.round(swing*3):f.action==="cast"?2:walk?Math.round(Math.sin(walkPhase)*1):0;
+  p(torsoX-3,-18+armSwing,2,7,skin);p(torsoX+bodyWidth+1,-18-armSwing,2,7,skin);
+  p(torsoX-3,-13+armSwing,2,2,trim);p(torsoX+bodyWidth+1,-13-armSwing,2,2,trim);
+  // Weapon silhouettes are chosen from the hero name, role and attack type.
+  const name=f.hero.name.toLowerCase();
+  if(/earthshaker|hammer/.test(name)){
+    p(facing>0?bodyWidth+2:-bodyWidth-4,-23+armSwing,1,14,"#7e593d");p(facing>0?bodyWidth:-bodyWidth-6,-27+armSwing,5,5,"#b6a58a");p(facing>0?bodyWidth+1:-bodyWidth-5,-28+armSwing,3,1,"#ded2b7");
+  }else if(/anti-mage/.test(name)){
+    p(facing>0?bodyWidth+1:-bodyWidth-4,-22+armSwing,1,13,"#b7d8f6");p(facing>0?bodyWidth+4:-bodyWidth-7,-20-armSwing,1,12,"#b7d8f6");
+  }else if(isMage){
+    p(facing>0?bodyWidth+2:-bodyWidth-3,-30+armSwing,1,23,"#8a6847");p(facing>0?bodyWidth:-bodyWidth-5,-32+armSwing,5,3,trim);
+  }else if(isRanged){
+    p(facing>0?bodyWidth+2:-bodyWidth-5,-23+armSwing,1,13,trim);p(facing>0?bodyWidth+3:-bodyWidth-4,-28+armSwing,1,22,"#d1c5a5");p(facing>0?bodyWidth+1:-bodyWidth-6,-27+armSwing,4,2,trim);
+  }else if(isAssassin){
+    p(facing>0?bodyWidth+1:-bodyWidth-4,-23+armSwing,1,12,"#c9d8e0");p(facing>0?bodyWidth+4:-bodyWidth-7,-20-armSwing,1,11,"#c9d8e0");
+  }else{
+    p(facing>0?bodyWidth+2:-bodyWidth-4,-22+armSwing,2,12,"#8a6847");p(facing>0?bodyWidth:-bodyWidth-6,-27+armSwing,5,5,"#c8d3d5");
   }
-  if (f.flash > 0) { ctx.fillStyle = "rgba(255,255,255," + Math.min(.58, f.flash * 2.2) + ")"; ctx.fillRect(frameX, frameY, frameW, frameH); }
-  ctx.restore();
-  if (f.action === "attack") {
-    ctx.save(); ctx.translate(facing * 28, -86); ctx.strokeStyle = "#fff1bd"; ctx.lineWidth = 5; ctx.globalAlpha = Math.sin(progress * Math.PI) * .9;
-    ctx.beginPath(); ctx.arc(0, 0, 52, facing > 0 ? -.95 : Math.PI - .95, facing > 0 ? .65 : Math.PI + .65); ctx.stroke(); ctx.restore();
   }
-  if (f.action === "block") {
-    ctx.fillStyle = "rgba(113,220,239,.16)"; ctx.strokeStyle = "#91e8f4"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(facing * 36, -145); ctx.lineTo(facing * 70, -125); ctx.lineTo(facing * 67, -54); ctx.lineTo(facing * 36, -31); ctx.closePath(); ctx.fill(); ctx.stroke();
-  }
-  if (f.action === "victory") {
-    ctx.strokeStyle = "#f1d28c"; ctx.lineWidth = 3; ctx.globalAlpha = .8; ctx.beginPath(); ctx.ellipse(0, -88, 72, 86, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
-  }
-  ctx.fillStyle = accent; ctx.font = "bold 13px DM Mono, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-  const label = f.hero.name.length > 18 ? f.hero.name.slice(0, 17) + "…" : f.hero.name;
-  ctx.fillText(label, 0, -244);
-  if(f.popupTime>0&&f.popupText){
-    const age=1-f.popupTime/.88;
-    const color=f.popupKind==="critical"?"#ffe17b":f.popupKind==="block"?"#9defff":f.popupKind==="ability"?"#d9b8ff":"#f2eee2";
-    ctx.save();ctx.globalAlpha=Math.min(1,f.popupTime/.2);ctx.fillStyle=color;ctx.strokeStyle="#091014";ctx.lineWidth=4;
-    ctx.font=f.popupKind==="critical"?"900 19px Barlow Condensed, sans-serif":"800 16px Barlow Condensed, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
-    const textY=frameY-8-age*34;ctx.strokeText(f.popupText,0,textY);ctx.fillText(f.popupText,0,textY);ctx.restore();
-  }
+  // Action frames: attack slash, casting particles, guard shield and hit flash.
+  if(f.action==="attack"){ctx.save();ctx.translate(facing*24,-73);ctx.rotate(facing*(.3+swing*.7));ctx.strokeStyle="#fff0b6";ctx.lineWidth=5;ctx.globalAlpha=.9*swing;ctx.beginPath();ctx.arc(0,0,31,-1.2,.95);ctx.stroke();ctx.restore();}
+  if(f.action==="cast"){ctx.fillStyle="#b6e8ff";ctx.globalAlpha=.75;for(let i=0;i<5;i++){const ang=t*7+i*Math.PI*2/5;ctx.fillRect(Math.cos(ang)*28,-58+Math.sin(ang)*32,4,4);}ctx.globalAlpha=1;}
+  if(f.action==="block"){ctx.strokeStyle="#9defff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(facing*24,-48,24,-1.2,1.2);ctx.stroke();}
+  if(f.action==="victory"){ctx.strokeStyle="#f1d28c";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-61,42,0,Math.PI*2);ctx.stroke();}
+  ctx.fillStyle=blue?"#9ddfff":"#ffb1b1";ctx.font="bold 13px DM Mono, monospace";ctx.textAlign="center";ctx.textBaseline="alphabetic";
+  const label=f.hero.name.length>18?f.hero.name.slice(0,17)+"…":f.hero.name;ctx.fillText(label,0,-144);
+  if(f.popupTime>0&&f.popupText){const age=1-f.popupTime/.88,color=f.popupKind==="critical"?"#ffe17b":f.popupKind==="block"?"#9defff":f.popupKind==="ability"?"#d9b8ff":"#f2eee2";ctx.save();ctx.globalAlpha=Math.min(1,f.popupTime/.2);ctx.fillStyle=color;ctx.strokeStyle="#091014";ctx.lineWidth=4;ctx.font=f.popupKind==="critical"?"900 19px Barlow Condensed, sans-serif":"800 16px Barlow Condensed, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.strokeText(f.popupText,0,-166-age*30);ctx.fillText(f.popupText,0,-166-age*30);ctx.restore();}
   ctx.restore();
 }
 function drawArenaObstacle(obstacle: typeof ARENA_OBSTACLES[number]) {
@@ -283,21 +342,22 @@ function drawArenaObstacle(obstacle: typeof ARENA_OBSTACLES[number]) {
   if(obstacle.kind==="crate"){ctx.strokeStyle="rgba(35,29,22,.55)";ctx.beginPath();ctx.moveTo(left+7,top+7);ctx.lineTo(right-7,frontY-7);ctx.moveTo(right-7,top+7);ctx.lineTo(left+7,frontY-7);ctx.stroke();}
 }
 function drawArena() {
-  const w = 1000, h = 560;
+  const w = 1000, h = 640;
+  ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0,0,w,h);
   const sky = ctx.createLinearGradient(0,0,0,h); sky.addColorStop(0,"#17242b"); sky.addColorStop(.55,"#283a38"); sky.addColorStop(1,"#172329"); ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
   // Distant tree line and stone ruins.
   for(let i=0;i<30;i++){const x=i*38;ctx.fillStyle=i%2?"#1b302c":"#203a31";ctx.fillRect(x,175+(i%4)*8,30,95);ctx.fillStyle="#2e4a3b";ctx.fillRect(x+5,158+(i%3)*7,21,30);}
   ctx.fillStyle="#43534a";ctx.fillRect(0,248,w,22);ctx.fillStyle="#596456";ctx.fillRect(0,264,w,8);
   // Isometric lane: wide stone plane with a visible top surface and bevelled edges.
-  polygon([[0,560],[0,315],[500,265],[1000,315],[1000,560]],"#6c7668","#a0a58a");
-  polygon([[0,560],[0,520],[500,478],[1000,520],[1000,560]],"#4c5c51");
+  polygon([[0,640],[0,315],[500,265],[1000,315],[1000,640]],"#6c7668","#a0a58a");
+  polygon([[0,640],[0,600],[500,558],[1000,600],[1000,640]],"#4c5c51");
   polygon([[0,315],[500,265],[1000,315],[1000,350],[500,303],[0,350]],"#89917a");
   // Stone tiles.
-  for(let row=0;row<5;row++)for(let col=0;col<13;col++){const x=col*85-20+row*7,y=340+row*43;ctx.strokeStyle="rgba(30,43,38,.22)";ctx.lineWidth=2;ctx.strokeRect(x,y,82,40);if((row+col)%3===0){ctx.fillStyle="rgba(205,197,158,.08)";ctx.fillRect(x+5,y+5,30,4);}}
+  for(let row=0;row<7;row++)for(let col=0;col<13;col++){const x=col*85-20+row*7,y=340+row*43;ctx.strokeStyle="rgba(30,43,38,.22)";ctx.lineWidth=2;ctx.strokeRect(x,y,82,40);if((row+col)%3===0){ctx.fillStyle="rgba(205,197,158,.08)";ctx.fillRect(x+5,y+5,30,4);}}
   // Lane markings and rune circle.
-  ctx.strokeStyle="rgba(210,205,163,.22)";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(500,310);ctx.lineTo(500,550);ctx.stroke();
-  ctx.strokeStyle="rgba(103,201,187,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(500,416,72,26,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(500,416,43,15,0,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle="rgba(210,205,163,.22)";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(500,310);ctx.lineTo(500,630);ctx.stroke();
+  ctx.strokeStyle="rgba(103,201,187,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(500,468,82,30,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(500,468,48,18,0,0,Math.PI*2);ctx.stroke();
   // Tower ruins at the ends.
   for(const x of [70,930]){ctx.fillStyle="#3d4945";ctx.fillRect(x-25,250,50,70);ctx.fillStyle="#8b927d";ctx.fillRect(x-34,245,68,14);ctx.fillStyle="#c1b88f";ctx.fillRect(x-11,222,22,25);ctx.fillStyle="#273631";ctx.fillRect(x-8,260,16,40);}
   // Grass and shrubs frame the playable strip.
@@ -319,7 +379,7 @@ function drawArena() {
 }
 
 function showSources() {
-  $("source-list").innerHTML = data.sources.map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>${escapeHtml(s.status)}</small></div><span>${s.count} HEROES</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + `<div class="source-row planned"><div><b>Community JSON import</b><small>Local custom roster · works now</small></div><span>READY</span><span>＋</span></div>`;
+  $("source-list").innerHTML = data.sources.map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>${escapeHtml(s.status)}</small></div><span>${s.count} HEROES</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + (itemData.sources || []).map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>Match items and loadout data</small></div><span>${s.count} ITEMS</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + `<div class="source-row planned"><div><b>Community JSON import</b><small>Local custom roster · works now</small></div><span>READY</span><span>＋</span></div>`;
   ($("sources-dialog") as HTMLDialogElement).showModal();
 }
 
@@ -336,7 +396,8 @@ $("hero-import").addEventListener("change", async e => {
     const incoming: Hero[] = Array.isArray(parsed) ? parsed : Array.isArray(parsed.heroes) ? parsed.heroes : [parsed];
     const valid = incoming.filter(h => h && typeof h.id==="string" && typeof h.name==="string" && h.stats && Number(h.stats.health)>0 && Number(h.stats.attack)>0);
     if (!valid.length) throw new Error("No valid heroes found. Expected a hero object or { heroes: [...] }.");
-    for(const h of valid){h.game ??= "custom";h.gameLabel ??= "Custom";h.title ??= h.name;h.roles ??= ["Custom"];h.attackType ??= "melee";h.abilities ??= ["Signature ability"];h.source ??= "User import";h.sourceUrl ??= "local JSON";h.stats.armor ??= 0;h.stats.speed ??= 300;h.stats.range ??= 150;h.stats.attackRate ??= 1.5;}
+    for(const h of valid){h.game ??= "custom";h.gameLabel ??= "Custom";h.title ??= h.name;h.roles ??= ["Custom"];h.attackType ??= "melee";h.abilities ??= [];h.source ??= "User import";h.sourceUrl ??= "local JSON";h.stats.armor ??= 0;h.stats.speed ??= 300;h.stats.range ??= 150;h.stats.attackRate ??= 1.5;}
+    for (const h of valid) { h.abilityDetails ??= []; }
     heroes = [...heroes.filter(h=>!valid.some(n=>n.id===h.id)),...valid];
     gameFilter = "all"; renderFilters(); renderGrid(); renderSelection();
     alert(`Imported ${valid.length} hero(es).`);

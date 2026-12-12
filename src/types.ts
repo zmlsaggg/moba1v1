@@ -1,5 +1,31 @@
 export type GameId = "dota2" | "lol" | "brawl-stars" | "mlbb" | "hok" | "custom";
 
+export type AbilityKind = "active" | "passive" | "gadget" | "star-power" | "hypercharge" | "gear";
+
+export interface HeroAbility {
+  id: string;
+  name: string;
+  kind: AbilityKind;
+  icon?: string;
+  description?: string;
+  cooldown?: number;
+  source?: string;
+}
+
+export interface GameItem {
+  id: string;
+  game: GameId;
+  name: string;
+  nativeName?: string;
+  kind: "item" | "gadget" | "star-power" | "hypercharge" | "gear";
+  category?: string;
+  cost?: number;
+  icon?: string;
+  description?: string;
+  tags?: string[];
+  source?: string;
+}
+
 export interface Hero {
   id: string;
   name: string;
@@ -9,6 +35,7 @@ export interface Hero {
   title: string;
   image?: string;
   battleImage?: string;
+  battleVideo?: string;
   roles: string[];
   attackType: "melee" | "ranged";
   stats: {
@@ -20,6 +47,7 @@ export interface Hero {
     attackRate: number;
   };
   abilities: string[];
+  abilityDetails?: HeroAbility[];
   source: string;
   sourceUrl: string;
   updatedAt?: string;
@@ -30,4 +58,10 @@ export interface HeroDataset {
   generatedAt: string;
   sources: { id: string; label: string; status: string; count: number; url: string }[];
   heroes: Hero[];
+}
+
+export interface GameItemDataset {
+  generatedAt: string;
+  sources: { game: GameId; label: string; count: number; url: string; status?: string }[];
+  items: GameItem[];
 }
