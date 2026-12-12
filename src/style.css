@@ -23,3 +23,30 @@
 @keyframes hv-pick-pop{0%{transform:scale(.72);filter:brightness(2)}65%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes hv-portrait{from{opacity:0;transform:scale(1.18);filter:blur(5px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Portraits: preserve source aspect ratios in both the picker and versus strip. */
+.card-image{height:auto!important;aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#344b50 0,#172329 72%)}
+.card-image img{width:100%;height:100%;object-fit:contain!important;object-position:center center!important;padding:4px;transform:none!important;filter:none;display:block}
+.hero-card:hover .card-image img{transform:none!important;filter:brightness(1.08) saturate(1.08)}
+.image-fallback{z-index:0}
+.player-avatar{height:64px;width:54px;background:radial-gradient(ellipse,#344b50,#172329)}
+.player-avatar img{width:100%;height:100%;object-fit:contain!important;object-position:center!important;padding:2px}
+.player-avatar.picked{animation:hv-pick-pop .55s cubic-bezier(.18,.9,.25,1.35)}
+.skill-hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #2d3a3d}
+.skill-side{min-width:0}.skill-side>small{display:block;font:9px "DM Mono";letter-spacing:1.2px;color:var(--blue);margin-bottom:7px}.skill-side.red>small{color:var(--red)}
+.skill-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.skill-chip{position:relative;display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;border:1px solid #344348;background:#10191d;padding:7px;color:#aab8b2}
+.skill-chip b{flex:0 0 21px;height:21px;display:grid;place-items:center;background:#26353a;color:#e3d3a9;font:10px "DM Mono"}
+.skill-chip span{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skill-chip i{position:absolute;left:0;bottom:0;height:2px;width:var(--cooldown);background:var(--blue);transition:width .12s}
+.skill-side.red .skill-chip i{background:var(--red)}
+.skill-chip.casting{border-color:var(--gold);box-shadow:0 0 18px #d4bd8640;animation:hv-pulse .35s infinite alternate}
+.event{align-items:center;padding:5px 7px;border-left:2px solid #56635e;background:#111a1e}
+.event b{font:8px "DM Mono";letter-spacing:.7px;color:#9baaa3;min-width:38px}
+.event.critical{border-color:#f5c45c;background:#322819}.event.critical b,.event.critical span{color:#ffd36b}
+.event.block{border-color:#76c8d8;background:#172b32}.event.block b{color:#8de4f4}
+.event.ability{border-color:#bd9ce9}.event.ability b{color:#d5b6ff}
+.event.system{border-color:var(--gold)}
+@keyframes hv-pulse{from{filter:brightness(1)}to{filter:brightness(1.65)}}
+@media(max-width:650px){.player-avatar{width:38px;height:44px}.skill-hud{gap:7px}.skill-chip{padding:5px;gap:4px}.skill-chip span{font-size:8px}.skill-chip b{flex-basis:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.skill-chip.casting{animation:none}}
