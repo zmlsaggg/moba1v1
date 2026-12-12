@@ -356,7 +356,7 @@ function pickRankedHero(heroId:string) {
     while(Date.now()-start<1250){
       if(token!==rankedDraftToken)return;
       const candidate=pool[index++%pool.length];
-      preview.innerHTML="<span>OPPONENT PICK</span><div class='opponent-reel-card'><img src='"+escapeHtml(candidate.image||"")+"' alt=''/><b>"+escapeHtml(candidate.name)+"</b><small>"+escapeHtml(candidate.gameLabel)+"</small></div>";
+      preview.innerHTML="<span>OPPONENT PICK</span><div class='opponent-reel-card'>"+(candidate.image?"<img src='"+escapeHtml(candidate.image)+"' alt=''/>":"<i class='opponent-reel-fallback'>"+escapeHtml(candidate.name.slice(0,2).toUpperCase())+"</i>")+"<b>"+escapeHtml(candidate.name)+"</b><small>"+escapeHtml(candidate.gameLabel)+"</small></div>";
       await wait(95);
     }
     const opponent=pickRandom(pool)!;
