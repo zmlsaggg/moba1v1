@@ -1,7 +1,7 @@
 import dataset from "../data/heroes.json";
 import gameItemDataset from "../data/game-items.json";
 import type { Hero, HeroDataset, GameItemDataset, GameId } from "./types";
-import { ARENA_OBSTACLES, Duel, type Fighter } from "./engine";
+import { ARENA_MAPS, DEFAULT_ARENA_MAP, ARENA_OBSTACLES, Duel, type Fighter } from "./engine";
 import "./style.css";
 
 const data = dataset as HeroDataset;
@@ -10,7 +10,7 @@ const gameItems = itemData.items || [];
 const app = document.querySelector<HTMLDivElement>("#app")!;
 const games: { id: GameId | "all"; label: string }[] = [
   { id: "all", label: "All universes" }, { id: "dota2", label: "Dota 2" }, { id: "lol", label: "League" },
-  { id: "mlbb", label: "MLBB" }, { id: "hok", label: "Honor of Kings" }, { id: "brawl-stars", label: "Brawl Stars" }, { id: "custom", label: "Custom" }
+  { id: "mlbb", label: "MLBB" }, { id: "hok", label: "Honor of Kings" }, { id: "brawl-stars", label: "Brawl Stars" }, { id: "smite2", label: "SMITE 2" }, { id: "aov", label: "Arena of Valor" }, { id: "custom", label: "Custom" }
 ];
 let heroes: Hero[] = [...data.heroes];
 let leftId = heroes[0]?.id || "";
@@ -33,7 +33,10 @@ let rankedDiscipline: GameId = "dota2";
 let rankedChosenHeroId = "";
 let rankedOpponentId = "";
 let rankedSession: { queueKey:string; opponentRating:number; settled:boolean } | null = null;
-const rankStorageKey = "hero-versus-ranked-v1";
+let rankedPhase:"idle"|"searching"|"map"|"pick"|"opponent"="idle";
+let selectedMapId=DEFAULT_ARENA_MAP.id;
+let rankedMapId=DEFAULT_ARENA_MAP.id;
+const rankStorageKey = "moba1v1-ranked-v2";
 interface RankedProfile { ratings: Record<string,number>; wins: Record<string,number>; losses: Record<string,number>; played: Record<string,number> }
 let rankProfile: RankedProfile = loadRankProfile();
 function loadRankProfile(): RankedProfile {
@@ -43,7 +46,22 @@ function loadRankProfile(): RankedProfile {
 function saveRankProfile() { try { localStorage.setItem(rankStorageKey,JSON.stringify(rankProfile)); } catch { /* browser storage may be disabled */ } }
 function queueKey() { return rankedQueue === "cross" ? "cross" : "discipline:"+rankedDiscipline; }
 function queueLabel(key:string) { return key === "cross" ? "Cross-Universe" : games.find(g=>g.id===key.replace("discipline:",""))?.label || "Discipline"; }
-function rankTier(rating:number) { return rating>=1800?"MASTER":rating>=1600?"DIAMOND":rating>=1400?"PLATINUM":rating>=1200?"GOLD":rating>=1000?"SILVER":"BRONZE"; }
+function queueGame(key:string):GameId|undefined{return key==="cross"?undefined:key.replace("discipline:","") as GameId;}
+function currentMap(){return ARENA_MAPS.find(map=>map.id===selectedMapId)||DEFAULT_ARENA_MAP;}
+const wait=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
+function rankTier(rating:number,game?:GameId) {
+  const ladders:Partial<Record<GameId,{name:string;at:number}[]>>={
+    dota2:[{name:"Herald",at:0},{name:"Guardian",at:700},{name:"Crusader",at:900},{name:"Archon",at:1100},{name:"Legend",at:1300},{name:"Ancient",at:1500},{name:"Divine",at:1700},{name:"Immortal",at:1900}],
+    lol:[{name:"Iron",at:0},{name:"Bronze",at:850},{name:"Silver",at:1000},{name:"Gold",at:1150},{name:"Platinum",at:1300},{name:"Emerald",at:1450},{name:"Diamond",at:1600},{name:"Master",at:1750},{name:"Grandmaster",at:1900},{name:"Challenger",at:2050}],
+    mlbb:[{name:"Warrior",at:0},{name:"Elite",at:800},{name:"Master",at:950},{name:"Grandmaster",at:1100},{name:"Epic",at:1250},{name:"Legend",at:1400},{name:"Mythic",at:1550},{name:"Mythical Honor",at:1700},{name:"Mythical Glory",at:1850},{name:"Mythical Immortal",at:2000}],
+    hok:[{name:"Bronze",at:0},{name:"Silver",at:850},{name:"Gold",at:1000},{name:"Platinum",at:1150},{name:"Diamond",at:1300},{name:"Master",at:1450},{name:"Grandmaster",at:1600},{name:"King",at:1750},{name:"Mythic",at:1900}],
+    "brawl-stars":[{name:"Bronze",at:0},{name:"Silver",at:900},{name:"Gold",at:1100},{name:"Diamond",at:1300},{name:"Mythic",at:1500},{name:"Legendary",at:1700},{name:"Masters",at:1900}],
+    smite2:[{name:"Clay",at:0},{name:"Amber",at:800},{name:"Bronze",at:1000},{name:"Silver",at:1200},{name:"Gold",at:1400},{name:"Platinum",at:1600},{name:"Diamond",at:1800},{name:"Obsidian",at:2000},{name:"Master",at:2200},{name:"Demigod",at:2400},{name:"Deity",at:2600}],
+    aov:[{name:"Bronze",at:0},{name:"Silver",at:800},{name:"Gold",at:1000},{name:"Platinum",at:1200},{name:"Diamond",at:1400},{name:"Veteran",at:1600},{name:"Master",at:1800},{name:"Conqueror",at:2000},{name:"Legendary",at:2200},{name:"Eternal Legend",at:2400}]
+  };
+  if(game){const ladder=ladders[game];if(ladder)return [...ladder].reverse().find(rank=>rating>=rank.at)?.name||ladder[0].name;}
+  return rating>=1900?"GRANDMASTER":rating>=1700?"MASTER":rating>=1500?"DIAMOND":rating>=1300?"PLATINUM":rating>=1100?"GOLD":rating>=900?"SILVER":"BRONZE";
+}
 function queueRating(key=queueKey()) { return rankProfile.ratings[key] ?? 1000; }
 function pickRandom<T>(pool:T[]):T | undefined { return pool.length ? pool[Math.floor(Math.random()*pool.length)] : undefined; }
 
@@ -67,7 +85,7 @@ app.innerHTML = `
   <main>
     <nav class="primary-tabs" aria-label="Main sections"><button class="primary-tab active" data-view="ranked">RANKED SOLO</button><button class="primary-tab" data-view="items">ITEM DATABASE</button><button class="primary-tab" data-view="arena">ARENA LAB</button><button class="primary-tab" data-view="heroes">HERO DATABASE</button></nav>
     <section id="tab-arena" class="tab-panel active">
-    <section class="intro"><div><h1>CHOOSE.<br/><em>FIGHT. WIN.</em></h1></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span>NEUTRAL MID DUEL</span></div></section>
+    <section class="intro"><div><h1>CHOOSE.<br/><em>FIGHT. WIN.</em></h1></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span></span></div></section>
     <section class="draft-layout">
       <aside class="picker-panel"><div class="section-head"><div><h2>CHOOSE YOUR FIGHTERS</h2></div><span class="count-pill" id="visible-count">0 HEROES</span></div>
         <div class="side-tabs"><button class="side-tab active" data-side="left">BLUE SIDE <span>01</span></button><button class="side-tab" data-side="right">RED SIDE <span>02</span></button></div>
@@ -77,7 +95,7 @@ app.innerHTML = `
         <div class="import-row"><label for="hero-import">＋ IMPORT HERO JSON</label><input id="hero-import" type="file" accept=".json,application/json" hidden/><span>Bring in another universe</span></div>
       </aside>
       <section class="arena-panel">
-        <div class="arena-head"><div><h2>THE MIDDLE LANE</h2></div></div>
+        <div class="arena-head"><div><h2>THE MIDDLE LANE</h2></div><label class="map-select-wrap"><span>MAP</span><select id="arena-map-select"></select></label></div>
         <div class="arena-wrap"><canvas id="arena" width="1000" height="640" aria-label="Pixel-art mid lane arena with two standing fighters"></canvas><div class="arena-overlay"><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
         <div class="versus-strip"><div class="versus-player blue"><div class="player-avatar" id="left-avatar"></div><div class="player-data"><small>BLUE SIDE · PLAYER 01</small><strong id="left-name">Select a hero</strong><span id="left-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="left-hp">—</b></div><div class="hp-track"><i id="left-hp-bar"></i></div></div></div><div class="versus-symbol">VS</div><div class="versus-player red"><div class="player-avatar" id="right-avatar"></div><div class="player-data"><small>RED SIDE · PLAYER 02</small><strong id="right-name">Select a hero</strong><span id="right-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="right-hp">—</b></div><div class="hp-track"><i id="right-hp-bar"></i></div></div></div></div>
         <div class="skill-hud"><div class="skill-side blue"><small>BLUE · REAL ABILITIES</small><div id="left-skills" class="skill-buttons"></div><div id="left-passives" class="passive-list"></div></div><div class="skill-side red"><small>RED · REAL ABILITIES</small><div id="right-skills" class="skill-buttons"></div><div id="right-passives" class="passive-list"></div></div></div><div class="loadout-hud"><div class="loadout-side blue"><small>BLUE · MATCH INVENTORY</small><div id="left-build" class="loadout-slots"></div></div><div class="loadout-side red"><small>RED · MATCH INVENTORY</small><div id="right-build" class="loadout-slots"></div></div></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
@@ -87,31 +105,31 @@ app.innerHTML = `
     <section class="stat-section"><div class="section-head"><div><h2>THE NUMBERS</h2></div><span class="muted">CROSS-GAME COMBAT PROFILE</span></div><div class="compare-grid" id="compare-grid"></div></section>
     </section>
     <section id="tab-ranked" class="tab-panel">
-      <div class="page-heading"><div><span class="eyebrow">COMPETITIVE 1V1</span><h1>RANKED <em>ARENA</em></h1><p>Pick one hero. Your opponent is selected immediately.</p></div><div class="rank-device">LOCAL PROFILE · THIS BROWSER</div></div>
+      <div class="page-heading"><div><h1>RANKED <em>1V1</em></h1></div></div>
       <div class="ranked-layout">
         <section class="ranked-main">
-          <div class="queue-switch"><button id="queue-cross" class="queue-card active"><span>01</span><b>CROSS-UNIVERSE</b><small>Any hero · any universe</small><i>Separate cross-universe ladder</i></button><button id="queue-discipline" class="queue-card"><span>02</span><b>DISCIPLINE LADDER</b><small>One game universe only</small><i>Independent rating per game</i></button></div>
-          <div class="discipline-row" id="discipline-row"><label for="ranked-discipline">DISCIPLINE</label><select id="ranked-discipline"><option value="dota2">Dota 2</option><option value="lol">League of Legends</option><option value="mlbb">Mobile Legends: Bang Bang</option><option value="hok">Honor of Kings</option><option value="brawl-stars">Brawl Stars</option></select></div>
-          <div class="rank-hero-pick"><div class="section-head"><div><span class="eyebrow">YOUR PICK</span><h2>CHOOSE YOUR HERO</h2></div><span class="count-pill" id="ranked-hero-count">— HEROES</span></div>
+          <div class="queue-switch"><button id="queue-cross" class="queue-card active"><span>01</span><b>CROSS-UNIVERSE</b><small>Any hero · any universe</small></button><button id="queue-discipline" class="queue-card"><span>02</span><b>DISCIPLINE LADDER</b><small>One game universe only</small></button></div>
+          <div class="discipline-row" id="discipline-row"><label for="ranked-discipline">DISCIPLINE</label><select id="ranked-discipline"><option value="dota2">Dota 2</option><option value="lol">League of Legends</option><option value="mlbb">Mobile Legends: Bang Bang</option><option value="hok">Honor of Kings</option><option value="brawl-stars">Brawl Stars</option><option value="smite2">SMITE 2</option><option value="aov">Arena of Valor</option></select></div>
+          <div class="ranked-matchmaking"><button id="find-ranked-game" class="btn-start find-ranked-game">⌕ FIND GAME</button><div id="ranked-map-stage" class="ranked-map-stage"><span>MAP SELECTION</span><b>Find a match to roll the arena.</b></div></div><div class="rank-hero-pick" id="ranked-hero-pick"><div class="section-head"><div><h2>CHOOSE YOUR HERO</h2></div><span class="count-pill" id="ranked-hero-count">— HEROES</span></div>
             <div class="search-wrap"><span>⌕</span><input id="ranked-search" placeholder="Search heroes..." autocomplete="off"/></div><div class="ranked-hero-grid" id="ranked-hero-grid"></div>
           </div>
           <div id="ranked-match-preview" class="ranked-match-preview"><span>OPPONENT PICK</span><b>Choose your hero to reveal the opponent.</b></div>
-          <button id="ranked-fight" class="btn-start ranked-fight" disabled>▶ START RANKED MATCH</button>
+          <button id="ranked-fight" class="btn-start ranked-fight" disabled>▶ ENTER ARENA</button>
         </section>
-        <aside class="ranked-sidebar"><div id="ranked-current" class="rank-current"></div><div class="rank-boards" id="rank-boards"></div><p class="rank-note">Rating is saved in this browser for this prototype. Cross-universe and each discipline have separate ladders. Online accounts and a global leaderboard require a shared backend and are not represented as active here.</p></aside>
+        <aside class="ranked-sidebar"><div id="ranked-current" class="rank-current"></div><div class="rank-boards" id="rank-boards"></div></aside>
       </div>
     </section>
     <section id="tab-items" class="tab-panel">
-      <div class="page-heading"><div><span class="eyebrow">EQUIPMENT ARCHIVE</span><h1>ITEM <em>DATABASE</em></h1><p>Browse equipment, gadgets and upgrades from every supported universe.</p></div><strong class="database-count" id="item-total">— ITEMS</strong></div>
+      <div class="page-heading"><div><h1>ITEM <em>DATABASE</em></h1><p>Browse equipment, gadgets and upgrades from every supported universe.</p></div><strong class="database-count" id="item-total">— ITEMS</strong></div>
       <div class="database-toolbar"><div class="search-wrap"><span>⌕</span><input id="item-search" placeholder="Search items, effects, stats..." autocomplete="off"/></div><div class="database-filters" id="item-filters"></div></div>
       <div class="database-layout"><div id="item-grid" class="database-grid"></div><aside id="item-detail" class="database-detail"><div class="detail-empty">Select an item to inspect its stats.</div></aside></div>
     </section>
     <section id="tab-heroes" class="tab-panel">
-      <div class="page-heading"><div><span class="eyebrow">CHARACTER ARCHIVE</span><h1>HERO <em>DATABASE</em></h1><p>Stories, combat profiles and abilities across all universes.</p></div><strong class="database-count" id="database-hero-total">— HEROES</strong></div>
+      <div class="page-heading"><div><h1>HERO <em>DATABASE</em></h1><p>Stories, combat profiles and abilities across all universes.</p></div><strong class="database-count" id="database-hero-total">— HEROES</strong></div>
       <div class="database-toolbar"><div class="search-wrap"><span>⌕</span><input id="database-hero-search" placeholder="Search heroes, lore, roles..." autocomplete="off"/></div><div class="database-filters" id="hero-db-filters"></div></div>
       <div class="database-layout"><div id="hero-db-grid" class="database-grid hero-database-grid"></div><aside id="hero-db-detail" class="database-detail"><div class="detail-empty">Select a hero to read their story and choose them.</div></aside></div>
     </section>
-    <footer><span>HERO VERSUS <b>© 2026</b></span><span id="data-updated">DATA SNAPSHOT</span></footer>
+    <footer><span>MOBA 1V1 <b>© 2026</b></span><span id="data-updated">DATA SNAPSHOT</span></footer>
   </main>
   <dialog id="sources-dialog"><div class="dialog-head"><div><span class="eyebrow">ROSTER PIPELINE</span><h2>DATA SOURCES</h2></div><button id="dialog-close">✕</button></div><div id="source-list"></div><p class="dialog-note">Rosters and portraits sync from the listed public sources. Character artwork and trademarks belong to their respective publishers.</p><a class="source-link" href="https://github.com/zmlsaggg/mobaherocomp" target="_blank" rel="noreferrer">VIEW SOURCE CODE ↗</a></dialog>
 `;
@@ -259,9 +277,9 @@ function renderRanked() {
   $("queue-discipline").classList.toggle("active",rankedQueue==="discipline");
   $("discipline-row").classList.toggle("visible",rankedQueue==="discipline");
   ($("ranked-discipline") as HTMLSelectElement).value=rankedDiscipline;
-  $("ranked-current").innerHTML=`<div class="rank-current-head"><span>${escapeHtml(queueLabel(key))} LADDER</span><b>${rating} MMR</b></div><div class="rank-emblem">${rankTier(rating)}</div><div class="rank-progress"><i style="width:${Math.max(0,Math.min(100,(rating%200)/2))}%"></i></div><div class="rank-record"><span>${wins} WINS</span><span>${losses} LOSSES</span><span>${played} MATCHES</span></div>`;
-  const keys=["cross","discipline:dota2","discipline:lol","discipline:mlbb","discipline:hok","discipline:brawl-stars"];
-  $("rank-boards").innerHTML=`<div class="rank-board-title">YOUR LADDERS</div>`+keys.map(itemKey=>`<div class="rank-board-row ${itemKey===key?"current":""}"><span>${escapeHtml(queueLabel(itemKey))}</span><b>${rankProfile.ratings[itemKey]??1000}</b><small>${rankTier(rankProfile.ratings[itemKey]??1000)}</small></div>`).join("");
+  $("ranked-current").innerHTML=`<div class="rank-current-head"><span>${escapeHtml(queueLabel(key))} LADDER</span><b>${rating} MMR</b></div><div class="rank-emblem">${rankTier(rating,queueGame(key))}</div><div class="rank-progress"><i style="width:${Math.max(0,Math.min(100,(rating%200)/2))}%"></i></div><div class="rank-record"><span>${wins} WINS</span><span>${losses} LOSSES</span><span>${played} MATCHES</span></div>`;
+  const keys=["cross",...games.filter(g=>g.id!=="all"&&g.id!=="custom").map(g=>"discipline:"+g.id)];
+  $("rank-boards").innerHTML=`<div class="rank-board-title">YOUR LADDERS</div>`+keys.map(itemKey=>`<div class="rank-board-row ${itemKey===key?"current":""}"><span>${escapeHtml(queueLabel(itemKey))}</span><b>${rankProfile.ratings[itemKey]??1000}</b><small>${rankTier(rankProfile.ratings[itemKey]??1000,queueGame(itemKey))}</small></div>`).join("");
   renderRankedHeroGrid();
   renderRankedPreview();
 }
@@ -305,7 +323,7 @@ function settleRankedMatch() {
   if(won)rankProfile.wins[key]=(rankProfile.wins[key]||0)+1;else rankProfile.losses[key]=(rankProfile.losses[key]||0)+1;
   saveRankProfile();
   $("battle-status").textContent=`RANKED ${won?"VICTORY":"DEFEAT"} · ${delta>=0?"+":""}${delta} MMR`;
-  $("arena-result").innerHTML+=`<small class="rank-result">${won?"+" : ""}${delta} MMR · ${rankTier(after)} · ${after} TOTAL</small>`;
+  $("arena-result").innerHTML+=`<small class="rank-result">${won?"+" : ""}${delta} MMR · ${rankTier(after,queueGame(key))} · ${after} TOTAL</small>`;
   renderRanked();
 }
 
@@ -367,7 +385,7 @@ function pickHeroForArena(heroId:string) {
 function resetDuel() {
   if (animation) cancelAnimationFrame(animation);
   stopArenaIdleAnimation();
-  duel = new Duel(getHero(leftId), getHero(rightId), gameItems);
+  duel = new Duel(getHero(leftId), getHero(rightId), gameItems, currentMap().obstacles);
   $("arena-result").classList.remove("show");
   $("arena-clock").textContent = "00:00";
   $("battle-status").textContent = "READY TO FIGHT";
@@ -571,7 +589,7 @@ function drawArena() {
   // Grass and shrubs frame the playable strip.
   for(let i=0;i<34;i++){const x=i*31;ctx.fillStyle=i%2?"#304e39":"#3e6343";ctx.fillRect(x,303+(i%3)*7,12,9);ctx.fillRect(x+5,294+(i%4)*6,8,12);}
   // Draw fighters and collidable scenery in back-to-front depth order.
-  const layers: { depth:number; draw:()=>void }[] = ARENA_OBSTACLES.map(obstacle=>({
+  const layers: { depth:number; draw:()=>void }[] = currentMap().obstacles.map(obstacle=>({
     depth:(obstacle.d1+obstacle.d2)/2,
     draw:()=>drawArenaObstacle(obstacle)
   }));
@@ -630,5 +648,8 @@ window.addEventListener("keydown", e => {
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load",()=>navigator.serviceWorker.register("/moba1v1/sw.js").catch(()=>undefined),{once:true});
 }
+$("arena-map-select").innerHTML=ARENA_MAPS.map(map=>`<option value="${map.id}">${map.name}</option>`).join("");
+$("arena-map-select").value=selectedMapId;
+$("arena-map-select").addEventListener("change",event=>{selectedMapId=(event.target as HTMLSelectElement).value;resetDuel();});
 renderFilters(); renderGrid(); renderSelection(); resetDuel(); drawArena(); renderItemFilters(); renderHeroDbFilters(); renderItemDatabase(); renderHeroDatabase(); renderRanked(); switchView("ranked");
 $("data-updated").textContent = "DATA UPDATED · " + new Date(data.generatedAt).toLocaleDateString();
