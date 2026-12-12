@@ -7,6 +7,8 @@ const sources = [];
 const heroes = [];
 const itemSources = [];
 const gameItems = [];
+const itemSyncFailures = new Set();
+let hokSkillTranslations = {};
 
 async function json(url) {
   let lastError;
