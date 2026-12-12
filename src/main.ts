@@ -1,9 +1,12 @@
 import dataset from "../data/heroes.json";
-import type { Hero, HeroDataset, GameId } from "./types";
+import gameItemDataset from "../data/game-items.json";
+import type { Hero, HeroDataset, GameItemDataset, GameId } from "./types";
 import { ARENA_OBSTACLES, Duel, type Fighter } from "./engine";
 import "./style.css";
 
 const data = dataset as HeroDataset;
+const itemData = gameItemDataset as GameItemDataset;
+const gameItems = itemData.items || [];
 const app = document.querySelector<HTMLDivElement>("#app")!;
 const games: { id: GameId | "all"; label: string }[] = [
   { id: "all", label: "All universes" }, { id: "dota2", label: "Dota 2" }, { id: "lol", label: "League" },
@@ -110,7 +113,7 @@ function renderSelection() {
   const a = getHero(leftId), b = getHero(rightId);
   for (const [side, h] of [["left",a],["right",b]] as const) {
     const avatar = $(side + "-avatar");
-    avatar.innerHTML = h?.image ? `<img src="${escapeHtml(h.image)}" alt="" onerror="this.remove()"/>` : "";
+    avatar.innerHTML = h?.image ? `<img src="${escapeHtml(h.image)}" alt="" onerror="this.remove()"/>` : `<span class="avatar-fallback">${escapeHtml((h?.name||"?").slice(0,2).toUpperCase())}</span>`;
     $(side + "-name").textContent = h?.name || "Select a hero";
     $(side + "-sub").textContent = h ? `${h.gameLabel} · ${h.title}` : "Awaiting champion";
   }
@@ -131,7 +134,7 @@ function renderCompare() {
 
 function resetDuel() {
   if (animation) cancelAnimationFrame(animation);
-  duel = new Duel(getHero(leftId), getHero(rightId));
+  duel = new Duel(getHero(leftId), getHero(rightId), gameItems);
   $("arena-result").classList.remove("show");
   $("arena-clock").textContent = "00:00";
   $("battle-status").textContent = "READY TO FIGHT";
