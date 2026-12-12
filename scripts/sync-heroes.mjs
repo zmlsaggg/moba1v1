@@ -6,9 +6,35 @@ const sources = [];
 const heroes = [];
 
 async function json(url) {
-  const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.1 (+https://github.com/zmlsaggg/mobaherocomp)" } });
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${url}`);
-  return response.json();
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.1 (+https://github.com/zmlsaggg/mobaherocomp)" } });
+      if (!response.ok) {
+        const error = new Error(`${response.status} ${response.statusText} from ${url}`);
+        if (response.status < 500 && response.status !== 429) throw error;
+        lastError = error;
+      } else {
+        return await response.json();
+      }
+    } catch (error) {
+      lastError = error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
+  }
+  throw lastError;
+}
+
+async function mapLimit(items, limit, mapper) {
+  const output = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const index = next++;
+      output[index] = await mapper(items[index], index);
+    }
+  }));
+  return output;
 }
 
 async function syncDota() {
@@ -61,10 +87,10 @@ async function syncMlbb() {
   const listUrl = base + "/api/v1/heroes";
   const payload = await json(listUrl);
   const rows = payload.data || [];
-  const details = await Promise.all(rows.map(async (h) => {
+  const details = await mapLimit(rows, 5, async (h) => {
     try { return (await json(`${base}/api/v1/heroes/${encodeURIComponent(h.slug)}`)).data; }
     catch (error) { console.warn(`MLBB detail unavailable for ${h.slug}:`, error.message); return h; }
-  }));
+  });
   const mapped = details.map(h => {
     const stats = h.stats || {};
     const num = (v, fallback) => Number.parseFloat(v) || fallback;
