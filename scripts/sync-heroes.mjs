@@ -2,27 +2,35 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
 const OUTPUT = new URL("../data/heroes.json", import.meta.url);
+const ITEMS_OUTPUT = new URL("../data/game-items.json", import.meta.url);
 const sources = [];
 const heroes = [];
+const itemSources = [];
+const gameItems = [];
 
 async function json(url) {
   let lastError;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.1 (+https://github.com/zmlsaggg/mobaherocomp)" } });
+      const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.2 (+https://github.com/zmlsaggg/mobaherocomp)" } });
       if (!response.ok) {
         const error = new Error(`${response.status} ${response.statusText} from ${url}`);
         if (response.status < 500 && response.status !== 429) throw error;
         lastError = error;
-      } else {
-        return await response.json();
-      }
+      } else return await response.json();
     } catch (error) {
       lastError = error;
+      if (error?.message?.startsWith("4")) throw error;
     }
-    await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
+    await new Promise(resolve => setTimeout(resolve, 600 * (attempt + 1)));
   }
   throw lastError;
+}
+
+async function text(url) {
+  const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.2" } });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${url}`);
+  return response.text();
 }
 
 async function mapLimit(items, limit, mapper) {
@@ -31,155 +39,223 @@ async function mapLimit(items, limit, mapper) {
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
     while (next < items.length) {
       const index = next++;
-      output[index] = await mapper(items[index], index);
+      try { output[index] = await mapper(items[index], index); }
+      catch (error) { output[index] = null; console.warn("Record skipped:", error?.message || error); }
     }
   }));
   return output;
 }
 
+const asArray = value => Array.isArray(value) ? value : [];
+const cleanText = value => String(value ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+
 async function syncDota() {
   const url = "https://api.opendota.com/api/heroStats";
-  const rows = await json(url);
+  const [rows, heroAbilities, abilityConstants, itemConstants, itemFeed] = await Promise.all([
+    json(url),
+    json("https://api.opendota.com/api/constants/hero_abilities"),
+    json("https://api.opendota.com/api/constants/abilities"),
+    json("https://api.opendota.com/api/constants/items").catch(() => ({})),
+    json("https://www.dota2.com/datafeed/itemlist?language=english").catch(() => null)
+  ]);
   const mapped = rows.map(h => {
+    const short = h.name.replace(/^npc_dota_hero_/, "");
     const avgAttack = ((Number(h.base_attack_min)||45) + (Number(h.base_attack_max)||55)) / 2;
     const health = (Number(h.base_health) || 120) + (Number(h.base_str) || 20) * 22;
-    const attackRate = Number(h.attack_rate) || 1.7;
+    const keys = asArray(heroAbilities[h.name]?.abilities).filter(key => key && key !== "generic_hidden" && !key.startsWith("special_bonus"));
+    const abilityDetails = [...new Set(keys)].slice(0, 6).map(key => {
+      const meta = abilityConstants[key] || {};
+      const name = meta.dname || meta.name || key.replace(/^[a-z0-9]+_/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      return { id:key, name, kind:"active", icon: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${key}.png`, description:cleanText(meta.desc || meta.dname || ""), cooldown:Number(String(meta.cd || "").split(" ")[0]) || undefined, source:"OpenDota constants" };
+    });
+    const passives = abilityDetails.filter(a => /passive/i.test(a.description)).map(a => ({...a,kind:"passive"}));
     return {
-      id: `dota2:${h.name.replace(/^npc_dota_hero_/, "")}`, name: h.localized_name || h.name,
-      game: "dota2", gameLabel: "Dota 2", title: h.localized_name || h.name,
-      image: h.img ? `https://cdn.cloudflare.steamstatic.com${h.img.split("?")[0]}` : undefined,
-      battleImage: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${h.name.replace(/^npc_dota_hero_/, "")}_full.png`,
-      roles: h.roles || [], attackType: String(h.attack_type).toLowerCase() === "ranged" ? "ranged" : "melee",
-      stats: { health, attack: avgAttack, armor: ((Number(h.base_armor)||0) + (Number(h.base_agi)||0)/6) * 6, speed: Number(h.move_speed)||300, range: Number(h.attack_range)||150, attackRate },
-      abilities: [], source: "OpenDota", sourceUrl: url
+      id: `dota2:${short}`, name: h.localized_name || h.name,
+      game:"dota2",gameLabel:"Dota 2",title:h.localized_name||h.name,
+      image:h.img? `https://cdn.cloudflare.steamstatic.com${h.img.split("?")[0]}`:undefined,
+      battleImage:undefined,
+      roles:h.roles||[],attackType:String(h.attack_type).toLowerCase()==="ranged"?"ranged":"melee",
+      stats:{health,attack:avgAttack,armor:((Number(h.base_armor)||0)+(Number(h.base_agi)||0)/6)*6,speed:Number(h.move_speed)||300,range:Number(h.attack_range)||150,attackRate:Number(h.attack_rate)||1.7},
+      abilities:abilityDetails.map(a=>a.name),abilityDetails,
+      source:"OpenDota",sourceUrl:url
     };
   });
   heroes.push(...mapped);
-  sources.push({ id:"opendota",label:"OpenDota",status:"live · fetched during build",count:mapped.length,url });
-  console.log(`OpenDota: ${mapped.length} heroes`);
+  const items = Object.entries(itemConstants || {}).map(([key,item]) => ({
+    id:`dota2:${key}`,game:"dota2",name:item.dname||item.name||key.replace(/^item_/,"").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()),
+    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,
+    icon:item.img? `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/items/${item.img.split("/").pop().replace(".png","")}_lg.png`: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${key}.png`,
+    description:cleanText(item.desc||item.notes||""),tags:[item.qual,item.dmg_type].filter(Boolean),source:"OpenDota item constants"
+  }));
+  const feedItems = itemFeed?.result?.data?.itemabilities || itemFeed?.data?.itemabilities || [];
+  const feedByName = new Map(feedItems.map(item=>[item.name, item]));
+  for(const item of items){const feed=feedByName.get(`item_${item.id.split(":")[1]}`);if(feed){item.name=feed.name_english_loc||feed.name_loc||item.name;item.neutralTier=Number(feed.neutral_item_tier);}}
+  gameItems.push(...items);
+  sources.push({id:"opendota",label:"OpenDota + Valve Dota data feed",status:"live · abilities and item catalog",count:mapped.length,url});
+  itemSources.push({game:"dota2",label:"OpenDota constants + Valve item list",count:items.length,url:"https://www.dota2.com/datafeed/itemlist?language=english"});
+  console.log(`Dota 2: ${mapped.length} heroes, ${items.length} items, ${mapped.reduce((n,h)=>n+h.abilityDetails.length,0)} named abilities`);
 }
 
 async function syncLeague() {
   const versions = await json("https://ddragon.leagueoflegends.com/api/versions.json");
   const version = versions[0];
-  const url = `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`;
-  const payload = await json(url);
-  const mapped = Object.values(payload.data).map((h) => ({
-    id: `lol:${h.id}`, name: h.name, game:"lol", gameLabel:"League of Legends", title:h.title,
-    image:`https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${h.image.full}`,
-    battleImage:`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${h.id}_0.jpg`,
-    roles:h.tags || [], attackType:Number(h.stats.attackrange)>250?"ranged":"melee",
-    stats:{
-      health:Number(h.stats.hp)||600, attack:Number(h.stats.attackdamage)||55,
-      armor:Number(h.stats.armor)||25, speed:Number(h.stats.movespeed)||330,
-      range:Number(h.stats.attackrange)||175, attackRate:1.6
-    },
-    abilities:[...(h.spells||[]).map(s=>s.name),h.passive?.name].filter(Boolean),
-    source:"Riot Data Dragon",sourceUrl:"https://developer.riotgames.com/docs/lol#data-dragon",updatedAt:version,
-    description:h.blurb
-  }));
-  heroes.push(...mapped);
-  sources.push({id:"riot",label:"Riot Data Dragon",status:`live · patch ${version}`,count:mapped.length,url});
-  console.log(`League: ${mapped.length} champions (patch ${version})`);
-}
-
-
-async function syncMlbb() {
-  const base = "https://mlbbdex.com";
-  const url = base + "/api/v1/heroes";
-  const payload = await json(url);
-  const rows = payload.data || [];
-  const mapped = rows.map(h => {
-    const ratings = h.ratings || {};
-    const durability = Number(ratings.durability) || 5;
-    const offense = Number(ratings.offense) || 5;
-    const portrait = `${base}/visuels/heros/${h.slug}/portrait.webp`;
+  const base = `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/`;
+  const [payload, itemPayload] = await Promise.all([json(base+"champion.json"),json(base+"item.json")]);
+  const rows = Object.values(payload.data);
+  const details = await mapLimit(rows,12,async h=>{
+    const d=await json(base+`champion/${h.id}.json`);
+    return d.data?.[h.id] || h;
+  });
+  const mapped = details.filter(Boolean).map(h=>{
+    const abilityDetails=[
+      ...(h.passive?.name?[{id:h.passive.image?.full||h.id+"_passive",name:h.passive.name,kind:"passive",icon:`https://ddragon.leagueoflegends.com/cdn/${version}/img/passive/${h.passive.image?.full||""}`,description:cleanText(h.passive.description),source:"Riot Data Dragon"}]:[]),
+      ...asArray(h.spells).map((spell,index)=>({id:spell.id||`${h.id}-${index}`,name:spell.name,kind:"active",icon:`https://ddragon.leagueoflegends.com/cdn/${version}/img/spell/${spell.image?.full||""}`,description:cleanText(spell.description),cooldown:Number(spell.cooldown?.[0])||undefined,source:"Riot Data Dragon"}))
+    ];
     return {
-      id: `mlbb:${h.slug}`, name: h.name, game: "mlbb", gameLabel: "Mobile Legends: Bang Bang",
-      title: h.title || h.name, image: portrait, battleImage: portrait,
-      roles: h.roles || [], attackType: "melee",
-      stats: { health: 450 + durability * 80, attack: 35 + offense * 10, armor: 15 + durability * 3, speed: 260, range: 180, attackRate: 1.65 },
-      abilities: h.skills || [],
-      source: "MLBBDex / Mobile Legends Wiki", sourceUrl: `${base}/en/hero/${h.slug}`,
-      description: (h.specialties || []).join(" · ")
+      id:`lol:${h.id}`,name:h.name,game:"lol",gameLabel:"League of Legends",title:h.title,
+      image:`https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${h.image.full}`,
+      battleImage:undefined,roles:h.tags||[],attackType:Number(h.stats.attackrange)>250?"ranged":"melee",
+      stats:{health:Number(h.stats.hp)||600,attack:Number(h.stats.attackdamage)||55,armor:Number(h.stats.armor)||25,speed:Number(h.stats.movespeed)||330,range:Number(h.stats.attackrange)||175,attackRate:Number(h.stats.attackspeed)||.65},
+      abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
+      source:"Riot Data Dragon",sourceUrl:"https://developer.riotgames.com/docs/lol#data-dragon",updatedAt:version,description:h.blurb
     };
   });
   heroes.push(...mapped);
-  sources.push({ id:"mlbbdex", label:"MLBBDex", status:"live · community wiki data + portrait CDN", count:mapped.length, url });
-  console.log(`MLBB: ${mapped.length} heroes`);
+  const items=Object.entries(itemPayload.data||{}).filter(([id,item])=>item.maps?.["11"]&&item.gold?.purchasable!==false&&item.inStore!==false).map(([id,item])=>({
+    id:`lol:${id}`,game:"lol",name:item.name,kind:"item",category:(item.tags||[])[0]||"Equipment",
+    cost:Number(item.gold?.total)||0,icon:`https://ddragon.leagueoflegends.com/cdn/${version}/img/item/${id}.png`,
+    description:cleanText(item.description),tags:item.tags||[],source:"Riot Data Dragon"
+  })).filter(item=>item.cost>0);
+  gameItems.push(...items);
+  sources.push({id:"riot",label:"Riot Data Dragon",status:`live · patch ${version} · champion spell detail`,count:mapped.length,url:base+"champion.json"});
+  itemSources.push({game:"lol",label:"Riot Data Dragon item catalog",count:items.length,url:base+"item.json"});
+  console.log(`League: ${mapped.length} champions, ${items.length} items`);
+}
+
+async function syncMlbb() {
+  const base="https://mlbbdex.com";
+  const url=base+"/api/v1/heroes";
+  const payload=await json(url),rows=payload.data||[];
+  const details=await mapLimit(rows,10,async h=>({row:h,detail:await json(`${base}/api/v1/heroes/${h.slug}`)}));
+  const mapped=details.filter(Boolean).map(({row:h,detail})=>{
+    const d=detail.data||detail;
+    const ratings=h.ratings||d.ratings||{};
+    const durability=Number(ratings.durability)||5,offense=Number(ratings.offense)||5;
+    const portrait=d.images?.portrait? (d.images.portrait.startsWith("http")?d.images.portrait:base+d.images.portrait):`${base}/visuels/heros/${h.slug}/portrait.webp`;
+    const abilityDetails=asArray(d.skills).map((skill,index)=>({
+      id:`mlbb:${h.slug}:skill:${index}`,name:skill.name||`Skill ${index+1}`,
+      kind:index===0?"passive":"active",description:cleanText(skill.description||""),cooldown:Number(skill.cooldown?.[0]||skill.cooldown)||undefined,
+      icon:skill.icon?(skill.icon.startsWith("http")?skill.icon:base+skill.icon):undefined,source:"MLBBDex / Mobile Legends Wiki"
+    }));
+    return {
+      id:`mlbb:${h.slug}`,name:d.name||h.name,game:"mlbb",gameLabel:"Mobile Legends: Bang Bang",
+      title:d.title||h.title||h.name,image:portrait,battleImage:undefined,roles:d.roles||h.roles||[],attackType:/ranged|hybrid/i.test(d.attackType||"")?"ranged":"melee",
+      stats:{health:450+durability*80,attack:35+offense*10,armor:15+durability*3,speed:Number(d.stats?.movement_spd)||260,range:180,attackRate:1.65},
+      abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
+      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:`${base}/en/hero/${h.slug}`,description:(d.specialties||h.specialties||[]).join(" · ")
+    };
+  });
+  heroes.push(...mapped);
+  const itemPayload=await json(base+"/api/v1/items");
+  const itemRows=Array.isArray(itemPayload.data)?itemPayload.data:Object.values(itemPayload.data||{});
+  const items=itemRows.map(item=>({
+    id:`mlbb:${item.id||item.slug||item.name}`,game:"mlbb",name:item.name,kind:"item",category:item.category||item.type||"Equipment",
+    cost:Number(item.price||item.cost||item.price?.gold)||0,
+    icon:item.image?(item.image.startsWith("http")?item.image:base+item.image):item.icon?(item.icon.startsWith("http")?item.icon:base+item.icon):undefined,
+    description:cleanText(item.passive||item.description||item.stats||""),tags:[item.category,item.type].filter(Boolean),
+    source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+  })).filter(item=>item.name);
+  gameItems.push(...items);
+  sources.push({id:"mlbbdex",label:"MLBBDex hero profiles",status:"live · detailed skills and profile data",count:mapped.length,url});
+  itemSources.push({game:"mlbb",label:"MLBBDex item catalog",count:items.length,url:base+"/api/v1/items"});
+  console.log(`MLBB: ${mapped.length} heroes, ${items.length} items`);
+}
+
+function extractTencentSkills(html) {
+  const section=html.split(/技能介绍/)[1]?.split(/铭文搭配建议|技能加点建议|英雄关系/)[0]||html;
+  const text=cleanText(section.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," "));
+  const matches=[...text.matchAll(/([\p{Script=Han}A-Za-z0-9·：]{2,24})冷却值[:：]\s*([0-9./-]+)/gu)];
+  return matches.slice(0,6).map((match,index)=>({
+    id:`hok-skill-${index}`,name:match[1].trim(),kind:index===0?"passive":"active",cooldown:Number(match[2].split("/")[0])||undefined,
+    description:text.slice((match.index||0)+match[0].length,(matches[index+1]?.index||text.length)).slice(0,380),
+    source:"Tencent official hero detail"
+  })).filter(skill=>skill.name);
 }
 
 async function syncHonorOfKings() {
-  const url = "https://pvp.qq.com/web201605/js/herolist.json";
-  const rows = await json(url);
-  const names = JSON.parse(await readFile(new URL("../data/hok-name-map.json", import.meta.url), "utf8"));
-  const battleArt = JSON.parse(await readFile(new URL("../data/hok-battle-art.json", import.meta.url), "utf8"));
-  const mapped = rows.map(h => {
-    const id = Number(h.ename);
-    const nativeName = String(h.cname || "").trim();
-    const romanized = String(h.id_name || "").replace(/[_-]+/g, " ").replace(/\b[a-z]/g, c => c.toUpperCase()).trim();
-    const name = names[String(id)] || romanized || `Hero ${id || ""}`.trim();
-    const image = h.iconUrl || (id ? `https://game.gtimg.cn/images/yxzj/img201606/heroimg/${id}/${id}.jpg` : undefined);
-    const roleNames = { "1":"Fighter", "2":"Mage", "3":"Tank", "4":"Assassin", "5":"Marksman", "6":"Support" };
-    const roles = [h.hero_type, h.new_type].filter(Boolean).map(value => roleNames[String(value)] || String(value));
-    const attackType = roles.some(role => ["Mage", "Marksman", "Support"].includes(role)) ? "ranged" : "melee";
-    return {
-      id: `hok:${id || encodeURIComponent(nativeName)}`, name, nativeName,
-      battleImage: battleArt[String(id)] || image,
-      game: "hok", gameLabel: "Honor of Kings", title: roles.join(" / ") || "Hero",
-      image, roles, attackType,
-      stats: { health: 700, attack: 58, armor: 28, speed: 330, range: 170, attackRate: 1.65 },
-      abilities: [], source: "Tencent / Honor of Kings official hero catalogue", sourceUrl: url,
-      description: h.skin_name || ""
-    };
+  const url="https://pvp.qq.com/web201605/js/herolist.json";
+  const rows=await json(url);
+  const names=JSON.parse(await readFile(new URL("../data/hok-name-map.json",import.meta.url),"utf8"));
+  const battleArt=JSON.parse(await readFile(new URL("../data/hok-battle-art.json",import.meta.url),"utf8"));
+  const details=await mapLimit(rows,8,async h=>{
+    const pageUrl=`https://pvp.qq.com/web201605/herodetail/${h.id_name}.shtml`;
+    try{return {hero:h,skills:extractTencentSkills(await text(pageUrl))};}catch{return {hero:h,skills:[]};}
+  });
+  const mapped=details.filter(Boolean).map(({hero:h,skills})=>{
+    const id=Number(h.ename),nativeName=String(h.cname||"").trim();
+    const romanized=String(h.id_name||"").replace(/[_-]+/g," ").replace(/\b[a-z]/g,c=>c.toUpperCase()).trim();
+    const name=names[String(id)]||romanized||`Hero ${id||""}`.trim();
+    const image=h.iconUrl||(id?`https://game.gtimg.cn/images/yxzj/img201606/heroimg/${id}/${id}.jpg`:undefined);
+    const roleNames={"1":"Fighter","2":"Mage","3":"Tank","4":"Assassin","5":"Marksman","6":"Support"};
+    const roles=[h.hero_type,h.new_type].filter(Boolean).map(value=>roleNames[String(value)]||String(value));
+    return {id:`hok:${id||encodeURIComponent(nativeName)}`,name,nativeName,game:"hok",gameLabel:"Honor of Kings",title:roles.join(" / ")||"Hero",image,battleImage:undefined,roles,
+      attackType:roles.some(role=>["Mage","Marksman","Support"].includes(role))?"ranged":"melee",
+      stats:{health:700,attack:58,armor:28,speed:330,range:170,attackRate:1.65},
+      abilities:skills.filter(s=>s.kind==="active").map(s=>s.name),abilityDetails:skills,
+      source:"Tencent official hero catalog + hero details",sourceUrl:pageUrlPlaceholder(h.id_name),description:h.skin_name||""};
   });
   heroes.push(...mapped);
-  sources.push({ id:"hok-tencent", label:"Tencent Honor of Kings official catalogue", status:"live · official JSON + CDN portraits", count:mapped.length, url });
-  console.log(`Honor of Kings: ${mapped.length} heroes`);
+  const itemUrl="https://pvp.qq.com/web201605/js/item.json";
+  let itemRows=[];try{const payload=await json(itemUrl);itemRows=Array.isArray(payload)?payload:Object.values(payload.data||payload); }catch(error){console.warn("HoK item feed unavailable:",error.message);}
+  const items=itemRows.map(item=>({id:`hok:${item.item_id||item.id}`,game:"hok",name:item.item_name||item.name,kind:"item",category:item.item_type||"Equipment",
+    cost:Number(item.total_price||item.price)||0,icon:`https://game.gtimg.cn/images/yxzj/img201606/itemimg/${item.item_id||item.id}.jpg`,
+    description:cleanText(item.des1||item.des2||""),tags:[item.item_type].filter(Boolean),source:"Tencent item catalog"})).filter(item=>item.name);
+  gameItems.push(...items);
+  sources.push({id:"hok-tencent",label:"Tencent official hero list + hero detail pages",status:"live · English names and parsed native skill names",count:mapped.length,url});
+  itemSources.push({game:"hok",label:"Tencent item catalog",count:items.length,url:itemUrl});
+  console.log(`Honor of Kings: ${mapped.length} heroes, ${items.length} items, ${mapped.reduce((n,h)=>n+h.abilityDetails.length,0)} parsed skills`);
 }
+function pageUrlPlaceholder(slug){return `https://pvp.qq.com/web201605/herodetail/${slug}.shtml`;}
 
 async function syncBrawlStars() {
-  const url = "https://api.brawlapi.com/v1/brawlers";
-  const payload = await json(url);
-  const rows = (payload.list || []).filter(h => h.released !== false);
-  const mapped = rows.map(h => {
-    const className = h.class?.name || "Fighter";
-    const classLower = className.toLowerCase();
-    const tank = /tank/.test(classLower);
-    const support = /support|controller/.test(classLower);
-    const assassin = /assassin/.test(classLower);
-    const ranged = /marksman|artillery/.test(classLower);
-    return {
-      id: `brawl-stars:${h.id}`, name: h.name, game: "brawl-stars", gameLabel: "Brawl Stars",
-      title: h.rarity?.name ? `${h.rarity.name} · ${className}` : className,
-      image: h.imageUrl2 || h.imageUrl, battleImage: h.imageUrl2 || h.imageUrl, roles: [className, h.rarity?.name].filter(Boolean),
-      attackType: ranged || support ? "ranged" : "melee",
-      stats: { health: tank ? 900 : support ? 650 : 600, attack: assassin ? 72 : ranged ? 58 : 62, armor: tank ? 38 : 20, speed: 300, range: ranged ? 500 : 180, attackRate: 1.45 },
-      abilities: [...(h.starPowers || []), ...(h.gadgets || [])].map(x => x.name).filter(Boolean).slice(0, 8),
-      source: "BrawlAPI / Brawlify", sourceUrl: h.link || url,
-      description: h.description || ""
-    };
+  const url="https://api.brawlapi.com/v1/brawlers";
+  const payload=await json(url),rows=(payload.list||[]).filter(h=>h.released!==false);
+  const mapped=rows.map(h=>{
+    const className=h.class?.name||"Fighter",lower=className.toLowerCase(),tank=/tank/.test(lower),support=/support|controller/.test(lower),assassin=/assassin/.test(lower),ranged=/marksman|artillery/.test(lower);
+    const starPowers=(h.starPowers||[]).filter(x=>x.released!==false),gadgets=(h.gadgets||[]).filter(x=>x.released!==false);
+    const abilityDetails=[
+      ...starPowers.map(x=>({id:String(x.id),name:x.name,kind:"star-power",icon:x.imageUrl,description:cleanText(x.description),source:"BrawlAPI / Brawlify"})),
+      ...gadgets.map(x=>({id:String(x.id),name:x.name,kind:"gadget",icon:x.imageUrl,description:cleanText(x.description),source:"BrawlAPI / Brawlify"}))
+    ];
+    const image=h.imageUrl2||h.imageUrl;
+    return {id:`brawl-stars:${h.id}`,name:h.name,game:"brawl-stars",gameLabel:"Brawl Stars",title:h.rarity?.name?`${h.rarity.name} · ${className}`:className,
+      image,battleImage:undefined,roles:[className,h.rarity?.name].filter(Boolean),attackType:ranged||support?"ranged":"melee",
+      stats:{health:tank?900:support?650:600,attack:assassin?72:ranged?58:62,armor:tank?38:20,speed:300,range:ranged?500:180,attackRate:1.45},
+      abilities:gadgets.map(x=>x.name).filter(Boolean),abilityDetails,source:"BrawlAPI / Brawlify",sourceUrl:h.link||url,description:h.description||""};
   });
   heroes.push(...mapped);
-  sources.push({ id:"brawlapi", label:"BrawlAPI / Brawlify CDN", status:"live · game data mirror", count:mapped.length, url });
-  console.log(`Brawl Stars: ${mapped.length} brawlers`);
+  for(const h of rows){
+    for(const gadget of h.gadgets||[])gameItems.push({id:`brawl-stars:gadget:${gadget.id}`,game:"brawl-stars",name:gadget.name,kind:"gadget",category:"Gadget",icon:gadget.imageUrl,description:cleanText(gadget.description),source:"BrawlAPI / Brawlify"});
+    for(const star of h.starPowers||[])gameItems.push({id:`brawl-stars:star-power:${star.id}`,game:"brawl-stars",name:star.name,kind:"star-power",category:"Star Power",icon:star.imageUrl,description:cleanText(star.description),source:"BrawlAPI / Brawlify"});
+  }
+  sources.push({id:"brawlapi",label:"BrawlAPI / Brawlify",status:"live · gadgets and star powers included",count:mapped.length,url});
+  itemSources.push({game:"brawl-stars",label:"BrawlAPI gadgets and star powers",count:gameItems.filter(x=>x.game==="brawl-stars").length,url});
+  console.log(`Brawl Stars: ${mapped.length} brawlers, ${gameItems.filter(x=>x.game==="brawl-stars").length} loadout abilities`);
 }
 
 async function main() {
-  const results = await Promise.allSettled([syncDota(),syncLeague(),syncMlbb(),syncHonorOfKings(),syncBrawlStars()]);
-  const failures = results.filter(r=>r.status==="rejected");
-  if (!heroes.length) {
-    const old = JSON.parse(await readFile(OUTPUT,"utf8"));
-    throw new Error("All roster sources failed; keeping existing dataset. " + failures.map(f=>f.reason).join("; "));
-  }
-  for(const failure of failures) console.warn("Source unavailable:",failure.reason?.message||failure.reason);
-  const old = JSON.parse(await readFile(OUTPUT,"utf8").catch(()=>"{\"heroes\":[]}"));
-  const syncedGames = new Set(heroes.map(h=>h.game));
-  const preserved = (old.heroes||[]).filter(h=>!syncedGames.has(h.game));
-  const payload = { generatedAt:new Date().toISOString(), sources:[...sources,...(old.sources||[]).filter(s=>!sources.some(n=>n.id===s.id))], heroes:[...heroes,...preserved] };
+  const old=JSON.parse(await readFile(OUTPUT,"utf8").catch(()=>"{\"heroes\":[],\"sources\":[]}"));
+  const oldItems=JSON.parse(await readFile(ITEMS_OUTPUT,"utf8").catch(()=>"{\"items\":[],\"sources\":[]}"));
+  const results=await Promise.allSettled([syncDota(),syncLeague(),syncMlbb(),syncHonorOfKings(),syncBrawlStars()]);
+  const failedGames=new Set(results.map((result,index)=>result.status==="rejected"?["dota2","lol","mlbb","hok","brawl-stars"][index]:null).filter(Boolean));
+  for(const failure of results.filter(r=>r.status==="rejected"))console.warn("Source unavailable; preserving previous data:",failure.reason?.message||failure.reason);
+  const syncedGames=new Set(heroes.map(h=>h.game));
+  const preservedHeroes=(old.heroes||[]).filter(h=>!syncedGames.has(h.game));
+  const heroPayload={generatedAt:new Date().toISOString(),sources:[...sources,...(old.sources||[]).filter(s=>!sources.some(n=>n.id===s.id))],heroes:[...heroes,...preservedHeroes]};
+  const preservedItems=(oldItems.items||[]).filter(item=>failedGames.has(item.game));
+  const itemPayload={generatedAt:new Date().toISOString(),sources:[...itemSources,...(oldItems.sources||[]).filter(s=>failedGames.has(s.game))],items:[...new Map([...gameItems,...preservedItems].map(item=>[item.id,item])).values()]};
   await mkdir(dirname(new URL(OUTPUT).pathname),{recursive:true});
-  await writeFile(OUTPUT,JSON.stringify(payload,null,2)+"\n");
-  console.log(`Saved ${payload.heroes.length} heroes from ${payload.sources.length} sources.`);
+  await Promise.all([writeFile(OUTPUT,JSON.stringify(heroPayload,null,2)+"\n"),writeFile(ITEMS_OUTPUT,JSON.stringify(itemPayload,null,2)+"\n")]);
+  console.log(`Saved ${heroPayload.heroes.length} heroes and ${itemPayload.items.length} game items.`);
 }
-
 main().catch(error=>{console.error(error);process.exitCode=1;});
