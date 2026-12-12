@@ -1,6 +1,6 @@
-# HERO VERSUS
+# MOBA 1v1
 
-**One lane. Every universe.** A cross-game 1v1 hero duel simulator.
+A cross-game 1v1 fighting simulator. Ranked Solo is the default landing page; Arena Lab is the manual test environment.
 
 Pick two characters from different MOBA universes and let them fight on a shared neutral mid lane. The prototype now has a playable draft, source-backed hero art, a 2D lane with obstacle-aware movement, action reactions, a bot skill HUD, matchup stats, and a source-aware roster pipeline.
 
