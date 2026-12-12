@@ -184,21 +184,20 @@ async function syncMlbb() {
   console.log("MLBB: "+mapped.length+" heroes, "+items.length+" items");
 }
 function extractTencentSkills(html) {
-  const section=html.split(/技能介绍/)[1]?.split(/铭文搭配建议|技能加点建议|英雄关系/)[0]||html;
-  const showListStarts=[...section.matchAll(/<div[^>]*class=["'][^"']*\bshow-list\b[^"']*["'][^>]*>/gi)];
-  const iconList=html.match(/<ul[^>]*class=["'][^"']*\bskill-u1\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/i)?.[1]||"";
-  const icons=[...iconList.matchAll(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/gi)].map(match=>match[1].startsWith("//")?"https:"+match[1]:match[1]);
-  const blocks=showListStarts.map((start,index)=>{
-    const from=start.index+start[0].length,to=showListStarts[index+1]?.index??section.length,block=section.slice(from,to);
-    const skillName=cleanText(block.match(/<b[^>]*>([\s\S]*?)<\/b>/i)?.[1]||"");
-    const skillDesc=cleanText(block.match(/<p[^>]*class=["'][^"']*skill-desc[^"']*["'][^>]*>([\s\S]*?)<\/p>/i)?.[1]||"");
-    const cooldownText=cleanText(block.match(/冷却值\s*[:：]\s*([^<\s]+)/u)?.[1]||"");
-    return {name:skillName,description:skillDesc,cooldown:Number(cooldownText.split("/")[0])||undefined,icon:icons[index]};
-  }).filter(skill=>skill.name);
-  if(blocks.length) return blocks.slice(0,5).map((skill,index)=>({id:"hok-skill-"+index,...skill,kind:index===0?"passive":"active",nativeName:skill.name,source:"Tencent official hero detail"}));
-  const normalized=cleanText(section.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," "));
-  const matches=[...normalized.matchAll(/([^\s]{2,24})冷却值\s*[:：]\s*([0-9./-]+)/gu)];
-  return matches.slice(0,5).map((match,index)=>({id:"hok-skill-"+index,name:match[1],nativeName:match[1],description:normalized.slice((match.index||0)+match[0].length,(matches[index+1]?.index||normalized.length)).slice(0,380),cooldown:Number(match[2].split("/")[0])||undefined,kind:index===0?"passive":"active",source:"Tencent official hero detail"}));
+  // Search the entire decoded page instead of trusting the first heading occurrence:
+  // Tencent pages repeat section labels in navigation and hidden templates.
+  const source=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ");
+  const normalized=cleanText(source.replace(/<[^>]+>/g," "));
+  const matches=[...normalized.matchAll(/([^\s]{2,32})\s*冷却值\s*[:：]\s*([0-9./-]+)/gu)];
+  return matches.slice(0,5).map((match,index)=>({
+    id:"hok-skill-"+index,
+    name:match[1].trim(),
+    nativeName:match[1].trim(),
+    description:normalized.slice((match.index||0)+match[0].length,(matches[index+1]?.index||normalized.length)).slice(0,500),
+    cooldown:Number(match[2].split("/")[0])||undefined,
+    kind:index===0?"passive":"active",
+    source:"Tencent official hero detail"
+  })).filter(skill=>skill.name);
 }
 
 async function translateHokNames(values) {
@@ -226,36 +225,51 @@ async function syncHonorOfKings() {
   const rows=await json(url);
   const names=JSON.parse(await readFile(new URL("../data/hok-name-map.json",import.meta.url),"utf8"));
   const battleArt=JSON.parse(await readFile(new URL("../data/hok-battle-art.json",import.meta.url),"utf8"));
-  // Tencent hero detail pages are GBK encoded; text() now decodes their declared charset.
+
+  // One bulk mirror request contains the full Chinese-keyed hero map and its skill arrays.
+  // This avoids 140 per-hero requests to an API that currently returns 503 for that route.
+  let bulkHeroes={};
+  try {
+    const bulkPayload=await json("https://qing762.is-a.dev/api/wangzhe");
+    bulkHeroes=bulkPayload.main||bulkPayload.data?.main||bulkPayload.data||bulkPayload||{};
+  } catch(error) {
+    console.warn("HoK bulk skills feed unavailable; falling back to Tencent pages:",error?.message||error);
+  }
+
   const details=await mapLimit(rows,5,async h=>{
-    const pageUrl="https://pvp.qq.com/web201605/herodetail/"+h.id_name+".shtml";
-    let skills=[];
-    try{skills=extractTencentSkills(await text(pageUrl));}catch(error){console.warn("HoK official page parse failed:",h.id_name,error?.message||error);}
-    // Fallback mirror exposes a structured skill array scraped from the official Tencent page.
-    if(!skills.length){
-      try{
-        const mirror=await json("https://qing762.is-a.dev/api/wangzhe/heroes/"+encodeURIComponent(h.cname||""));
-        const detail=mirror.data||mirror;
-        skills=asArray(detail.skill||detail.skills).map((skill,index)=>({
-          id:"hok-skill-"+index,name:skill.skillName||skill.name||"",nativeName:skill.skillName||skill.name||"",
-          description:cleanText(skill.skillDesc||skill.description||""),cooldown:Number(skill.cooldown?.[0]||skill.cooldown)||undefined,
-          icon:skill.skillImg||skill.icon||undefined,kind:index===0?"passive":"active",source:"Tencent official page via qing762 mirror"
-        })).filter(skill=>skill.name);
-      }catch(error){console.warn("HoK JSON mirror unavailable:",h.cname,error?.message||error);}
+    const officialUrl="https://pvp.qq.com/web201605/herodetail/"+h.id_name+".shtml";
+    const source=bulkHeroes[h.cname]||Object.values(bulkHeroes).find(record=>record?.name===h.cname);
+    let skillRows=asArray(source?.skill||source?.skills);
+    let skills=skillRows.map((skill,index)=>({
+      id:"hok-skill-"+index,
+      name:skill.skillName||skill.name||"",
+      nativeName:skill.skillName||skill.name||"",
+      description:cleanText(skill.skillDesc||skill.description||""),
+      cooldown:Number(skill.cooldown?.[0]||skill.cooldown)||undefined,
+      icon:skill.skillImg||skill.icon||undefined,
+      kind:index===0?"passive":"active",
+      source:"Tencent official data via qing762 bulk mirror"
+    })).filter(skill=>skill.name);
+
+    if(!skills.length) {
+      try { skills=extractTencentSkills(await text(officialUrl)); }
+      catch(error) { console.warn("HoK Tencent detail page unavailable:",h.id_name,error?.message||error); }
     }
-    return {hero:h,skills};
+    return {hero:h,skills,officialUrl};
   });
+
   const itemUrl="https://pvp.qq.com/web201605/js/item.json";
   let itemRows=[];
   try {
     const payload=await json(itemUrl);
     itemRows=Array.isArray(payload)?payload:Array.isArray(payload.item)?payload.item:Array.isArray(payload.data)?payload.data:Object.values(payload.data||payload);
   } catch(error) { console.warn("HoK item feed unavailable:",error.message); }
+
   const translations=await translateHokNames([
     ...details.flatMap(record=>record.skills.map(skill=>skill.nativeName||skill.name)),
     ...itemRows.map(item=>item.item_name||item.name)
   ]);
-  const mapped=details.map(({hero:h,skills})=>{
+  const mapped=details.map(({hero:h,skills,officialUrl})=>{
     const id=Number(h.ename),nativeName=String(h.cname||"").trim();
     const romanized=String(h.id_name||"").replace(/[_-]+/g," ").replace(/\b[a-z]/g,c=>c.toUpperCase()).trim();
     const name=names[String(id)]||romanized||("Hero "+(id||"")).trim();
@@ -271,7 +285,7 @@ async function syncHonorOfKings() {
       attackType:roles.some(role=>["Mage","Marksman","Support"].includes(role))?"ranged":"melee",
       stats:{health:700,attack:58,armor:28,speed:330,range:170,attackRate:1.65},
       abilities:abilityDetails.filter(skill=>skill.kind==="active").map(skill=>skill.name),abilityDetails,
-      source:"Tencent official hero catalog + official detail pages",sourceUrl:"https://pvp.qq.com/web201605/herodetail/"+h.id_name+".shtml",description:h.skin_name||""};
+      source:"Tencent official hero catalog + bulk skill dataset",sourceUrl:officialUrl,description:h.skin_name||""};
   });
   heroes.push(...mapped);
   const items=itemRows.map(item=>{
@@ -284,7 +298,7 @@ async function syncHonorOfKings() {
   }).filter(item=>item.nativeName);
   if(!items.length) { itemSyncFailures.add("hok"); console.warn("HoK item catalog empty; preserving previous catalog."); }
   gameItems.push(...items);
-  sources.push({id:"hok-tencent",label:"Tencent official hero list + hero detail pages",status:"live · Tencent hero pages + structured community JSON fallback; native names preserved",count:mapped.length,url});
+  sources.push({id:"hok-tencent",label:"Tencent official hero list + bulk skill dataset",status:"live · English names, original names and real parsed skills",count:mapped.length,url});
   itemSources.push({game:"hok",label:"Tencent official item catalog",count:items.length,url:itemUrl});
   console.log("Honor of Kings: "+mapped.length+" heroes, "+items.length+" items, "+mapped.reduce((n,h)=>n+h.abilityDetails.length,0)+" parsed skills");
 }
