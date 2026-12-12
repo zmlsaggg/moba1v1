@@ -436,6 +436,7 @@ function tick(now: number) {
     $("start-btn").textContent = "↻ FIGHT AGAIN";
     $("arena-result").innerHTML = `<span>VICTOR</span><strong>${escapeHtml(duel.winner?.hero.name || "—")}</strong><small>CLAIMED THE MID</small>`;
     $("arena-result").classList.add("show");
+    settleRankedMatch();
     startArenaIdleAnimation();
     return;
   }
@@ -590,6 +591,14 @@ function showSources() {
   ($("sources-dialog") as HTMLDialogElement).showModal();
 }
 
+document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view as typeof activeView)));
+$("queue-cross").addEventListener("click",()=>{rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;renderRanked();});
+$("queue-discipline").addEventListener("click",()=>{rankedQueue="discipline";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;renderRanked();});
+$("ranked-discipline").addEventListener("change",event=>{rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;renderRanked();});
+$("ranked-search").addEventListener("input",()=>renderRankedHeroGrid());
+$("ranked-fight").addEventListener("click",()=>{if(!rankedSession||!rankedChosenHeroId||!rankedOpponentId)return;switchView("arena");startDuel();});
+$("item-search").addEventListener("input",event=>{itemQuery=(event.target as HTMLInputElement).value;renderItemDatabase();});
+$("database-hero-search").addEventListener("input",event=>{databaseHeroQuery=(event.target as HTMLInputElement).value;renderHeroDatabase();});
 $("hero-search").addEventListener("input", e => { query = (e.target as HTMLInputElement).value; renderGrid(); });
 document.querySelectorAll<HTMLButtonElement>(".side-tab").forEach(b => b.addEventListener("click", () => { setActiveSide(b.dataset.side as "left" | "right"); }));
 $("start-btn").addEventListener("click", startDuel);
@@ -617,5 +626,5 @@ window.addEventListener("keydown", e => {
   if (e.key.toLowerCase() === "r" && !["INPUT","TEXTAREA"].includes((e.target as HTMLElement).tagName)) resetDuel();
 });
 
-renderFilters(); renderGrid(); renderSelection(); resetDuel(); drawArena();
+renderFilters(); renderGrid(); renderSelection(); resetDuel(); drawArena(); renderItemFilters(); renderHeroDbFilters(); renderItemDatabase(); renderHeroDatabase(); renderRanked();
 $("data-updated").textContent = "DATA UPDATED · " + new Date(data.generatedAt).toLocaleDateString();
