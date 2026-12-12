@@ -441,6 +441,20 @@ async function syncSmite2() {
   };
   const smiteRanged=new Set("agni anhur anubis aphrodite apollo artemis artio baronsamedi cernunnos charon chiron chronos cupid danzaburou discordia eset houyi ishtar izanami janus jingwei kukulkan merlin morganlefay neith nuwa nut poseidon bari ra rama scylla sol ullr vulcan xbalanque yemoja zeus".split(" "));
   const godRows=Object.values(godCatalog||{});
+  const godPageData=await mapLimit(godRows,8,async god=>{
+    const slug=String(god.god||"").toLowerCase().replace(/_/g,"-").replace(/\\s+/g,"-");
+    const html=await text("https://smite2randomizer.com/gods/"+slug).catch(()=> "");
+    let image="";
+    for(const tag of html.matchAll(/<img\\b[^>]*>/gi)){
+      const attrs=tag[0],alt=attrs.match(/\\balt=["']([^"']+)["']/i)?.[1]||"";
+      if(alt.toLowerCase().includes(String(god.god||"").replace(/_/g," ").toLowerCase())){
+        image=attrs.match(/\\bsrc=["']([^"']+)["']/i)?.[1]||"";if(image)break;
+      }
+    }
+    if(!image)image=html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1]||"";
+    return [String(god.god||"").toLowerCase().replace(/[^a-z0-9]/g,""),absoluteAsset("https://smite2randomizer.com",image)];
+  });
+  const smitePageImages=new Map(godPageData.filter(([key,image])=>image).map(([key,image])=>[key,image]));
   const atLevelOne=value=>{
     const keys=value?.keys||[];
     return Number(keys.find(x=>Number(x.t)===1)?.v??keys[0]?.v)||0;
@@ -448,7 +462,7 @@ async function syncSmite2() {
   const mapped=godRows.map(g=>{
     const stats=g.stats||{},meta=wikiMeta.get(String(g.god||"").toLowerCase())||{};
     const godKey=String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,"");
-    const portrait=meta.image||(smiteArt[godKey]?"https://smite.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(smiteArt[godKey]):undefined);
+    const portrait=meta.image||smitePageImages.get(godKey)||(smiteArt[godKey]?"https://smite.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(smiteArt[godKey]):undefined);
     const abilityDetails=[
       ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),source:"SMITE 2 data catalog"}]:[]),
       ...Object.entries(g.abilities||{}).map(([slot,ability])=>({
@@ -480,7 +494,7 @@ async function syncSmite2() {
   if(mapped.length<60||items.length<180)throw new Error("SMITE 2 snapshot unexpectedly incomplete ("+mapped.length+" gods, "+items.length+" items).");
   heroes.push(...mapped);gameItems.push(...items);
   const url="https://github.com/rearview-1/smite-2-calculator-and-optimizer";
-  sources.push({id:"smite2-catalog",label:"SMITE 2 community data catalog",status:"weekly snapshot · god kits and level-one stats",count:mapped.length,url});
+  sources.push({id:"smite2-catalog",label:"SMITE 2 Codex + community data catalog",status:"weekly snapshot · god kits, level-one stats and portraits",count:mapped.length,url});
   itemSources.push({game:"smite2",label:"SMITE 2 item catalog",count:items.length,url});
   console.log("SMITE 2: "+mapped.length+" gods, "+items.length+" items");
 }
