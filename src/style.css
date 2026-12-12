@@ -81,3 +81,8 @@
 @media(max-width:650px){.hero-grid{grid-auto-rows:minmax(132px,auto)}.card-image{height:100px!important;min-height:100px!important}.loadout-hud{gap:7px}.item-slot span{max-width:65px}.skill-chip{height:38px}}
 
 @media(max-width:650px){.arena-wrap canvas{min-height:0!important;height:auto!important;object-fit:contain!important}}
+
+.event.buff{border-color:#7fd79c;background:#152b20}
+.event.buff b{color:#a8f0b7}
+.buff-slot{border-color:#6dbb81;background:#1a3023}
+.buff-slot b{background:#356e47;color:#d9ffe1}
