@@ -300,6 +300,7 @@ async function syncHonorOfKings() {
 
   const translations=await translateHokNames([
     ...details.flatMap(record=>record.skills.map(skill=>skill.nativeName||skill.name)),
+    ...details.map(record=>String(record.lore||"").slice(0,700)),
     ...itemRows.flatMap(item=>[item.item_name||item.name,item.des1,item.des2])
   ]);
   const mapped=details.map(({hero:h,skills,officialUrl,lore})=>{
@@ -309,6 +310,8 @@ async function syncHonorOfKings() {
     const image=h.iconUrl||(id?"https://game.gtimg.cn/images/yxzj/img201606/heroimg/"+id+"/"+id+".jpg":undefined);
     const roleNames={"1":"Fighter","2":"Mage","3":"Tank","4":"Assassin","5":"Marksman","6":"Support"};
     const roles=[h.hero_type,h.new_type].filter(Boolean).map(value=>roleNames[String(value)]||String(value));
+    const loreSnippet=String(lore||"").slice(0,700);
+    const translatedLore=translations[loreSnippet]||hokSkillTranslations[loreSnippet]||"";
     const abilityDetails=skills.map((skill,index)=>{
       const native=skill.nativeName||skill.name;
       const translated=translations[native]||hokSkillTranslations[native];
@@ -318,7 +321,7 @@ async function syncHonorOfKings() {
       attackType:roles.some(role=>["Mage","Marksman","Support"].includes(role))?"ranged":"melee",
       stats:{health:700,attack:58,armor:28,speed:330,range:170,attackRate:1.65},
       abilities:abilityDetails.filter(skill=>skill.kind==="active").map(skill=>skill.name),abilityDetails,
-      source:"Tencent official hero catalog + bulk skill dataset",sourceUrl:officialUrl,description:h.skin_name||"",lore,loreSource:lore?"Tencent official hero story":undefined};
+      source:"Tencent official hero catalog + bulk skill dataset",sourceUrl:officialUrl,description:h.skin_name||"",lore:translatedLore,nativeLore:lore,loreSource:lore?"Tencent official hero story · translated synopsis":undefined};
   });
   heroes.push(...mapped);
   const items=itemRows.map(item=>{
@@ -351,7 +354,7 @@ async function syncBrawlStars() {
     return {id:`brawl-stars:${h.id}`,name:h.name,game:"brawl-stars",gameLabel:"Brawl Stars",title:h.rarity?.name?`${h.rarity.name} · ${className}`:className,
       image,battleImage:"https://cdn.brawlify.com/brawlers/model/"+h.id+".png",roles:[className,h.rarity?.name].filter(Boolean),attackType:ranged||support?"ranged":"melee",
       stats:{health:tank?900:support?650:600,attack:assassin?72:ranged?58:62,armor:tank?38:20,speed:300,range:ranged?500:180,attackRate:1.45},
-      abilities:gadgets.map(x=>x.name).filter(Boolean),abilityDetails,source:"BrawlAPI / Brawlify",sourceUrl:h.link||url,description:h.description||""};
+      abilities:gadgets.map(x=>x.name).filter(Boolean),abilityDetails,source:"BrawlAPI / Brawlify",sourceUrl:h.link||url,description:h.description||"",lore:h.description||"",loreSource:"BrawlAPI / Brawlify brawler bio"};
   });
   heroes.push(...mapped);
   for(const h of rows){
