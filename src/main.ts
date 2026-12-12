@@ -48,7 +48,7 @@ function queueRating(key=queueKey()) { return rankProfile.ratings[key] ?? 1000; 
 function pickRandom<T>(pool:T[]):T | undefined { return pool.length ? pool[Math.floor(Math.random()*pool.length)] : undefined; }
 
 const getHero = (id: string) => heroes.find(h => h.id === id) || heroes[0];
-const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]!));
+const escapeHtml = (value: string | number | null | undefined) => String(value ?? "").replace(/[&<>"\']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]!));
 const gameClass = (game: string) => game.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const numberFormat = (value:number) => new Intl.NumberFormat("en-US").format(Math.round(value));
 function switchView(view: typeof activeView) {
@@ -65,7 +65,7 @@ function switchView(view: typeof activeView) {
 app.innerHTML = `
   <header class="topbar"><a class="brand" href="#"><span class="brand-mark">HV</span><span>HERO<span class="brand-accent">VERSUS</span></span></a><div class="top-meta"><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
   <main>
-    <nav class="primary-tabs" aria-label="Main sections"><button class="primary-tab active" data-view="arena">ARENA</button><button class="primary-tab" data-view="ranked">PLAY RANKED</button><button class="primary-tab" data-view="items">ITEM DATABASE</button><button class="primary-tab" data-view="heroes">HERO DATABASE</button></nav>
+    <nav class="primary-tabs" aria-label="Main sections"><button class="primary-tab active" data-view="arena">ARENA</button><button class="primary-tab" data-view="items">ITEM DATABASE</button><button class="primary-tab" data-view="heroes">HERO DATABASE</button><button class="primary-tab" data-view="ranked">PLAY RANKED</button></nav>
     <section id="tab-arena" class="tab-panel active">
     <section class="intro"><div><h1>CHOOSE.<br/><em>FIGHT. WIN.</em></h1></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span>NEUTRAL MID DUEL</span></div></section>
     <section class="draft-layout">
@@ -533,8 +533,8 @@ function drawFighter(f: Fighter, idx: number) {
   if(f.action==="block"){ctx.strokeStyle="#9defff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(facing*24,-48,24,-1.2,1.2);ctx.stroke();}
   if(f.action==="victory"){ctx.strokeStyle="#f1d28c";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-61,42,0,Math.PI*2);ctx.stroke();}
   ctx.fillStyle=blue?"#9ddfff":"#ffb1b1";ctx.font="bold 13px DM Mono, monospace";ctx.textAlign="center";ctx.textBaseline="alphabetic";
-  const label=f.hero.name.length>18?f.hero.name.slice(0,17)+"…":f.hero.name;ctx.fillText(label,0,-144);
-  if(f.popupTime>0&&f.popupText){const age=1-f.popupTime/.88,color=f.popupKind==="critical"?"#ffe17b":f.popupKind==="block"?"#9defff":f.popupKind==="ability"?"#d9b8ff":"#f2eee2";ctx.save();ctx.globalAlpha=Math.min(1,f.popupTime/.2);ctx.fillStyle=color;ctx.strokeStyle="#091014";ctx.lineWidth=4;ctx.font=f.popupKind==="critical"?"900 19px Barlow Condensed, sans-serif":"800 16px Barlow Condensed, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.strokeText(f.popupText,0,-166-age*30);ctx.fillText(f.popupText,0,-166-age*30);ctx.restore();}
+  const label=f.hero.name.length>18?f.hero.name.slice(0,17)+"…":f.hero.name;const artOffset=(battleArt||dotaFrame)?50:0;ctx.fillText(label,0,-144-artOffset);
+  if(f.popupTime>0&&f.popupText){const age=1-f.popupTime/.88,color=f.popupKind==="critical"?"#ffe17b":f.popupKind==="block"?"#9defff":f.popupKind==="ability"?"#d9b8ff":"#f2eee2";ctx.save();ctx.globalAlpha=Math.min(1,f.popupTime/.2);ctx.fillStyle=color;ctx.strokeStyle="#091014";ctx.lineWidth=4;ctx.font=f.popupKind==="critical"?"900 19px Barlow Condensed, sans-serif":"800 16px Barlow Condensed, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.strokeText(f.popupText,0,-166-artOffset-age*30);ctx.fillText(f.popupText,0,-166-artOffset-age*30);ctx.restore();}
   ctx.restore();
 }
 function drawArenaObstacle(obstacle: typeof ARENA_OBSTACLES[number]) {
