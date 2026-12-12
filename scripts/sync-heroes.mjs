@@ -114,39 +114,23 @@ async function syncMlbb() {
 }
 
 async function syncHonorOfKings() {
-  const url = "https://qing762.is-a.dev/api/wangzhe";
-  const payload = await json(url);
-  const entries = Object.entries(payload.main || {});
-  const mapped = await Promise.all(entries.map(async ([key, h]) => {
-    let image;
-    const detailUrl = h.url;
-    if (detailUrl) {
-      try {
-        const response = await fetch(detailUrl, { headers: { "user-agent": "HeroVersusRosterSync/0.1" } });
-        if (response.ok) {
-          const html = await response.text();
-          const match = html.match(/<meta[^>]+(?:property|name)=["']og:image["'][^>]+content=["']([^"']+)["']/i)
-            || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']og:image["']/i);
-          if (match) image = new URL(match[1], detailUrl).href;
-        }
-      } catch (error) { console.warn(`HoK portrait unavailable for ${key}:`, error.message); }
-    }
-    const skillImages = (h.skill || []).map(s => s.skillImg).filter(Boolean);
-    const abilities = (h.skill || []).map(s => s.skillName).filter(Boolean);
-    const survival = Number.parseInt(h.survivalPercentage, 10) || 50;
-    const attack = Number.parseInt(h.attackPercentage, 10) || 50;
-    const ability = Number.parseInt(h.abilityPercentage, 10) || 50;
+  const url = "https://pvp.qq.com/web201605/js/herolist.json";
+  const rows = await json(url);
+  const mapped = rows.map(h => {
+    const id = Number(h.ename);
+    const image = h.iconUrl || (id ? `https://game.gtimg.cn/images/yxzj/img201606/heroimg/${id}/${id}.jpg` : undefined);
+    const roles = [h.hero_type, h.new_type].filter(Boolean).map(String);
     return {
-      id: `hok:${encodeURIComponent(key)}`, name: h.name || key, game: "hok", gameLabel: "Honor of Kings",
-      title: h.title || h.name || key, image: image || skillImages[0],
-      roles: [], attackType: "melee",
-      stats: { health: 450 + survival * 5, attack: 35 + attack * 0.55, armor: 15 + survival * 0.35, speed: 330, range: 160, attackRate: 1.65 },
-      abilities, source: "Honor of Kings official hero site (via qing762 parser)", sourceUrl: detailUrl || url,
-      description: `Survival ${survival}% · Attack ${attack}% · Ability ${ability}%`
+      id: `hok:${id || encodeURIComponent(h.cname)}`, name: h.cname || String(h.ename),
+      game: "hok", gameLabel: "Honor of Kings", title: h.title || h.cname,
+      image, roles, attackType: "melee",
+      stats: { health: 700, attack: 58, armor: 28, speed: 330, range: 170, attackRate: 1.65 },
+      abilities: [], source: "Tencent / Honor of Kings official hero catalogue", sourceUrl: url,
+      description: h.skin_name || ""
     };
-  }));
+  });
   heroes.push(...mapped);
-  sources.push({ id:"hok-official-scraper", label:"Honor of Kings official site parser", status:"live · Tencent hero pages", count:mapped.length, url });
+  sources.push({ id:"hok-tencent", label:"Tencent Honor of Kings official catalogue", status:"live · official JSON + CDN portraits", count:mapped.length, url });
   console.log(`Honor of Kings: ${mapped.length} heroes`);
 }
 
