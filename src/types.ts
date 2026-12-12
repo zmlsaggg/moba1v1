@@ -5,6 +5,7 @@ export type AbilityKind = "active" | "passive" | "gadget" | "star-power" | "hype
 export interface HeroAbility {
   id: string;
   name: string;
+  nativeName?: string;
   kind: AbilityKind;
   icon?: string;
   description?: string;
