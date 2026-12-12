@@ -302,6 +302,7 @@ async function syncBrawlStars() {
 async function main() {
   const old=JSON.parse(await readFile(OUTPUT,"utf8").catch(()=>"{\"heroes\":[],\"sources\":[]}"));
   const oldItems=JSON.parse(await readFile(ITEMS_OUTPUT,"utf8").catch(()=>"{\"items\":[],\"sources\":[]}"));
+  hokSkillTranslations=JSON.parse(await readFile(new URL("../data/hok-skill-translation-cache.json",import.meta.url),"utf8").catch(()=>"{}"));
   const results=await Promise.allSettled([syncDota(),syncLeague(),syncMlbb(),syncHonorOfKings(),syncBrawlStars()]);
   const failedGames=new Set(results.map((result,index)=>result.status==="rejected"?["dota2","lol","mlbb","hok","brawl-stars"][index]:null).filter(Boolean));
   for(const failure of results.filter(r=>r.status==="rejected"))console.warn("Source unavailable; preserving previous data:",failure.reason?.message||failure.reason);
@@ -311,7 +312,7 @@ async function main() {
   const preservedItems=(oldItems.items||[]).filter(item=>failedGames.has(item.game));
   const itemPayload={generatedAt:new Date().toISOString(),sources:[...itemSources,...(oldItems.sources||[]).filter(s=>failedGames.has(s.game))],items:[...new Map([...gameItems,...preservedItems].map(item=>[item.id,item])).values()]};
   await mkdir(dirname(new URL(OUTPUT).pathname),{recursive:true});
-  await Promise.all([writeFile(OUTPUT,JSON.stringify(heroPayload,null,2)+"\n"),writeFile(ITEMS_OUTPUT,JSON.stringify(itemPayload,null,2)+"\n")]);
+  await Promise.all([writeFile(OUTPUT,JSON.stringify(heroPayload,null,2)+"\n"),writeFile(ITEMS_OUTPUT,JSON.stringify(itemPayload,null,2)+"\n"),writeFile(new URL("../data/hok-skill-translation-cache.json",import.meta.url),JSON.stringify(hokSkillTranslations,null,2)+"\n")]);
   console.log(`Saved ${heroPayload.heroes.length} heroes and ${itemPayload.items.length} game items.`);
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
