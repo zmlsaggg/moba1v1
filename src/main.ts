@@ -499,7 +499,7 @@ function drawFighter(f: Fighter, idx: number) {
     const color=statusColors[status.id]||"#fff",angle=t*2+index*Math.PI*.72,rx=29+index*3,ry=-64+Math.sin(t*4+index)*5;
     ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;ctx.globalAlpha=.9;
     ctx.beginPath();ctx.arc(Math.cos(angle)*rx,ry+Math.sin(angle)*7,5,0,Math.PI*2);ctx.fill();
-    ctx.font="bold 10px DM Mono,monospace";ctx.textAlign="center";ctx.fillText(status.label+" "+status.remaining.toFixed(1)+"s",0,-188-index*13);
+    ctx.font="bold 10px DM Mono,monospace";ctx.textAlign="center";ctx.lineWidth=3;ctx.strokeStyle="#10171d";ctx.strokeText(status.label+" "+status.remaining.toFixed(1)+"s",0,-188-index*13);ctx.fillStyle=color;ctx.fillText(status.label+" "+status.remaining.toFixed(1)+"s",0,-188-index*13);
     ctx.restore();
   });
   // Action frames: attack slash, casting particles, guard shield and hit flash.
@@ -531,7 +531,7 @@ function drawCombatVisuals(){
  for(const effect of duel.visualEffects){
   const x=effect.x*1000,y=laneY(effect.x,effect.depth)-24,progress=1-effect.remaining/effect.duration,alpha=Math.max(0,effect.remaining/effect.duration);
   ctx.save();ctx.globalAlpha=alpha;ctx.lineWidth=4;
-  const colors:Record<string,string>={fire:"#ff7548",ice:"#8deaff",poison:"#8bd66d",lightning:"#f5e58b",shield:"#7ddcff",arcane:"#c9a1ff",root:"#9cbd68",heal:"#82f0ad",impact:"#f6d69a"};
+  const colors:Record<string,string>={fire:"#ff7548",ice:"#8deaff",poison:"#8bd66d",lightning:"#f5e58b",shield:"#7ddcff",arcane:"#c9a1ff",root:"#9cbd68",heal:"#82f0ad",impact:"#f6d69a",projectile:"#f4e3a1",explosion:"#ffb16e",wave:"#9be5e1",beam:"#d6b8ff",summon:"#c2f0d2",trap:"#e6c77e"};
   ctx.strokeStyle=colors[effect.kind]||"#fff";ctx.fillStyle=ctx.strokeStyle;
   const radius=18+progress*34;
   if(effect.kind==="shield"){ctx.beginPath();ctx.ellipse(x,y-42,30+progress*5,54+progress*5,0,0,Math.PI*2);ctx.stroke();}
