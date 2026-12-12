@@ -415,10 +415,18 @@ async function syncArenaOfValor() {
 
 async function syncSmite2() {
   const base="https://raw.githubusercontent.com/rearview-1/smite-2-calculator-and-optimizer/master/data/";
-  const [godCatalog,itemCatalog,wikiHtml]=await Promise.all([
+  const [godCatalog,itemCatalog,wikiHtml,artworkPayload]=await Promise.all([
     json(base+"gods-catalog.json"),json(base+"items-catalog.json"),
-    text("https://wiki.smite2.com/w/List_of_gods").catch(()=> "")
+    text("https://wiki.smite2.com/w/List_of_gods").catch(()=> ""),
+    json("https://smite.fandom.com/api.php?action=query&generator=categorymembers&gcmtitle=Category%3AGod_skin_artwork_%28SMITE_2%29&gcmtype=file&gcmlimit=max&prop=imageinfo&iiprop=url&iiurlwidth=360&format=json").catch(()=>null)
   ]);
+  const smiteImages=new Map();
+  for(const file of Object.values(artworkPayload?.query?.pages||{})){
+    const filename=String(file.title||"").replace(/^File:/i,"").replace(/\\.[^.]+$/,"");
+    const match=filename.match(/^T\\s*(.+?)S2\\s+Default$/i);
+    const image=file.imageinfo?.[0]?.thumburl||file.imageinfo?.[0]?.url;
+    if(match&&image)smiteImages.set(match[1].toLowerCase().replace(/[^a-z0-9]/g,""),image);
+  }
   const wikiMeta=new Map();
   for(const row of wikiHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)){
     const cells=[...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(match=>match[1]);
@@ -435,6 +443,7 @@ async function syncSmite2() {
   };
   const mapped=godRows.map(g=>{
     const stats=g.stats||{},meta=wikiMeta.get(String(g.god||"").toLowerCase())||{};
+    const portrait=meta.image||smiteImages.get(String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,""));
     const abilityDetails=[
       ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),source:"SMITE 2 data catalog"}]:[]),
       ...Object.entries(g.abilities||{}).map(([slot,ability])=>({
@@ -450,7 +459,7 @@ async function syncSmite2() {
     const roles=[meta.role||"God",meta.pantheon||"Mythology",...(damageTypes.includes("magical")?["Magical"]:["Physical"])];
     return {
       id:"smite2:"+String(g.god||"").toLowerCase().replace(/[^a-z0-9]+/g,"-"),
-      name:g.god,game:"smite2",gameLabel:"SMITE 2",title:meta.pantheon||"SMITE 2",image:meta.image,battleImage:meta.image,
+      name:g.god,game:"smite2",gameLabel:"SMITE 2",title:meta.pantheon||"SMITE 2",image:portrait,battleImage:portrait,
       roles,attackType:ranged?"ranged":"melee",
       stats:{health:health,attack:attack,armor:physical+magical,speed:speed,range:ranged?500:175,attackRate:attackRate||1.6},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
