@@ -179,16 +179,22 @@ async function syncMlbb() {
     id:"mlbb:"+(item.slug||item.id||item.name),game:"mlbb",name:item.name,kind:"item",category:item.category||"Equipment",
     cost:Number(item.price?.gold ?? item.price ?? item.cost ?? item.total_price)||0,
     icon:(item.icon||item.iconUrl||item.image||item.imageUrl)?((item.icon||item.iconUrl||item.image||item.imageUrl).startsWith("http")?(item.icon||item.iconUrl||item.image||item.imageUrl):(item.icon||item.iconUrl||item.image||item.imageUrl).startsWith("//")?"https:"+(item.icon||item.iconUrl||item.image||item.imageUrl):base+(item.icon||item.iconUrl||item.image||item.imageUrl)):undefined,
-    description:cleanText([item.summary,item.bonus,item.passive,item.active].filter(Boolean).join(" · ")),
+    description:cleanText([item.summary,item.bonus,item.passive,item.active].filter(Boolean).join(" · ")),stats:asArray(item.stats).map(value=>cleanText(typeof value==="string"?value:value?.name||value?.value||"")).filter(Boolean),
     tags:[item.category].filter(Boolean),source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
   })).filter(item=>item.name);
   if (!items.length) { itemSyncFailures.add("mlbb"); console.warn("MLBB item catalog empty; preserving previous catalog."); }
-  const details=await mapLimit(rows,6,async h=>{try{return {row:h,detail:await json(base+"/api/v1/heroes/"+h.slug)};}catch{return {row:h,detail:null};}});
-  const mapped=details.filter(Boolean).map(({row:h,detail})=>{
+  const details=await mapLimit(rows,6,async h=>{
+    let detail=null,lore="";
+    try { detail=await json(base+"/api/v1/heroes/"+h.slug); } catch {}
+    try { lore=extractMlbbLore(await text(base+"/en/heroes/"+h.slug)); } catch {}
+    return {row:h,detail,lore};
+  });
+  const mapped=details.filter(Boolean).map(({row:h,detail,lore})=>{
     const d=detail?.data||detail||h;
     const ratings=h.ratings||d.ratings||{};
     const durability=Number(ratings.durability)||5,offense=Number(ratings.offense)||5;
-    const portrait=d.images?.portrait? (d.images.portrait.startsWith("http")?d.images.portrait:base+d.images.portrait):base+"/visuels/heros/"+h.slug+"/portrait.webp";
+    const portrait=absoluteAsset(base,d.images?.portrait)||base+"/visuels/heros/"+h.slug+"/portrait.webp";
+    const artwork=Object.values(d.illustrations||{})[0]||Object.values(d.images?.skins||{})[0]||d.images?.splash;
     const abilityDetails=asArray(d.skills).map((skill,index)=>({
       id:"mlbb:"+h.slug+":skill:"+index,name:skill.name||"Skill "+(index+1),
       kind:index===0?"passive":"active",description:cleanText(skill.description||""),cooldown:Number(skill.cooldown?.[0]||skill.cooldown)||undefined,
@@ -196,10 +202,10 @@ async function syncMlbb() {
     }));
     return {
       id:"mlbb:"+h.slug,name:d.name||h.name,game:"mlbb",gameLabel:"Mobile Legends: Bang Bang",
-      title:d.title||h.title||h.name,image:portrait,battleImage:undefined,roles:d.roles||h.roles||[],attackType:/ranged|hybrid/i.test(d.attackType||"")?"ranged":"melee",
+      title:d.title||h.title||h.name,image:portrait,battleImage:absoluteAsset(base,artwork)||portrait,roles:d.roles||h.roles||[],attackType:/ranged|hybrid/i.test(d.attackType||"")?"ranged":"melee",
       stats:{health:450+durability*80,attack:35+offense*10,armor:15+durability*3,speed:Number(d.stats?.movement_spd)||260,range:180,attackRate:1.65},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
-      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:base+"/en/hero/"+h.slug,description:(d.specialties||h.specialties||[]).join(" · ")
+      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:base+"/en/heroes/"+h.slug,description:(d.specialties||h.specialties||[]).join(" · "),lore:lore||d.lore||d.story||d.bio||"",loreSource:lore?"MLBBDex Lore (Mobile Legends Wiki, CC BY-SA)":undefined
     };
   });
   heroes.push(...mapped);
