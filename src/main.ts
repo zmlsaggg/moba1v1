@@ -87,6 +87,7 @@ function syncSelectedDotaRenders(selected: Hero[]) {
     if (!keep.has(id)) { state.video.pause(); state.video.removeAttribute("src"); state.video.load(); dotaRenderCache.delete(id); }
   }
   for (const hero of selected) ensureDotaRender(hero);
+  if (!keep.size) stopArenaIdleAnimation();
 }
 function drawDotaPixelFrame(hero: Hero): HTMLCanvasElement | null {
   const state = dotaRenderCache.get(hero.id);
@@ -103,11 +104,13 @@ function drawDotaPixelFrame(hero: Hero): HTMLCanvasElement | null {
 }
 function idleArenaFrame() {
   drawArena();
-  if (duel?.running) { arenaIdleAnimation = 0; return; }
+  const activeVideo = [...dotaRenderCache.values()].some(state => !state.failed && !state.video.paused && state.video.readyState >= 2);
+  if (duel?.running || !activeVideo) { arenaIdleAnimation = 0; return; }
   arenaIdleAnimation = requestAnimationFrame(idleArenaFrame);
 }
 function startArenaIdleAnimation() {
-  if (!duel?.running && !arenaIdleAnimation) arenaIdleAnimation = requestAnimationFrame(idleArenaFrame);
+  const activeVideo = [...dotaRenderCache.values()].some(state => !state.failed && !state.video.paused && state.video.readyState >= 2);
+  if (!duel?.running && activeVideo && !arenaIdleAnimation) arenaIdleAnimation = requestAnimationFrame(idleArenaFrame);
 }
 function stopArenaIdleAnimation() {
   if (arenaIdleAnimation) cancelAnimationFrame(arenaIdleAnimation);
