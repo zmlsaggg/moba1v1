@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:02:37.828Z",
+  "generatedAt": "2026-12-12T15:03:38.400Z",
   "sources": [
     {
       "id": "opendota",
@@ -25,9 +25,16 @@
     {
       "id": "mlbbdex",
       "label": "MLBBDex",
-      "status": "live · community wiki data",
+      "status": "live · community wiki data + portrait CDN",
       "count": 133,
       "url": "https://mlbbdex.com/api/v1/heroes"
+    },
+    {
+      "id": "hok-tencent",
+      "label": "Tencent Honor of Kings official catalogue",
+      "status": "live · official JSON + CDN portraits",
+      "count": 140,
+      "url": "https://pvp.qq.com/web201605/js/herolist.json"
     }
   ],
   "heroes": [
@@ -11050,11 +11057,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2455,
-        "attack": 115,
-        "armor": 19,
-        "speed": 250,
-        "range": 200,
+        "health": 690,
+        "attack": 105,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11079,11 +11086,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2660,
-        "attack": 115,
-        "armor": 24,
+        "health": 1170,
+        "attack": 65,
+        "armor": 42,
         "speed": 260,
-        "range": 210,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11108,11 +11115,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2490,
-        "attack": 129,
-        "armor": 21,
+        "health": 1010,
+        "attack": 65,
+        "armor": 36,
         "speed": 260,
-        "range": 140,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11138,11 +11145,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2452,
-        "attack": 114,
-        "armor": 25,
-        "speed": 240,
-        "range": 300,
+        "health": 850,
+        "attack": 85,
+        "armor": 30,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11167,11 +11174,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2468,
-        "attack": 121,
-        "armor": 25,
+        "health": 930,
+        "attack": 75,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11197,9 +11204,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2443,
-        "attack": 123,
-        "armor": 21,
+        "health": 850,
+        "attack": 85,
+        "armor": 30,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -11224,13 +11231,13 @@
       "roles": [
         "Support"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2300,
-        "attack": 115,
-        "armor": 15,
-        "speed": 240,
-        "range": 490.00000000000006,
+        "health": 690,
+        "attack": 55,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11255,11 +11262,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2600,
-        "attack": 120,
-        "armor": 21,
+        "health": 1090,
+        "attack": 95,
+        "armor": 39,
         "speed": 260,
-        "range": 190,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11285,11 +11292,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2450,
-        "attack": 120,
-        "armor": 21,
+        "health": 930,
+        "attack": 95,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11314,11 +11321,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2800,
-        "attack": 135,
-        "armor": 25,
-        "speed": 240,
-        "range": 200,
+        "health": 1090,
+        "attack": 45,
+        "armor": 39,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11343,11 +11350,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2500,
-        "attack": 90,
-        "armor": 20,
-        "speed": 250,
-        "range": 190,
+        "health": 930,
+        "attack": 95,
+        "armor": 33,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11370,13 +11377,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
-        "attack": 110,
-        "armor": 17,
-        "speed": 250,
-        "range": 470,
+        "health": 770,
+        "attack": 105,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11401,10 +11408,10 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2530,
-        "attack": 111,
-        "armor": 23,
-        "speed": 255,
+        "health": 770,
+        "attack": 105,
+        "armor": 27,
+        "speed": 260,
         "range": 180,
         "attackRate": 1.65
       },
@@ -11430,9 +11437,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2558,
-        "attack": 119,
-        "armor": 25,
+        "health": 1090,
+        "attack": 65,
+        "armor": 39,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -11460,9 +11467,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2381,
-        "attack": 117,
-        "armor": 23,
+        "health": 850,
+        "attack": 95,
+        "armor": 30,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -11490,11 +11497,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2450,
-        "attack": 135,
-        "armor": 23,
-        "speed": 268,
-        "range": 170,
+        "health": 1250,
+        "attack": 65,
+        "armor": 45,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11519,11 +11526,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2660,
-        "attack": 125,
-        "armor": 23,
-        "speed": 240,
-        "range": 200,
+        "health": 1250,
+        "attack": 65,
+        "armor": 45,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11546,13 +11553,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
+        "health": 690,
         "attack": 115,
-        "armor": 18,
-        "speed": 245,
-        "range": 200,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11577,10 +11584,10 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2460,
-        "attack": 110,
-        "armor": 15,
-        "speed": 250,
+        "health": 1170,
+        "attack": 75,
+        "armor": 42,
+        "speed": 260,
         "range": 180,
         "attackRate": 1.65
       },
@@ -11607,11 +11614,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2410,
-        "attack": 113,
-        "armor": 18,
-        "speed": 255,
-        "range": 190,
+        "health": 930,
+        "attack": 85,
+        "armor": 33,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11634,13 +11641,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
+        "health": 770,
         "attack": 105,
-        "armor": 16,
-        "speed": 250,
-        "range": 200,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11663,13 +11670,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2320,
-        "attack": 145,
-        "armor": 17,
-        "speed": 245,
-        "range": 480,
+        "health": 610,
+        "attack": 95,
+        "armor": 21,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11695,11 +11702,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2419,
-        "attack": 126,
-        "armor": 25,
-        "speed": 255,
-        "range": 200,
+        "health": 1170,
+        "attack": 55,
+        "armor": 42,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11722,13 +11729,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
-        "attack": 105,
-        "armor": 17,
-        "speed": 250,
-        "range": 200,
+        "health": 770,
+        "attack": 135,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11751,13 +11758,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2320,
+        "health": 770,
         "attack": 115,
-        "armor": 17,
-        "speed": 240,
-        "range": 200,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11781,11 +11788,11 @@
         "Support",
         "Tank"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2600,
-        "attack": 112,
-        "armor": 20,
+        "health": 1090,
+        "attack": 55,
+        "armor": 39,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -11812,11 +11819,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2530,
-        "attack": 121,
-        "armor": 23,
+        "health": 850,
+        "attack": 65,
+        "armor": 30,
         "speed": 260,
-        "range": 140,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11841,11 +11848,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2431,
-        "attack": 129,
-        "armor": 23,
-        "speed": 250,
-        "range": 380,
+        "health": 850,
+        "attack": 95,
+        "armor": 30,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11868,13 +11875,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
-        "attack": 100,
-        "armor": 18,
-        "speed": 240,
-        "range": 200,
+        "health": 690,
+        "attack": 95,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11897,13 +11904,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
-        "attack": 120,
-        "armor": 16,
-        "speed": 245,
-        "range": 480,
+        "health": 690,
+        "attack": 105,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11926,13 +11933,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 112,
-        "armor": 18,
-        "speed": 240,
-        "range": 470,
+        "health": 690,
+        "attack": 135,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11955,13 +11962,13 @@
       "roles": [
         "Support"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2320,
-        "attack": 115,
-        "armor": 15,
-        "speed": 250,
-        "range": 450,
+        "health": 770,
+        "attack": 75,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -11986,11 +11993,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2580,
-        "attack": 117,
-        "armor": 22,
-        "speed": 265,
-        "range": 170,
+        "health": 850,
+        "attack": 85,
+        "armor": 30,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12014,12 +12021,12 @@
         "Tank",
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 110,
-        "armor": 17,
-        "speed": 255,
+        "health": 1010,
+        "attack": 65,
+        "armor": 36,
+        "speed": 260,
         "range": 180,
         "attackRate": 1.65
       },
@@ -12046,11 +12053,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2660,
-        "attack": 114,
-        "armor": 25,
-        "speed": 240,
-        "range": 200,
+        "health": 1170,
+        "attack": 65,
+        "armor": 42,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12073,13 +12080,13 @@
       "roles": [
         "Support"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
-        "attack": 120,
-        "armor": 13,
-        "speed": 240,
-        "range": 470,
+        "health": 1010,
+        "attack": 45,
+        "armor": 36,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12102,13 +12109,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 112,
+        "health": 530,
+        "attack": 115,
         "armor": 18,
-        "speed": 250,
-        "range": 450,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12133,10 +12140,10 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2267,
-        "attack": 126,
-        "armor": 16,
-        "speed": 265,
+        "health": 930,
+        "attack": 105,
+        "armor": 33,
+        "speed": 260,
         "range": 180,
         "attackRate": 1.65
       },
@@ -12161,13 +12168,13 @@
         "Support",
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2500,
-        "attack": 118,
-        "armor": 20,
-        "speed": 240,
-        "range": 200,
+        "health": 770,
+        "attack": 95,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12190,13 +12197,13 @@
       "roles": [
         "Support"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2280,
-        "attack": 119,
-        "armor": 12,
-        "speed": 240,
-        "range": 450,
+        "health": 930,
+        "attack": 45,
+        "armor": 33,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12221,9 +12228,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2600,
-        "attack": 116,
-        "armor": 25,
+        "health": 1090,
+        "attack": 45,
+        "armor": 39,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -12251,11 +12258,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2500,
-        "attack": 125,
-        "armor": 20,
+        "health": 1090,
+        "attack": 85,
+        "armor": 39,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12280,11 +12287,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2550,
-        "attack": 120,
-        "armor": 22,
+        "health": 930,
+        "attack": 85,
+        "armor": 33,
         "speed": 260,
-        "range": 150,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12310,11 +12317,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2600,
-        "attack": 128,
-        "armor": 15,
+        "health": 1170,
+        "attack": 65,
+        "armor": 42,
         "speed": 260,
-        "range": 140,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12339,11 +12346,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2710,
-        "attack": 120,
-        "armor": 18,
-        "speed": 245,
-        "range": 200,
+        "health": 1250,
+        "attack": 65,
+        "armor": 45,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12366,13 +12373,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
-        "attack": 110,
-        "armor": 17,
-        "speed": 250,
-        "range": 450,
+        "health": 530,
+        "attack": 105,
+        "armor": 18,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12395,13 +12402,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
-        "attack": 116,
-        "armor": 15,
-        "speed": 240,
-        "range": 450,
+        "health": 690,
+        "attack": 105,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12427,11 +12434,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2700,
-        "attack": 135,
-        "armor": 21,
+        "health": 1170,
+        "attack": 75,
+        "armor": 42,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12456,9 +12463,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2350,
-        "attack": 126,
-        "armor": 18,
+        "health": 770,
+        "attack": 95,
+        "armor": 27,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -12485,11 +12492,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2419,
-        "attack": 119,
-        "armor": 18,
+        "health": 690,
+        "attack": 125,
+        "armor": 24,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12512,13 +12519,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
-        "attack": 111,
-        "armor": 17,
-        "speed": 245,
-        "range": 480,
+        "health": 610,
+        "attack": 105,
+        "armor": 21,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12543,9 +12550,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 108,
-        "armor": 17,
+        "health": 1010,
+        "attack": 115,
+        "armor": 36,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -12570,13 +12577,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
-        "attack": 115,
-        "armor": 17,
-        "speed": 240,
-        "range": 430,
+        "health": 770,
+        "attack": 85,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12600,13 +12607,13 @@
         "Assassin",
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
-        "attack": 114,
-        "armor": 19,
-        "speed": 240,
-        "range": 450,
+        "health": 690,
+        "attack": 125,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12631,9 +12638,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2270,
-        "attack": 117,
-        "armor": 17,
+        "health": 770,
+        "attack": 85,
+        "armor": 27,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -12660,10 +12667,10 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 121,
-        "armor": 17,
-        "speed": 255,
+        "health": 690,
+        "attack": 85,
+        "armor": 24,
+        "speed": 260,
         "range": 180,
         "attackRate": 1.65
       },
@@ -12690,9 +12697,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2600,
-        "attack": 123,
-        "armor": 24,
+        "health": 1170,
+        "attack": 75,
+        "armor": 42,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -12719,9 +12726,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 125,
-        "armor": 18,
+        "health": 770,
+        "attack": 115,
+        "armor": 27,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -12748,11 +12755,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2700,
-        "attack": 105,
-        "armor": 22,
+        "health": 1250,
+        "attack": 55,
+        "armor": 45,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12775,13 +12782,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
-        "attack": 125,
-        "armor": 16,
+        "health": 530,
+        "attack": 115,
+        "armor": 18,
         "speed": 260,
-        "range": 490.00000000000006,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12804,13 +12811,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
-        "attack": 100,
-        "armor": 16,
-        "speed": 250,
-        "range": 500,
+        "health": 690,
+        "attack": 105,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12835,11 +12842,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2480,
-        "attack": 119,
-        "armor": 24,
-        "speed": 255,
-        "range": 150,
+        "health": 930,
+        "attack": 65,
+        "armor": 33,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12865,11 +12872,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2700,
-        "attack": 120,
-        "armor": 30,
-        "speed": 255,
-        "range": 140,
+        "health": 1090,
+        "attack": 65,
+        "armor": 39,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12894,11 +12901,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2519,
-        "attack": 119,
-        "armor": 20,
+        "health": 690,
+        "attack": 105,
+        "armor": 24,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12924,11 +12931,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2700,
-        "attack": 128,
-        "armor": 24,
-        "speed": 262,
-        "range": 200,
+        "health": 930,
+        "attack": 95,
+        "armor": 33,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12952,13 +12959,13 @@
         "Mage",
         "Assassin"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 105,
-        "armor": 18,
-        "speed": 240,
-        "range": 450,
+        "health": 770,
+        "attack": 115,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -12981,13 +12988,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
-        "attack": 118,
-        "armor": 17,
-        "speed": 240,
-        "range": 200,
+        "health": 770,
+        "attack": 125,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13012,11 +13019,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 120,
-        "armor": 22,
-        "speed": 240,
-        "range": 280,
+        "health": 1090,
+        "attack": 55,
+        "armor": 39,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13042,11 +13049,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2500,
-        "attack": 126,
-        "armor": 18,
+        "health": 930,
+        "attack": 65,
+        "armor": 33,
         "speed": 260,
-        "range": 140,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13071,9 +13078,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2474,
-        "attack": 121,
-        "armor": 20,
+        "health": 850,
+        "attack": 105,
+        "armor": 30,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -13098,13 +13105,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2320,
-        "attack": 120,
-        "armor": 17,
-        "speed": 240,
-        "range": 440.00000000000006,
+        "health": 690,
+        "attack": 115,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13129,11 +13136,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2600,
-        "attack": 109,
-        "armor": 23,
-        "speed": 250,
-        "range": 200,
+        "health": 1090,
+        "attack": 85,
+        "armor": 39,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13156,13 +13163,13 @@
       "roles": [
         "Tank"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2670,
-        "attack": 117,
-        "armor": 19,
-        "speed": 255,
-        "range": 200,
+        "health": 1170,
+        "attack": 55,
+        "armor": 42,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13186,13 +13193,13 @@
         "Marksman",
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
-        "attack": 100,
-        "armor": 17,
-        "speed": 245,
-        "range": 200,
+        "health": 690,
+        "attack": 115,
+        "armor": 24,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13217,11 +13224,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2390,
-        "attack": 124,
-        "armor": 16,
+        "health": 770,
+        "attack": 85,
+        "armor": 27,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13246,11 +13253,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2450,
-        "attack": 119,
-        "armor": 21,
+        "health": 1090,
+        "attack": 75,
+        "armor": 39,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13273,13 +13280,13 @@
       "roles": [
         "Marksman"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2320,
-        "attack": 133,
-        "armor": 17,
-        "speed": 250,
-        "range": 430,
+        "health": 530,
+        "attack": 115,
+        "armor": 18,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13304,11 +13311,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2560,
-        "attack": 126,
-        "armor": 21,
-        "speed": 240,
-        "range": 200,
+        "health": 1010,
+        "attack": 85,
+        "armor": 36,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13332,13 +13339,13 @@
         "Marksman",
         "Assassin"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2260,
-        "attack": 145,
-        "armor": 15,
-        "speed": 240,
-        "range": 490.00000000000006,
+        "health": 530,
+        "attack": 105,
+        "armor": 18,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13363,9 +13370,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2369,
-        "attack": 125,
-        "armor": 18,
+        "health": 770,
+        "attack": 95,
+        "armor": 27,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -13393,9 +13400,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2342,
-        "attack": 115,
-        "armor": 20,
+        "health": 1250,
+        "attack": 45,
+        "armor": 45,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -13422,9 +13429,9 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2620,
-        "attack": 119,
-        "armor": 23,
+        "health": 1090,
+        "attack": 85,
+        "armor": 39,
         "speed": 260,
         "range": 180,
         "attackRate": 1.65
@@ -13449,13 +13456,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 115,
-        "armor": 18,
-        "speed": 240,
-        "range": 200,
+        "health": 770,
+        "attack": 125,
+        "armor": 27,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13478,13 +13485,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2440,
-        "attack": 107,
-        "armor": 18,
-        "speed": 250,
-        "range": 200,
+        "health": 610,
+        "attack": 135,
+        "armor": 21,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13507,13 +13514,13 @@
       "roles": [
         "Mage"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2380,
-        "attack": 113,
-        "armor": 17,
-        "speed": 245,
-        "range": 200,
+        "health": 850,
+        "attack": 135,
+        "armor": 30,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13538,11 +13545,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2950,
-        "attack": 115,
-        "armor": 30,
+        "health": 1010,
+        "attack": 65,
+        "armor": 36,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13567,11 +13574,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 2560,
-        "attack": 128,
-        "armor": 25,
+        "health": 930,
+        "attack": 65,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13597,11 +13604,11 @@
       ],
       "attackType": "melee",
       "stats": {
-        "health": 1100,
-        "attack": 110,
-        "armor": 15,
-        "speed": 250,
-        "range": 160,
+        "health": 850,
+        "attack": 105,
+        "armor": 30,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13625,13 +13632,13 @@
         "Support",
         "Assassin"
       ],
-      "attackType": "ranged",
+      "attackType": "melee",
       "stats": {
-        "health": 2530,
-        "attack": 120,
-        "armor": 22,
-        "speed": 252,
-        "range": 409.99999999999994,
+        "health": 1090,
+        "attack": 55,
+        "armor": 39,
+        "speed": 260,
+        "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
@@ -13650,19 +13657,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Cursed Needle",
+      "image": "https://mlbbdex.com/visuels/heros/melissa/portrait.webp",
       "roles": [
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 125,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Doll Buster",
+        "Falling!",
+        "Eyes on You!",
+        "Go Away!"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/melissa",
       "description": "Finisher · Damage"
@@ -13673,20 +13686,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Son of Minos",
+      "image": "https://mlbbdex.com/visuels/heros/minotaur/portrait.webp",
       "roles": [
         "Tank",
         "Support"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 1250,
+        "attack": 45,
+        "armor": 45,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Rage Incarnate",
+        "Despair Stomp",
+        "Motivation Roar",
+        "Minoan Fury"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/minotaur",
       "description": "Crowd Control"
@@ -13697,19 +13716,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Courageous Warrior",
+      "image": "https://mlbbdex.com/visuels/heros/minsitthar/portrait.webp",
       "roles": [
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 930,
+        "attack": 75,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Mark of the King",
+        "Spear of Glory",
+        "Shield Assault",
+        "King's Calling"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/minsitthar",
       "description": "Initiator · Crowd Control"
@@ -13720,19 +13745,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Moonlight Archer",
+      "image": "https://mlbbdex.com/visuels/heros/miya/portrait.webp",
       "roles": [
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 530,
+        "attack": 105,
+        "armor": 18,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Moon Blessing",
+        "Moon Arrow",
+        "Arrow of Eclipse",
+        "Hidden Moonlight"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/miya",
       "description": "Finisher · Damage"
@@ -13743,19 +13774,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Spear of Quiescence",
+      "image": "https://mlbbdex.com/visuels/heros/moskov/portrait.webp",
       "roles": [
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 95,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Spear of Quiescence",
+        "Abyss Walker",
+        "Spear of Misery",
+        "Spear of Destruction"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/moskov",
       "description": "Finisher · Chase"
@@ -13766,19 +13803,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Sweet Leonin",
+      "image": "https://mlbbdex.com/visuels/heros/nana/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 850,
+        "attack": 95,
+        "armor": 30,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Molina's Gift",
+        "Magic Boomerang",
+        "Molina Smooch",
+        "Molina Blitz"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/nana",
       "description": "Poke · Burst"
@@ -13789,19 +13832,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Bright Claw",
+      "image": "https://mlbbdex.com/visuels/heros/natalia/portrait.webp",
       "roles": [
         "Assassin"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 530,
+        "attack": 95,
+        "armor": 18,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Assassin Instinct",
+        "Claw Dash",
+        "Smoke Bomb",
+        "The Hunt"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/natalia",
       "description": "Chase · Finisher"
@@ -13812,19 +13861,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Spacetime Walker",
+      "image": "https://mlbbdex.com/visuels/heros/natan/portrait.webp",
       "roles": [
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 95,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Theory of Everything",
+        "Superposition",
+        "Interference!",
+        "Entropy?"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/natan",
       "description": "Burst · Magic Damage"
@@ -13835,19 +13890,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Cosmic Wayfinder",
+      "image": "https://mlbbdex.com/visuels/heros/nolan/portrait.webp",
       "roles": [
         "Assassin"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 690,
+        "attack": 95,
+        "armor": 24,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Dimensional Rift",
+        "Expansion",
+        "Gauge",
+        "Fracture"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/nolan",
       "description": "Chase · Burst"
@@ -13858,19 +13919,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Star Rebel",
+      "image": "https://mlbbdex.com/visuels/heros/novaria/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 690,
+        "attack": 125,
+        "armor": 24,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Star Trail",
+        "Astral Meteor",
+        "Astral Recall",
+        "Astral Echo"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/novaria",
       "description": "Burst · Poke"
@@ -13881,19 +13948,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Sovereign of Dark's End",
+      "image": "https://mlbbdex.com/visuels/heros/obsidia/portrait.webp",
       "roles": [
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 105,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Return to Bone",
+        "Abyssal Bone Needle",
+        "Phantom Shadowmeld",
+        "Hunt of Bone"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/obsidia",
       "description": "Finisher · Damage"
@@ -13904,19 +13977,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Swan Princess",
+      "image": "https://mlbbdex.com/visuels/heros/odette/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 770,
+        "attack": 135,
+        "armor": 27,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Lakeshore Ambience",
+        "Avian Authority",
+        "Blue Nova",
+        "Swan Song"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/odette",
       "description": "Burst · Poke"
@@ -13927,20 +14006,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "The Heavenly Fist",
+      "image": "https://mlbbdex.com/visuels/heros/paquito/portrait.webp",
       "roles": [
         "Fighter",
         "Assassin"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 930,
+        "attack": 85,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Champ Stance",
+        "Heavy Left Punch",
+        "Jab",
+        "Knockout Strike"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/paquito",
       "description": "Chase · Damage"
@@ -13951,19 +14036,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Wings of Vengeance",
+      "image": "https://mlbbdex.com/visuels/heros/pharsa/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 125,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Spiritual Unity",
+        "Curse of Crow",
+        "Energy Impact",
+        "Feathered Air Strike"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/pharsa",
       "description": "Burst · Poke"
@@ -13974,19 +14065,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Chains of Sin",
+      "image": "https://mlbbdex.com/visuels/heros/phoveus/portrait.webp",
       "roles": [
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 1010,
+        "attack": 115,
+        "armor": 36,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Demonic Force",
+        "Demonic Impact",
+        "Dark Wave",
+        "Infernal Pursuit"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/phoveus",
       "description": "Regen · Damage"
@@ -13997,19 +14094,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Icefield Companions",
+      "image": "https://mlbbdex.com/visuels/heros/popol-and-kupa/portrait.webp",
       "roles": [
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 690,
+        "attack": 105,
+        "armor": 24,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "We Are Friends",
+        "Bite 'em, Kupa!",
+        "Kupa, Help!",
+        "We Are Angry!"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/popol-and-kupa",
       "description": "Push · Burst"
@@ -14020,19 +14123,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Wings of Holiness",
+      "image": "https://mlbbdex.com/visuels/heros/rafaela/portrait.webp",
       "roles": [
         "Support"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
+        "health": 930,
         "attack": 55,
-        "armor": 25,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Divine Resurrection",
+        "Light of Retribution",
+        "Holy Healing",
+        "Holy Baptism"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/rafaela",
       "description": "Regen · Guard"
@@ -14043,20 +14152,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Dire Wolf Hunter",
+      "image": "https://mlbbdex.com/visuels/heros/roger/portrait.webp",
       "roles": [
         "Fighter",
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 930,
+        "attack": 75,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Full Moon Curse",
+        "Open Fire",
+        "Hunter's Steps",
+        "Wolf Transformation"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/roger",
       "description": "Finisher · Burst"
@@ -14067,19 +14182,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Little Red Hood",
+      "image": "https://mlbbdex.com/visuels/heros/ruby/portrait.webp",
       "roles": [
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
+        "health": 1170,
         "attack": 55,
-        "armor": 25,
+        "armor": 42,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Let's Dance!",
+        "Be Good!",
+        "Don't Run, Wolf King!",
+        "I'm Offended!"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/ruby",
       "description": "Crowd Control · Regen"
@@ -14090,19 +14211,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Wandering Sword",
+      "image": "https://mlbbdex.com/visuels/heros/saber/portrait.webp",
       "roles": [
         "Assassin"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 95,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Enemy's Bane",
+        "Orbiting Swords",
+        "Charge",
+        "Triple Sweep"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/saber",
       "description": "Charge · Finisher"
@@ -14113,20 +14240,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Abyssal Witch",
+      "image": "https://mlbbdex.com/visuels/heros/selena/portrait.webp",
       "roles": [
         "Assassin",
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 770,
+        "attack": 105,
+        "armor": 27,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Symbiosis",
+        "Abyssal Trap",
+        "Abyssal Arrow",
+        "Primal Darkness"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/selena",
       "description": "Initiator · Finisher"
@@ -14137,19 +14270,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Imperial Knightess",
+      "image": "https://mlbbdex.com/visuels/heros/silvanna/portrait.webp",
       "roles": [
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 850,
+        "attack": 75,
+        "armor": 30,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Knightess' Resolve",
+        "Cometic Lance",
+        "Spiral Strangling",
+        "Imperial Justice"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/silvanna",
       "description": "Initiator · Magic Damage"
@@ -14160,20 +14299,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Shifting Cloud",
+      "image": "https://mlbbdex.com/visuels/heros/sora/portrait.webp",
       "roles": [
         "Fighter",
         "Assassin"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 930,
+        "attack": 95,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Mystic Surge",
+        "Sundering Strike",
+        "Windstride",
+        "Shifting Skies"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/sora",
       "description": "Charge · Burst"
@@ -14184,19 +14329,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Monkey King",
+      "image": "https://mlbbdex.com/visuels/heros/sun/portrait.webp",
       "roles": [
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 850,
+        "attack": 85,
+        "armor": 30,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Simian God",
+        "Endless Variety",
+        "Swift Exchange",
+        "Clone Techniques"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/sun",
       "description": "Push · Damage"
@@ -14207,20 +14358,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Mask of the Immortal",
+      "image": "https://mlbbdex.com/visuels/heros/suyou/portrait.webp",
       "roles": [
         "Assassin",
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 930,
+        "attack": 95,
+        "armor": 33,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Transient Immortal",
+        "Blade Surge",
+        "Soul Sever",
+        "Evil Queller"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/suyou",
       "description": "Chase · Burst"
@@ -14231,20 +14388,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Executioner",
+      "image": "https://mlbbdex.com/visuels/heros/terizla/portrait.webp",
       "roles": [
         "Fighter",
         "Tank"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 1170,
+        "attack": 85,
+        "armor": 42,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Body of Smith",
+        "Revenge Strike",
+        "Execution Strike",
+        "Penalty Zone"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/terizla",
       "description": "Burst · Crowd Control"
@@ -14255,19 +14418,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Lord Lava",
+      "image": "https://mlbbdex.com/visuels/heros/thamuz/portrait.webp",
       "roles": [
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 1010,
+        "attack": 75,
+        "armor": 36,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Grand Lord Lava",
+        "Molten Scythes",
+        "Chasm Trample",
+        "Cauterant Inferno"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/thamuz",
       "description": "Chase · Damage"
@@ -14278,19 +14447,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Warrior of Dawn",
+      "image": "https://mlbbdex.com/visuels/heros/tigreal/portrait.webp",
       "roles": [
         "Tank"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 1090,
+        "attack": 45,
+        "armor": 39,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Fearless",
+        "Attack Wave",
+        "Sacred Hammer",
+        "Implosion"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/tigreal",
       "description": "Crowd Control"
@@ -14301,19 +14476,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Aesthereal Defender",
+      "image": "https://mlbbdex.com/visuels/heros/uranus/portrait.webp",
       "roles": [
         "Tank"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
+        "health": 1250,
         "attack": 55,
-        "armor": 25,
+        "armor": 45,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Radiance",
+        "Ionic Edge",
+        "Transcendent Ward",
+        "Consecration"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/uranus",
       "description": "Regen"
@@ -14324,19 +14505,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Windtalker",
+      "image": "https://mlbbdex.com/visuels/heros/vale/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 135,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Windtalk",
+        "Wind Blade",
+        "Windblow",
+        "Windstorm"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/vale",
       "description": "Burst · Crowd Control"
@@ -14347,19 +14534,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Prophetess of the Night",
+      "image": "https://mlbbdex.com/visuels/heros/valentina/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 850,
+        "attack": 75,
+        "armor": 30,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Primal Force",
+        "Shadow Strike",
+        "Arcane Shade",
+        "I Am You"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/valentina",
       "description": "Burst · Finisher"
@@ -14370,19 +14563,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Son of Flames",
+      "image": "https://mlbbdex.com/visuels/heros/valir/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 105,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Ashing",
+        "Burst Fireball",
+        "Searing Torrent",
+        "Vengeance Flame"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/valir",
       "description": "Damage · Guard"
@@ -14393,19 +14592,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Shimmer of Hope",
+      "image": "https://mlbbdex.com/visuels/heros/vexana/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 125,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Nether Touch",
+        "Deathly Grasp",
+        "Cursed Blast",
+        "Eternal Guard"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/vexana",
       "description": "Poke · Control"
@@ -14416,19 +14621,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Agile Tiger",
+      "image": "https://mlbbdex.com/visuels/heros/wanwan/portrait.webp",
       "roles": [
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 95,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Tiger Pace",
+        "Swallow’s Path",
+        "Needles in Flowers",
+        "Crossbow of Tang"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/wanwan",
       "description": "Finisher · Burst"
@@ -14439,19 +14650,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Firaga Armor",
+      "image": "https://mlbbdex.com/visuels/heros/x-borg/portrait.webp",
       "roles": [
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 1090,
+        "attack": 65,
+        "armor": 39,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Firaga Armor",
+        "Fire Missiles",
+        "Fire Stake",
+        "Last Insanity"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/x-borg",
       "description": "Regen · Burst"
@@ -14462,19 +14679,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Defier of Light",
+      "image": "https://mlbbdex.com/visuels/heros/xavier/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 690,
+        "attack": 135,
+        "armor": 24,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Transcendence",
+        "Infinite Extension",
+        "Mystic Field",
+        "Dawning Light"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/xavier",
       "description": "Damage · Guard"
@@ -14485,20 +14708,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Paenlong Legend",
+      "image": "https://mlbbdex.com/visuels/heros/yi-sun-shin/portrait.webp",
       "roles": [
         "Assassin",
         "Marksman"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 770,
+        "attack": 125,
+        "armor": 27,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Heavenly Vow",
+        "Traceless",
+        "Blood Floods",
+        "Mountain Shocker"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/yi-sun-shin",
       "description": "Finisher · Chase"
@@ -14509,20 +14738,26 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Martial Genius",
+      "image": "https://mlbbdex.com/visuels/heros/yin/portrait.webp",
       "roles": [
         "Fighter",
         "Assassin"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 850,
+        "attack": 95,
+        "armor": 30,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Leave It to Me",
+        "Charged Punch",
+        "Instant Blast",
+        "My Turn"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/yin",
       "description": "Burst · Control"
@@ -14533,19 +14768,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Black Dragon",
+      "image": "https://mlbbdex.com/visuels/heros/yu-zhong/portrait.webp",
       "roles": [
         "Fighter"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 1010,
+        "attack": 75,
+        "armor": 36,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Cursing Touch",
+        "Dragon Tail",
+        "Soul Grip",
+        "Black Dragon Form"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/yu-zhong",
       "description": "Regen · Damage"
@@ -14556,19 +14797,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Astrowarden",
+      "image": "https://mlbbdex.com/visuels/heros/yve/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 770,
+        "attack": 115,
+        "armor": 27,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Galactic Power",
+        "Void Blast",
+        "Void Crystal",
+        "Real World Manipulation"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/yve",
       "description": "Burst · Poke"
@@ -14579,19 +14826,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Celestial Empress",
+      "image": "https://mlbbdex.com/visuels/heros/zetian/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 690,
+        "attack": 115,
+        "armor": 24,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Celestial Armament",
+        "Phoenix Strike",
+        "Phoenix Descent",
+        "Fury of the Phoenix"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/zetian",
       "description": "Damage · Crowd Control"
@@ -14602,19 +14855,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "The King of Swarms",
+      "image": "https://mlbbdex.com/visuels/heros/zhask/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 530,
+        "attack": 135,
+        "armor": 18,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Decimation",
+        "Nightmaric Spawn",
+        "Mind Eater",
+        "Dominator's Descent"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/zhask",
       "description": "Chase · Damage"
@@ -14625,19 +14884,25 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Beacon of Spirits",
+      "image": "https://mlbbdex.com/visuels/heros/zhuxin/portrait.webp",
       "roles": [
         "Mage"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 770,
+        "attack": 115,
+        "armor": 27,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Crimson Butterflies",
+        "Fluttering Grace",
+        "Lantern Flare",
+        "Crimson Beacon"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/zhuxin",
       "description": "Damage · Crowd Control"
@@ -14648,23 +14913,3391 @@
       "game": "mlbb",
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Spear of Dragon",
+      "image": "https://mlbbdex.com/visuels/heros/zilong/portrait.webp",
       "roles": [
         "Fighter",
         "Assassin"
       ],
       "attackType": "melee",
       "stats": {
-        "health": 600,
-        "attack": 55,
-        "armor": 25,
+        "health": 610,
+        "attack": 85,
+        "armor": 21,
         "speed": 260,
-        "range": 200,
+        "range": 180,
         "attackRate": 1.65
       },
-      "abilities": [],
+      "abilities": [
+        "Dragon Flurry",
+        "Spear Flip",
+        "Spear Strike",
+        "Supreme Warrior"
+      ],
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/hero/zilong",
       "description": "Chase · Damage"
+    },
+    {
+      "id": "hok:105",
+      "name": "廉颇",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "正义爆轰",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/105/105.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "正义爆轰|地狱岩魂|无尽征程|寅虎·御盾|功夫炙烤|撼地雄心"
+    },
+    {
+      "id": "hok:106",
+      "name": "小乔",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "恋之微风",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/106/106.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "恋之微风|万圣前夜|天鹅之梦|纯白花嫁|缤纷独角兽|丁香结|青蛇|音你心动|山海·琳琅生|时之魔女|秘证寻踪"
+    },
+    {
+      "id": "hok:107",
+      "name": "赵云",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "苍天翔龙",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/107/107.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "苍天翔龙|忍●炎影|未来纪元|皇家上将|嘻哈天王|白执事|引擎之心|龙胆|淬星耀世|百木心枪|乘龙铭钟鼎"
+    },
+    {
+      "id": "hok:108",
+      "name": "墨子",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "和平守望",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/108/108.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "和平守望|金属风暴|龙骑士|进击墨子号|神迹守卫|降魔|黄金天蝎座"
+    },
+    {
+      "id": "hok:109",
+      "name": "妲己",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "魅力之狐",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/109/109.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "魅惑之狐|女仆咖啡|魅力维加斯|仙境爱丽丝|少女阿狸|热情桑巴|时之彼端|紫罗兰之誓|时之奇旅|青丘·九尾|灵卜魔法|愿照·众生和"
+    },
+    {
+      "id": "hok:110",
+      "name": "嬴政",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "王者独尊",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/110/110.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "王者独尊|摇滚巨星|暗夜贵公子|优雅恋人|白昼王子|玄雷天君"
+    },
+    {
+      "id": "hok:111",
+      "name": "孙尚香",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "千金重弩",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/111/111.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "千金重弩|火炮千金|水果甜心|蔷薇恋人|杀手不太冷|末日机甲|沉稳之力|时之恋人|异界灵契|音你闪耀|乘龙问璇玑"
+    },
+    {
+      "id": "hok:112",
+      "name": "鲁班七号",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "机关造物",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/112/112.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "机关造物|木偶奇遇记|福禄兄弟|电玩小子|星空梦想|狮舞东方|黑桃队长|乒乒小将|寅虎·瑞焰|时之奇旅|蔬乡物语|江户川柯南|班班快跑"
+    },
+    {
+      "id": "hok:113",
+      "name": "庄周",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "逍遥梦幻",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/113/113.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "逍遥幻梦|鲤鱼之梦|蜃楼王|云端筑梦师|奇妙博物学|玄嵩|高山流水|天秀·幻梦|牧神诗旅|锦麟游梦"
+    },
+    {
+      "id": "hok:114",
+      "name": "刘禅",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "暴走机关",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/114/114.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "暴走机关|英喵野望|绅士熊喵|天才门将|秘密基地|唤灵魔甲|电玩·爆裂旋风|鸭鸭历险记"
+    },
+    {
+      "id": "hok:115",
+      "name": "高渐离",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "叛逆吟游",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/115/115.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "叛逆吟游|金属狂潮|死亡摇滚|玩趣恶龙|天秀·音浪|燃音魔法"
+    },
+    {
+      "id": "hok:116",
+      "name": "阿轲",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "信念之刃",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/116/116.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "信念之刃|爱心护理|暗夜猫娘|致命风华|节奏热浪|迷踪丽影|化蝶舞"
+    },
+    {
+      "id": "hok:117",
+      "name": "钟无艳",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "野蛮之锤",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/117/117.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "野蛮之锤|生化警戒|王者之锤|海滩丽影|超时空战士|聚星闪耀|春野之旅|戍鼓铭心|戍鼓铭心"
+    },
+    {
+      "id": "hok:118",
+      "name": "孙膑",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "逆流之时",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/118/118.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "逆流之时|未来旅行|天使之翼|妖精王|归虚梦演|天狼运算者|寅虎·展翼|小动物乐团|茶境仙"
+    },
+    {
+      "id": "hok:119",
+      "name": "扁鹊",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "善恶怪医",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/119/119.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "善恶怪医|救世之瞳|化身博士|炼金王|奇幻香踪|无尽旅途|灵蛊蚀心"
+    },
+    {
+      "id": "hok:167",
+      "name": "孙悟空",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "齐天大圣",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/167/167.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "齐天大圣|地狱火|西部大镖客|美猴王|至尊宝|全息碎影|大圣娶亲|零号·赤焰|孙行者|齐天大圣|神迹守卫|无相"
+    },
+    {
+      "id": "hok:549",
+      "name": "心魔六耳",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "孙悟空命格",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/549/549.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "心魔六耳"
+    },
+    {
+      "id": "hok:120",
+      "name": "白起",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "最终兵器",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/120/120.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "最终兵器|白色死神|狰|星夜王子|夜都怪侠|乐园追猎者|苍鳞隐世|死霸装"
+    },
+    {
+      "id": "hok:121",
+      "name": "芈月",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "永恒之月",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/121/121.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "永恒之月|红桃皇后|大秦宣太后|重明|白晶晶|幻夜卜梦|浮光幕影|瑰影绮梦"
+    },
+    {
+      "id": "hok:123",
+      "name": "吕布",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "无双之魔",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/123/123.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "无双之魔|圣诞狂欢|天魔缭乱|末日机甲|猎兽之王|野性能量|御风骁将|怒海麟威|遇见神鼓|曦玄引|逐霄战戟"
+    },
+    {
+      "id": "hok:124",
+      "name": "周瑜",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "铁血都督",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/124/124.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "铁血都督|海军大将|真爱至上|赤莲之焰|音你心动|雪夜绮愿|熔金海岸|百相守梦|线条小狗"
+    },
+    {
+      "id": "hok:126",
+      "name": "夏侯惇",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "不羁之风",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/126/126.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "不羁之风|战争骑士|乘风破浪|无限飓风号|朔风刀|匿光决锋者|霜北刀"
+    },
+    {
+      "id": "hok:127",
+      "name": "甄姬",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "洛神降临",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/127/127.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "洛神降临|冰雪圆舞曲|花好人间|游园惊梦|幽恒|女儿国国王|落雪兰心|至美·化雀舞|雪境奇遇|逆浪荇歌"
+    },
+    {
+      "id": "hok:128",
+      "name": "曹操",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "鲜血枭雄",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/128/128.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "鲜血枭雄|超能战警|幽灵船长|死神来了|烛龙|天狼征服者|决胜大满贯"
+    },
+    {
+      "id": "hok:129",
+      "name": "典韦",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "狂战士",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/129/129.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "狂战士|黄金武士|穷奇|蓝屏警告|岱宗|铁甲之心|战鼓燎原|铁骨偃魂"
+    },
+    {
+      "id": "hok:130",
+      "name": "宫本武藏",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "剑圣",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/130/130.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "剑圣|鬼剑武藏|未来纪元|万象初新|地狱之眼|霸王丸|惊梅引|黑崎一护"
+    },
+    {
+      "id": "hok:131",
+      "name": "李白",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "青莲剑仙",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/131/131.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "青莲剑仙|范海辛|千年之狐|凤求凰|敏锐之力|鸣剑·曳影|诗剑行|碎月剑心|谪仙醉月"
+    },
+    {
+      "id": "hok:132",
+      "name": "马可波罗",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "远游之枪",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/132/132.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "远游之枪|激情绿茵|逐梦之星|暗影游猎|潮玩牛仔|深海之息|山海·玄木吟|妄想实况|星界特工|怪盗基德"
+    },
+    {
+      "id": "hok:133",
+      "name": "狄仁杰",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "断案大师",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/133/133.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "断案大师|锦衣卫|魔术师|超时空战士|阴阳师|鹰眼统帅|万华元夜|星际治安官|神器·狴犴令|绮世丹青"
+    },
+    {
+      "id": "hok:134",
+      "name": "达摩",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "拳僧",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/134/134.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "拳僧|拳王|大发明家|黄金狮子座|星际陆战队|沙漠行僧|爆烈喵拳"
+    },
+    {
+      "id": "hok:135",
+      "name": "项羽",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "霸王",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/135/135.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "霸王|帝国元帅|苍穹之光|海滩派对|职棒王牌|霸王别姬|科学大爆炸|无限倾心|苍威无极|九幽镇关"
+    },
+    {
+      "id": "hok:136",
+      "name": "武则天",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "女帝",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/136/136.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "女帝|东方不败|海洋之心|倪克斯神谕|神器·明辉仪"
+    },
+    {
+      "id": "hok:139",
+      "name": "老夫子",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "万古长明",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/139/139.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "万古长明|潮流仙人|圣诞老人|功夫老勺|醍醐杖|航海奇遇记|百相守梦|藏狐·褐绒"
+    },
+    {
+      "id": "hok:140",
+      "name": "关羽",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "一骑当千",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/140/140.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "一骑当千|龙腾万里|天启骑士|冰锋战神|武圣|赤影疾锋|百相守梦|决胜骁骑"
+    },
+    {
+      "id": "hok:141",
+      "name": "貂蝉",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "绝世舞姬",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/141/141.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "绝世舞姬|异域舞娘|圣诞恋歌|仲夏夜之梦|逐梦之音|猫影幻舞|遇见胡旋|唤灵魅影|幻阙歌|曦玄引|长夏之忆|馥梦繁花"
+    },
+    {
+      "id": "hok:142",
+      "name": "安琪拉",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "暗夜萝莉",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/142/142.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "暗夜萝莉|玩偶对对碰|魔法小厨娘|心灵骇客|如懿|时之奇旅|追逃游戏|乘龙聚宝船|酷洛米之心|糖果风暴"
+    },
+    {
+      "id": "hok:144",
+      "name": "程咬金",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "热烈之斧",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/144/144.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "热烈之斧|爱与正义|星际陆战队|华尔街大亨|功夫厨神|活力突击|演武夺筹|无双福将|暖冬絮语|群星魔术团"
+    },
+    {
+      "id": "hok:146",
+      "name": "露娜",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "月光之女",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/146/146.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "月光之女|哥特玫瑰|绯红之刃|紫霞仙子|一生所爱|瓷语鉴心|启示之音|霜月吟|命运加冕"
+    },
+    {
+      "id": "hok:148",
+      "name": "姜子牙",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "封神者",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/148/148.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "太古魔导|时尚教父|炽热元素使|闲日渔趣|天穹之誓|星梦巡礼"
+    },
+    {
+      "id": "hok:149",
+      "name": "刘邦",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "双面君主",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/149/149.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "双面君主|圣殿之光|德古拉伯爵|夺宝奇兵|虎啸剑宗|剑破天穹"
+    },
+    {
+      "id": "hok:150",
+      "name": "韩信",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "国士无双",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/150/150.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "国士无双|街头霸王|教廷特使|白龙吟|逐梦之影|飞衡|傲雪梅枪|弑枪猎影|群星魔术团"
+    },
+    {
+      "id": "hok:152",
+      "name": "王昭君",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "冰雪之华",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/152/152.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "冰雪之华|精灵公主|偶像歌手|凤凰于飞|幻想奇妙夜|乞巧织情|午后时光|星穹之声|映山客|长夜焕生"
+    },
+    {
+      "id": "hok:153",
+      "name": "兰陵王",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "暗影刀锋",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/153/153.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "暗影刀锋|隐刃|暗隐猎兽者|驯魔猎人|默契交锋|金庭之子|影龙天霄|雾影缉谜"
+    },
+    {
+      "id": "hok:154",
+      "name": "花木兰",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "传说之刃",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/154/154.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "传说之刃|剑舞者|兔女郎|水晶猎龙者|青春决赛季|冠军飞将|瑞麟志|默契交锋|九霄神辉|燃星之曲"
+    },
+    {
+      "id": "hok:156",
+      "name": "张良",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "言灵之书",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/156/156.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "言灵之书|天堂福音|一千零一夜|幽兰居士|黄金白羊座|缤纷绘卷|千筹问战|古海寻踪|灵野札记"
+    },
+    {
+      "id": "hok:157",
+      "name": "不知火舞",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "明媚烈焰",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/157/157.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "明媚烈焰|魅语|绯月行|花合斗"
+    },
+    {
+      "id": "hok:162",
+      "name": "娜可露露",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "鹰之守护",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/162/162.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "鹰之守护|晚萤|前尘镜"
+    },
+    {
+      "id": "hok:163",
+      "name": "橘右京",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "神梦一刀",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/163/163.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "神梦一刀|修罗|枫霜尽"
+    },
+    {
+      "id": "hok:166",
+      "name": "亚瑟",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "圣骑之力",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/166/166.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "圣骑之力|死亡骑士|狮心王|心灵战警|潮玩骑士王|追逃游戏|鸿运当头|动物派对|布丁狗之誓"
+    },
+    {
+      "id": "hok:168",
+      "name": "牛魔",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "精英酋长",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/168/168.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "精英酋长|西部大镖客|制霸全明星|御旌|奔雷神使|牛运亨通|星界战将|小牛鸭"
+    },
+    {
+      "id": "hok:169",
+      "name": "后羿",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "半神之弓",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/169/169.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "半神之弓|精灵王|阿尔法小队|辉光之辰|黄金射手座|如梦令|圣弓游侠|无尽星芒|完美运算|石田雨龙"
+    },
+    {
+      "id": "hok:170",
+      "name": "刘备",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "仁德义枪",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/170/170.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "仁德义枪|万事如意|纽约教父|汉昭烈帝|时之恋人|潮玩造梦师|百相守梦|异域游侠|浪漫序章"
+    },
+    {
+      "id": "hok:171",
+      "name": "张飞",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "禁血狂兽",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/171/171.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "禁血狂兽|五福同心|乱世虎臣|虎魂|百相守梦|兔狲·蓬尾"
+    },
+    {
+      "id": "hok:173",
+      "name": "李元芳",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "王都密探",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/173/173.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "王都密探|特种部队|黑猫爱糖果|逐浪之夏|银河之约|飞鸢探春|云中旅人|妄想特派|匿光侦查者|蔬乡物语"
+    },
+    {
+      "id": "hok:174",
+      "name": "虞姬",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "森之风灵",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/174/174.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "森之风灵|加勒比小姐|霸王别姬|凯尔特女王|云霓雀翎|启明星使|无限倾心|神鉴启示录|夏日便利店|愿照·岁时盈|溯影追猎"
+    },
+    {
+      "id": "hok:175",
+      "name": "钟馗",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "虚灵城判",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/175/175.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "虚灵城判|地府判官|神迹守卫|驱傩正仪|乐园奇幻夜|虚灵犬护"
+    },
+    {
+      "id": "hok:178",
+      "name": "杨戬",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "根源之目",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/178/178.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "根源之目|埃及法老|永曜之星|次元傲视|天秀·启明|潮玩骑兵|破阵·退雄兵"
+    },
+    {
+      "id": "hok:183",
+      "name": "雅典娜",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "圣域余晖",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/183/183.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "圣域余晖|战争女神|冰冠公主|神奇女侠|单词大作战|黎明之约|潮玩士官长"
+    },
+    {
+      "id": "hok:184",
+      "name": "蔡文姬",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "天籁弦音",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/184/184.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "天籁弦音|蔷薇王座|奇迹圣诞|舞动绿茵|繁星吟游|花朝如约|电玩·兔顽号|夏日便利店|愿照·福禄聚|奇遇梦乡"
+    },
+    {
+      "id": "hok:186",
+      "name": "太乙真人",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "炼金大师",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/186/186.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "炼金大师|圆桌骑士|饕餮|华丽摇滚|劲辣红锅|谧流熔炉"
+    },
+    {
+      "id": "hok:180",
+      "name": "哪吒",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "桀骜炎枪",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/180/180.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "桀骜炎枪|三太子|逐梦之翼|次元突破|雪上飞焰|热血海滩"
+    },
+    {
+      "id": "hok:190",
+      "name": "诸葛亮",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "绝代智谋",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/190/190.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "绝代智谋|星航指挥官|黄金分割率|武陵仙君|掌控之力|时雨天司|星域神启|鹤羽星尊|天机白泽"
+    },
+    {
+      "id": "hok:192",
+      "name": "黄忠",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "燃魂重炮",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/192/192.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "燃魂重炮|芝加哥教父|烈魂|火炮绅士|怒海冲锋"
+    },
+    {
+      "id": "hok:191",
+      "name": "大乔",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "沧海之曜",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/191/191.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "沧海之曜|伊势巫女|守护之力|猫狗日记|白蛇|白鹤梁神女|挚爱花嫁|时之奇旅|乘龙忆丹青|绒语心约"
+    },
+    {
+      "id": "hok:187",
+      "name": "东皇太一",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "噬灭日蚀",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/187/187.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "噬灭日蚀|东海龙王|逐梦之光|灼幽烈阳|噬灭天穹|金福满堂"
+    },
+    {
+      "id": "hok:182",
+      "name": "干将莫邪",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "淬命双剑",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/182/182.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "淬命双剑|第七人偶|冰霜恋舞曲|久胜战神|真爱魔法|胡桃夹子|画中仙|雾都夜雨|千山共赴"
+    },
+    {
+      "id": "hok:189",
+      "name": "鬼谷子",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "万物有灵",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/189/189.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "万物有灵|阿摩司公爵|幻乐之宴|原初探秘者|五谷丰年|天穹祈灯|克喵|谜偶窥秘"
+    },
+    {
+      "id": "hok:193",
+      "name": "铠",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "破灭刃锋",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/193/193.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "破灭刃锋|龙域领主|曙光守护者|青龙志|绛天战甲|银白咏叹调|琥珀纪元|冥王哈迪斯"
+    },
+    {
+      "id": "hok:196",
+      "name": "百里守约",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "静谧之眼",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/196/196.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "静谧之眼|绝影神枪|特工魅影|朱雀志|碎云|真我赫兹|雪豹·霜爪"
+    },
+    {
+      "id": "hok:195",
+      "name": "百里玄策",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "嚣狂之镰",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/195/195.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "嚣狂之镰|威尼斯狂欢|白虎志|原初追逐者|热力回旋|超元猎域|百相守梦"
+    },
+    {
+      "id": "hok:194",
+      "name": "苏烈",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "不屈铁壁",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/194/194.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "不屈铁壁|爱与和平|坚韧之力|玄武志|千军破阵|春野闲踪"
+    },
+    {
+      "id": "hok:198",
+      "name": "梦奇",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "入梦之灵",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/198/198.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "入梦之灵|美梦成真|胖达荣荣|天降福星|顽趣"
+    },
+    {
+      "id": "hok:179",
+      "name": "女娲",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "至高创世",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/179/179.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "至高创世|尼罗河女神|朔望之晖|补天|愿照·千秋盛"
+    },
+    {
+      "id": "hok:501",
+      "name": "明世隐",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "灵魂劫卜",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/501/501.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "灵魂劫卜|占星术士|虹云星官|疑决卦|吟游魔法|夜落电台|景韶洛都"
+    },
+    {
+      "id": "hok:199",
+      "name": "公孙离",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "幻舞玲珑",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/199/199.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "幻舞玲珑|花间舞|蜜橘之夏|无限星赏官|祈雪灵祝|玉兔公主|记忆之芯|离恨烟|云诺千山|涂山容容"
+    },
+    {
+      "id": "hok:176",
+      "name": "杨玉环",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "霓裳风华",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/176/176.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "风华霓裳|霓裳曲|遇见飞天|寅虎·心曲|银翎春语"
+    },
+    {
+      "id": "hok:502",
+      "name": "裴擒虎",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "六合虎拳",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/502/502.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "六合虎拳|街头霸王|梅西|天狼狩猎者|李小龙|寅虎·赤拳|擒涛扼浪|祥瑞亨通"
+    },
+    {
+      "id": "hok:197",
+      "name": "弈星",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "天元之弈",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/197/197.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "天元之弈|踏雪寻梅|混沌棋|滕王阁序|炽奕燎原|万物之道|守夜人"
+    },
+    {
+      "id": "hok:503",
+      "name": "狂铁",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "战车意志",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/503/503.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "战车意志|命运角斗场|御狮|特工战影|电玩高手|龙之律动"
+    },
+    {
+      "id": "hok:504",
+      "name": "米莱狄",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "筑城者",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/504/504.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "筑城者|精准探案法|御霄|胡桃异想国|契约魔法|完美假期|怪诞之夜"
+    },
+    {
+      "id": "hok:125",
+      "name": "元歌",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "无间傀儡",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/125/125.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "无间傀儡|午夜歌剧院|云间偶戏|无心|诡秘之主"
+    },
+    {
+      "id": "hok:510",
+      "name": "孙策",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "光明之海",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/510/510.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "光明之海|海之征途|猫狗日记|末日机甲|挚爱之约|乘龙淬吴钩|时之奇旅|百相守梦"
+    },
+    {
+      "id": "hok:137",
+      "name": "司马懿",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "寂灭之心",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/137/137.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "寂灭之心|魇语军师|暗渊魔法|九山相柳"
+    },
+    {
+      "id": "hok:509",
+      "name": "盾山",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "无尽之盾",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/509/509.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "无尽之盾|极冰防御线|御銮|圆桌骑士|梦圆繁星"
+    },
+    {
+      "id": "hok:508",
+      "name": "伽罗",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "破魔之箭",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/508/508.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "破魔之箭|花见巫女|箭羽风息|太华|天狼溯光者|炽翼辉光|琥珀纪元"
+    },
+    {
+      "id": "hok:312",
+      "name": "沈梦溪",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "爆弹怪猫",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/312/312.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "爆弹怪猫|棒球奇才|鲨炮海盗猫|星空之诺|月团寄思|大漠名商|匿光破解者|龙舞盛年|鸭鸭历险记"
+    },
+    {
+      "id": "hok:507",
+      "name": "李信",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "谋世之战",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/507/507.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "谋世之战|灼热之刃|一念神魔|山海·炽霜斩"
+    },
+    {
+      "id": "hok:513",
+      "name": "上官婉儿",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "惊鸿之笔",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/513/513.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "惊鸿之笔|修竹墨客|梁祝|天狼绘梦者|神器·万象笔|妄想奇谈|群星魔术团"
+    },
+    {
+      "id": "hok:515",
+      "name": "嫦娥",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "寒月公主",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/515/515.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "寒月公主|露花倒影|如梦令|拒霜思|暖冬·兔眠|漠中幻影"
+    },
+    {
+      "id": "hok:511",
+      "name": "猪八戒",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "无忧猛士",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/511/511.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "无忧猛士|年年有余|西部大镖客|猪悟能|潮玩探月行"
+    },
+    {
+      "id": "hok:529",
+      "name": "盘古",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "破晓之神",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/529/529.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "破晓之神|创世神祝|重装意志|冰霜神祇|经纬探寻者|敬我三分|撼世英歌"
+    },
+    {
+      "id": "hok:505",
+      "name": "瑶",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "鹿灵守心",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/505/505.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "鹿灵守心|森|遇见神鹿|时之祈愿|时之愿境|山海·碧波行|真我赫兹|拾光映像|大耳狗之梦"
+    },
+    {
+      "id": "hok:506",
+      "name": "云中君",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "流云之翼",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/506/506.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "流云之翼|荷鲁斯之眼|纤云弄巧|时之祈愿|群星魔术团"
+    },
+    {
+      "id": "hok:522",
+      "name": "曜",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "星辰之子",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/522/522.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "星辰之子|归虚梦演|云鹰飞将|李逍遥|海·苍雷引"
+    },
+    {
+      "id": "hok:518",
+      "name": "马超",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "冷晖之枪",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/518/518.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "冷晖之枪|幸存者|神威|无双飞将|琥珀纪元|访茗客"
+    },
+    {
+      "id": "hok:523",
+      "name": "西施",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "幻纱之灵",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/523/523.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "幻纱之灵|归虚梦演|诗语江南|游龙清影|玲珑珍味|至美·乘鲤谣|雪境奇遇|续相思|织梦人"
+    },
+    {
+      "id": "hok:525",
+      "name": "鲁班大师",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "神匠",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/525/525.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "神匠|归虚梦演|乓乓大师|匿光启智者|探海日志"
+    },
+    {
+      "id": "hok:524",
+      "name": "蒙犽",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "烈炮小子",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/524/524.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "烈炮小子|归虚梦演|狂想玩偶喵|龙鼓争鸣|胡桃狂想曲|百解令|顽岩魄"
+    },
+    {
+      "id": "hok:531",
+      "name": "镜",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "破镜之刃",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/531/531.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "破镜之刃|冰刃幻境|炽阳神光|匿光追影者|玫瑰异探|真我赫兹|青焰无极"
+    },
+    {
+      "id": "hok:527",
+      "name": "蒙恬",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "秩序统将",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/527/527.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "秩序统将|秩序猎龙将|蔚蓝守将|荣光圣徽|苍云破阵"
+    },
+    {
+      "id": "hok:533",
+      "name": "阿古朵",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "山林之子",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/533/533.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "山林之子|熊喵少女|顽趣|江河有灵|布丁狗之约"
+    },
+    {
+      "id": "hok:536",
+      "name": "夏洛特",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "玫瑰剑士",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/536/536.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "玫瑰剑士|永昼|浮生妄"
+    },
+    {
+      "id": "hok:528",
+      "name": "澜",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "鲨之猎刃",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/528/528.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "鲨之猎刃|孤猎|赏金猎手|电玩·雷克斯|逐花归海|愿照·九州拓"
+    },
+    {
+      "id": "hok:537",
+      "name": "司空震",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "雷霆之王",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/537/537.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "雷霆之王|启蛰|地狱燃心|愿照·山河定"
+    },
+    {
+      "id": "hok:155",
+      "name": "艾琳",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "精灵之舞",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/155/155.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "精灵之舞|女武神|陌上桑"
+    },
+    {
+      "id": "hok:538",
+      "name": "云缨",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "燎原之心",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/538/538.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "燎原之心|赤焰之缨|鹤归松栖|幻光神枪|赞萌露比"
+    },
+    {
+      "id": "hok:540",
+      "name": "金蝉",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "渡世行者",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/540/540.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "渡世行者|前尘|唐三藏"
+    },
+    {
+      "id": "hok:542",
+      "name": "暃",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "玉城之子",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/542/542.jpg",
+      "roles": [
+        "4"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "玉城之子|碧珀绯影|星界游侠|埋骨钱|朽木白哉"
+    },
+    {
+      "id": "hok:534",
+      "name": "桑启",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "萤火之旅",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/534/534.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "萤火之旅|画中游|海盐诗旅|奇遇星旅|鸣野蒿|线条小狗"
+    },
+    {
+      "id": "hok:548",
+      "name": "戈娅",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "沙海飞舟",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/548/548.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "沙海飞舟|危途狂花|驭风魔法|玫蓝誓约"
+    },
+    {
+      "id": "hok:521",
+      "name": "海月",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "永夜之心",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/521/521.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "永夜之心|幻泉雾影|浮梦罗烟|王牌新星|金乌负日"
+    },
+    {
+      "id": "hok:544",
+      "name": "赵怀真",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "自在之心",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/544/544.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "自在之心|太极少年|鹤归松栖"
+    },
+    {
+      "id": "hok:545",
+      "name": "莱西奥",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "火鹰船长",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/545/545.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "火鹰船长|西部游侠|末日机甲|踏浪烽翎"
+    },
+    {
+      "id": "hok:564",
+      "name": "姬小满",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "武道奇才",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/564/564.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "武道奇才|零食大作战|妄想食味|战舞者|飞车小橘子|小满鸭"
+    },
+    {
+      "id": "hok:514",
+      "name": "亚连",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "追忆之刃",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/514/514.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "追忆之刃|破局者|落雪白狼|破空之剑"
+    },
+    {
+      "id": "hok:159",
+      "name": "朵莉亚",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "人鱼之歌",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/159/159.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "人鱼之歌|金色潮汐|心动手记|幻珠鲛人"
+    },
+    {
+      "id": "hok:563",
+      "name": "海诺",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "命运之引",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/563/563.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "命运之引|时空谍影|心动手记"
+    },
+    {
+      "id": "hok:519",
+      "name": "敖隐",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "凌霄真龙",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/519/519.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "凌霄真龙"
+    },
+    {
+      "id": "hok:517",
+      "name": "大司命",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "肃归之戈",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/517/517.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "肃归之戈|暗都幽影|东方月初|死亡执政官"
+    },
+    {
+      "id": "hok:582",
+      "name": "元流之子(法师)",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "万妙之心",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/582/582.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "万妙之心"
+    },
+    {
+      "id": "hok:581",
+      "name": "元流之子(坦克)",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "止戈之道",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/581/581.jpg",
+      "roles": [
+        "3"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "止戈之道"
+    },
+    {
+      "id": "hok:577",
+      "name": "少司缘",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "聆愿之祝",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/577/577.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "聆愿之祝|涂山红红|灵卦秘语"
+    },
+    {
+      "id": "hok:558",
+      "name": "影",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "黯羽东君",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/558/558.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "黯羽东君|魅影绮裳"
+    },
+    {
+      "id": "hok:177",
+      "name": "苍",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "苍狼末裔",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/177/177.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "苍狼末裔|维京掠夺者|苍林狼骑"
+    },
+    {
+      "id": "hok:550",
+      "name": "空空儿",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "笑面诡手",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/550/550.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "笑面诡手|戏梦巡演"
+    },
+    {
+      "id": "hok:584",
+      "name": "元流之子(射手)",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "沉舟之志",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/584/584.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "沉舟之志"
+    },
+    {
+      "id": "hok:151",
+      "name": "孙权",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "定旌之谋",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/151/151.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "定旌之谋"
+    },
+    {
+      "id": "hok:172",
+      "name": "蚩奼",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "五兵之主",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/172/172.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "五兵之主|极光幻客"
+    },
+    {
+      "id": "hok:585",
+      "name": "元流之子(辅助)",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "守望之诺",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/585/585.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "守望之诺"
+    },
+    {
+      "id": "hok:188",
+      "name": "大禹",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "鼎镇山河",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/188/188.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "鼎镇山河"
+    },
+    {
+      "id": "hok:583",
+      "name": "元流之子(刺客)",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "守望之诺",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/583/583.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "破局之识"
+    },
+    {
+      "id": "hok:547",
+      "name": "卢雅那",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "蛇焰使者",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/547/547.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "蛇焰使者"
+    },
+    {
+      "id": "hok:138",
+      "name": "王维",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "空山遗客",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/138/138.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "空山遗客"
+    },
+    {
+      "id": "hok:646",
+      "name": "刀锋宝贝",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "绝命锋影",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/646/646.jpg",
+      "roles": [
+        "4",
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "绝命锋影"
+    },
+    {
+      "id": "hok:632",
+      "name": "绯泪",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "猩红之刺",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/632/632.jpg",
+      "roles": [
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "猩红之刺"
+    },
+    {
+      "id": "hok:648",
+      "name": "星葵",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "琉影龙痕",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/648/648.jpg",
+      "roles": [
+        "4",
+        "1"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "琉影龙痕"
+    },
+    {
+      "id": "hok:633",
+      "name": "卡芬妮",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "幽蓝炮姬",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/633/633.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "幽蓝炮姬"
+    },
+    {
+      "id": "hok:652",
+      "name": "索文",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "颠覆之子",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/652/652.jpg",
+      "roles": [
+        "5"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "颠覆之子"
+    },
+    {
+      "id": "hok:630",
+      "name": "莉莉安",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "颠覆之子",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/630/630.jpg",
+      "roles": [
+        "2"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "九尾"
+    },
+    {
+      "id": "hok:649",
+      "name": "皮皮",
+      "game": "hok",
+      "gameLabel": "Honor of Kings",
+      "title": "飞毛球",
+      "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/649/649.jpg",
+      "roles": [
+        "6"
+      ],
+      "attackType": "melee",
+      "stats": {
+        "health": 700,
+        "attack": 58,
+        "armor": 28,
+        "speed": 330,
+        "range": 170,
+        "attackRate": 1.65
+      },
+      "abilities": [],
+      "source": "Tencent / Honor of Kings official hero catalogue",
+      "sourceUrl": "https://pvp.qq.com/web201605/js/herolist.json",
+      "description": "飞毛球"
     }
   ]
 }
