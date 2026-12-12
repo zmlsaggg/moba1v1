@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:03:38.400Z",
+  "generatedAt": "2026-12-12T15:04:14.944Z",
   "sources": [
     {
       "id": "opendota",
@@ -14945,7 +14945,7 @@
       "title": "正义爆轰",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/105/105.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -14969,9 +14969,9 @@
       "title": "恋之微风",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/106/106.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -14993,7 +14993,7 @@
       "title": "苍天翔龙",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/107/107.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15017,9 +15017,9 @@
       "title": "和平守望",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/108/108.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15041,9 +15041,9 @@
       "title": "魅力之狐",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/109/109.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15065,9 +15065,9 @@
       "title": "王者独尊",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/110/110.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15089,9 +15089,9 @@
       "title": "千金重弩",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/111/111.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15113,9 +15113,9 @@
       "title": "机关造物",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/112/112.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15137,9 +15137,9 @@
       "title": "逍遥梦幻",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/113/113.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15161,9 +15161,9 @@
       "title": "暴走机关",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/114/114.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15185,9 +15185,9 @@
       "title": "叛逆吟游",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/115/115.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15209,7 +15209,7 @@
       "title": "信念之刃",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/116/116.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -15233,7 +15233,7 @@
       "title": "野蛮之锤",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/117/117.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15257,9 +15257,9 @@
       "title": "逆流之时",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/118/118.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15281,9 +15281,9 @@
       "title": "善恶怪医",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/119/119.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15305,7 +15305,7 @@
       "title": "齐天大圣",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/167/167.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -15329,7 +15329,7 @@
       "title": "孙悟空命格",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/549/549.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -15353,7 +15353,7 @@
       "title": "最终兵器",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/120/120.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -15377,9 +15377,9 @@
       "title": "永恒之月",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/121/121.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15401,7 +15401,7 @@
       "title": "无双之魔",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/123/123.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15425,9 +15425,9 @@
       "title": "铁血都督",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/124/124.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15449,7 +15449,7 @@
       "title": "不羁之风",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/126/126.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -15473,9 +15473,9 @@
       "title": "洛神降临",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/127/127.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15497,7 +15497,7 @@
       "title": "鲜血枭雄",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/128/128.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15521,7 +15521,7 @@
       "title": "狂战士",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/129/129.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15545,7 +15545,7 @@
       "title": "剑圣",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/130/130.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15569,7 +15569,7 @@
       "title": "青莲剑仙",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/131/131.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -15593,9 +15593,9 @@
       "title": "远游之枪",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/132/132.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15617,9 +15617,9 @@
       "title": "断案大师",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/133/133.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15641,7 +15641,7 @@
       "title": "拳僧",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/134/134.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15665,7 +15665,7 @@
       "title": "霸王",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/135/135.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -15689,9 +15689,9 @@
       "title": "女帝",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/136/136.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15713,7 +15713,7 @@
       "title": "万古长明",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/139/139.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15737,7 +15737,7 @@
       "title": "一骑当千",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/140/140.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -15761,9 +15761,9 @@
       "title": "绝世舞姬",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/141/141.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15785,9 +15785,9 @@
       "title": "暗夜萝莉",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/142/142.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15809,7 +15809,7 @@
       "title": "热烈之斧",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/144/144.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -15833,7 +15833,7 @@
       "title": "月光之女",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/146/146.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -15857,9 +15857,9 @@
       "title": "封神者",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/148/148.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15881,7 +15881,7 @@
       "title": "双面君主",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/149/149.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -15905,7 +15905,7 @@
       "title": "国士无双",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/150/150.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -15929,9 +15929,9 @@
       "title": "冰雪之华",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/152/152.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -15953,7 +15953,7 @@
       "title": "暗影刀锋",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/153/153.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -15977,7 +15977,7 @@
       "title": "传说之刃",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/154/154.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -16001,9 +16001,9 @@
       "title": "言灵之书",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/156/156.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16025,7 +16025,7 @@
       "title": "明媚烈焰",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/157/157.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -16049,7 +16049,7 @@
       "title": "鹰之守护",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/162/162.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -16073,7 +16073,7 @@
       "title": "神梦一刀",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/163/163.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -16097,7 +16097,7 @@
       "title": "圣骑之力",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/166/166.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -16121,9 +16121,9 @@
       "title": "精英酋长",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/168/168.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16145,9 +16145,9 @@
       "title": "半神之弓",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/169/169.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16169,7 +16169,7 @@
       "title": "仁德义枪",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/170/170.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -16193,7 +16193,7 @@
       "title": "禁血狂兽",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/171/171.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -16217,9 +16217,9 @@
       "title": "王都密探",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/173/173.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16241,9 +16241,9 @@
       "title": "森之风灵",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/174/174.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16265,9 +16265,9 @@
       "title": "虚灵城判",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/175/175.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16289,7 +16289,7 @@
       "title": "根源之目",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/178/178.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -16313,7 +16313,7 @@
       "title": "圣域余晖",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/183/183.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -16337,9 +16337,9 @@
       "title": "天籁弦音",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/184/184.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16361,9 +16361,9 @@
       "title": "炼金大师",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/186/186.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16385,7 +16385,7 @@
       "title": "桀骜炎枪",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/180/180.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -16409,9 +16409,9 @@
       "title": "绝代智谋",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/190/190.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16433,9 +16433,9 @@
       "title": "燃魂重炮",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/192/192.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16457,9 +16457,9 @@
       "title": "沧海之曜",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/191/191.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16481,9 +16481,9 @@
       "title": "噬灭日蚀",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/187/187.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16505,9 +16505,9 @@
       "title": "淬命双剑",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/182/182.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16529,9 +16529,9 @@
       "title": "万物有灵",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/189/189.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16553,7 +16553,7 @@
       "title": "破灭刃锋",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/193/193.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -16577,9 +16577,9 @@
       "title": "静谧之眼",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/196/196.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16601,7 +16601,7 @@
       "title": "嚣狂之镰",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/195/195.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -16625,9 +16625,9 @@
       "title": "不屈铁壁",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/194/194.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16649,7 +16649,7 @@
       "title": "入梦之灵",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/198/198.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -16673,9 +16673,9 @@
       "title": "至高创世",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/179/179.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16697,9 +16697,9 @@
       "title": "灵魂劫卜",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/501/501.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16721,9 +16721,9 @@
       "title": "幻舞玲珑",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/199/199.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16745,9 +16745,9 @@
       "title": "霓裳风华",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/176/176.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16769,7 +16769,7 @@
       "title": "六合虎拳",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/502/502.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -16793,9 +16793,9 @@
       "title": "天元之弈",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/197/197.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16817,7 +16817,7 @@
       "title": "战车意志",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/503/503.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -16841,9 +16841,9 @@
       "title": "筑城者",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/504/504.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16865,7 +16865,7 @@
       "title": "无间傀儡",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/125/125.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -16889,7 +16889,7 @@
       "title": "光明之海",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/510/510.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -16913,7 +16913,7 @@
       "title": "寂灭之心",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/137/137.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -16937,9 +16937,9 @@
       "title": "无尽之盾",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/509/509.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16961,9 +16961,9 @@
       "title": "破魔之箭",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/508/508.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -16985,9 +16985,9 @@
       "title": "爆弹怪猫",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/312/312.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17009,7 +17009,7 @@
       "title": "谋世之战",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/507/507.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17033,9 +17033,9 @@
       "title": "惊鸿之笔",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/513/513.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17057,9 +17057,9 @@
       "title": "寒月公主",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/515/515.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17081,7 +17081,7 @@
       "title": "无忧猛士",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/511/511.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -17105,7 +17105,7 @@
       "title": "破晓之神",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/529/529.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17129,9 +17129,9 @@
       "title": "鹿灵守心",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/505/505.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17153,7 +17153,7 @@
       "title": "流云之翼",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/506/506.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -17177,7 +17177,7 @@
       "title": "星辰之子",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/522/522.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17201,7 +17201,7 @@
       "title": "冷晖之枪",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/518/518.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17225,9 +17225,9 @@
       "title": "幻纱之灵",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/523/523.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17249,9 +17249,9 @@
       "title": "神匠",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/525/525.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17273,9 +17273,9 @@
       "title": "烈炮小子",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/524/524.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17297,7 +17297,7 @@
       "title": "破镜之刃",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/531/531.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -17321,7 +17321,7 @@
       "title": "秩序统将",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/527/527.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -17345,9 +17345,9 @@
       "title": "山林之子",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/533/533.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17369,7 +17369,7 @@
       "title": "玫瑰剑士",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/536/536.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17393,7 +17393,7 @@
       "title": "鲨之猎刃",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/528/528.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -17417,7 +17417,7 @@
       "title": "雷霆之王",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/537/537.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17441,9 +17441,9 @@
       "title": "精灵之舞",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/155/155.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17465,7 +17465,7 @@
       "title": "燎原之心",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/538/538.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17489,9 +17489,9 @@
       "title": "渡世行者",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/540/540.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17513,7 +17513,7 @@
       "title": "玉城之子",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/542/542.jpg",
       "roles": [
-        "4"
+        "Assassin"
       ],
       "attackType": "melee",
       "stats": {
@@ -17537,9 +17537,9 @@
       "title": "萤火之旅",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/534/534.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17561,9 +17561,9 @@
       "title": "沙海飞舟",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/548/548.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17585,9 +17585,9 @@
       "title": "永夜之心",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/521/521.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17609,7 +17609,7 @@
       "title": "自在之心",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/544/544.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17633,9 +17633,9 @@
       "title": "火鹰船长",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/545/545.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17657,7 +17657,7 @@
       "title": "武道奇才",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/564/564.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17681,7 +17681,7 @@
       "title": "追忆之刃",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/514/514.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17705,9 +17705,9 @@
       "title": "人鱼之歌",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/159/159.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17729,7 +17729,7 @@
       "title": "命运之引",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/563/563.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17753,9 +17753,9 @@
       "title": "凌霄真龙",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/519/519.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17777,7 +17777,7 @@
       "title": "肃归之戈",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/517/517.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17801,9 +17801,9 @@
       "title": "万妙之心",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/582/582.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17825,7 +17825,7 @@
       "title": "止戈之道",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/581/581.jpg",
       "roles": [
-        "3"
+        "Tank"
       ],
       "attackType": "melee",
       "stats": {
@@ -17849,9 +17849,9 @@
       "title": "聆愿之祝",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/577/577.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17873,7 +17873,7 @@
       "title": "黯羽东君",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/558/558.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -17897,9 +17897,9 @@
       "title": "苍狼末裔",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/177/177.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17921,9 +17921,9 @@
       "title": "笑面诡手",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/550/550.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17945,9 +17945,9 @@
       "title": "沉舟之志",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/584/584.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17969,9 +17969,9 @@
       "title": "定旌之谋",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/151/151.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -17993,7 +17993,7 @@
       "title": "五兵之主",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/172/172.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -18017,9 +18017,9 @@
       "title": "守望之诺",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/585/585.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -18041,9 +18041,9 @@
       "title": "鼎镇山河",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/188/188.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -18065,9 +18065,9 @@
       "title": "守望之诺",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/583/583.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -18089,9 +18089,9 @@
       "title": "蛇焰使者",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/547/547.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -18113,9 +18113,9 @@
       "title": "空山遗客",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/138/138.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -18137,8 +18137,8 @@
       "title": "绝命锋影",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/646/646.jpg",
       "roles": [
-        "4",
-        "1"
+        "Assassin",
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -18162,7 +18162,7 @@
       "title": "猩红之刺",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/632/632.jpg",
       "roles": [
-        "1"
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -18186,8 +18186,8 @@
       "title": "琉影龙痕",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/648/648.jpg",
       "roles": [
-        "4",
-        "1"
+        "Assassin",
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -18211,9 +18211,9 @@
       "title": "幽蓝炮姬",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/633/633.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -18235,9 +18235,9 @@
       "title": "颠覆之子",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/652/652.jpg",
       "roles": [
-        "5"
+        "Marksman"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -18259,9 +18259,9 @@
       "title": "颠覆之子",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/630/630.jpg",
       "roles": [
-        "2"
+        "Mage"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
@@ -18283,9 +18283,9 @@
       "title": "飞毛球",
       "image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/649/649.jpg",
       "roles": [
-        "6"
+        "Support"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 700,
         "attack": 58,
