@@ -79,3 +79,5 @@
 .event.passive{border-color:#688f75}.event.passive b{color:#9bcaa7}
 .arena-wrap canvas{image-rendering:pixelated}
 @media(max-width:650px){.hero-grid{grid-auto-rows:minmax(132px,auto)}.card-image{height:100px!important;min-height:100px!important}.loadout-hud{gap:7px}.item-slot span{max-width:65px}.skill-chip{height:38px}}
+
+@media(max-width:650px){.arena-wrap canvas{min-height:0!important;height:auto!important;object-fit:contain!important}}
