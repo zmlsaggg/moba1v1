@@ -538,6 +538,12 @@ function drawCombatVisuals(){
   else if(effect.kind==="ice"){ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.moveTo(x,y-35);ctx.lineTo(x+Math.cos(a)*radius,y-35+Math.sin(a)*radius);}ctx.stroke();}
   else if(effect.kind==="root"){for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(x-20+i*12,y);ctx.quadraticCurveTo(x-32+i*12,y-35,x-18+i*12,y-48);ctx.stroke();}}
   else if(effect.kind==="fire"||effect.kind==="poison"||effect.kind==="heal"){for(let i=0;i<7;i++){const a=progress*5+i*Math.PI*2/7;ctx.beginPath();ctx.arc(x+Math.cos(a)*radius*.55,y-35+Math.sin(a)*radius,3+((i%3)*1.5),0,Math.PI*2);ctx.fill();}}
+  else if(effect.kind==="projectile"){const px=x+Math.sin(progress*Math.PI*2)*radius,py=y-58-progress*34;ctx.beginPath();ctx.moveTo(px-13,py+7);ctx.lineTo(px+9,py-7);ctx.lineTo(px+4,py+3);ctx.lineTo(px-13,py+7);ctx.fill();}
+  else if(effect.kind==="explosion"){ctx.beginPath();ctx.arc(x,y-46,radius,0,Math.PI*2);ctx.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*radius*.55,y-46+Math.sin(a)*radius*.55);ctx.lineTo(x+Math.cos(a)*(radius+16),y-46+Math.sin(a)*(radius+16));ctx.stroke();}}
+  else if(effect.kind==="wave"){ctx.beginPath();ctx.ellipse(x,y-15,radius*1.35,radius*.38,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(x,y-15,radius*.72,radius*.22,0,0,Math.PI*2);ctx.stroke();}
+  else if(effect.kind==="beam"){ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(x,y-12);ctx.lineTo(x,y-126);ctx.stroke();ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-13,y-12);ctx.lineTo(x-13,y-126);ctx.moveTo(x+13,y-12);ctx.lineTo(x+13,y-126);ctx.stroke();}
+  else if(effect.kind==="summon"){ctx.beginPath();ctx.arc(x,y-52,14+progress*5,0,Math.PI*2);ctx.stroke();ctx.fillRect(x-7,y-56,4,4);ctx.fillRect(x+4,y-56,4,4);}
+  else if(effect.kind==="trap"){ctx.beginPath();ctx.ellipse(x,y+3,radius*1.1,radius*.28,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(x-radius,y-3);ctx.lineTo(x+radius,y-3);ctx.stroke();}
   else {ctx.beginPath();ctx.arc(x,y-42,radius,0,Math.PI*2);ctx.stroke();}
   if(progress<.7){ctx.font="bold 11px DM Mono,monospace";ctx.textAlign="center";ctx.fillText(effect.label.slice(0,22),x,y-94-progress*12);}
   ctx.restore();
