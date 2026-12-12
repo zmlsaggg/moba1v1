@@ -1,0 +1,75 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+
+const OUTPUT = new URL("../data/heroes.json", import.meta.url);
+const sources = [];
+const heroes = [];
+
+async function json(url) {
+  const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.1 (+https://github.com/zmlsaggg/mobaherocomp)" } });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${url}`);
+  return response.json();
+}
+
+async function syncDota() {
+  const url = "https://api.opendota.com/api/heroStats";
+  const rows = await json(url);
+  const mapped = rows.map(h => {
+    const avgAttack = ((Number(h.base_attack_min)||45) + (Number(h.base_attack_max)||55)) / 2;
+    const health = (Number(h.base_health) || 120) + (Number(h.base_str) || 20) * 22;
+    const attackRate = Number(h.attack_rate) || 1.7;
+    return {
+      id: `dota2:${h.name.replace(/^npc_dota_hero_/, "")}`, name: h.localized_name || h.name,
+      game: "dota2", gameLabel: "Dota 2", title: h.localized_name || h.name,
+      image: h.img ? `https://cdn.cloudflare.steamstatic.com${h.img.split("?")[0]}` : undefined,
+      roles: h.roles || [], attackType: String(h.attack_type).toLowerCase() === "ranged" ? "ranged" : "melee",
+      stats: { health, attack: avgAttack, armor: ((Number(h.base_armor)||0) + (Number(h.base_agi)||0)/6) * 6, speed: Number(h.move_speed)||300, range: Number(h.attack_range)||150, attackRate },
+      abilities: [], source: "OpenDota", sourceUrl: url
+    };
+  });
+  heroes.push(...mapped);
+  sources.push({ id:"opendota",label:"OpenDota",status:"live · fetched during build",count:mapped.length,url });
+  console.log(`OpenDota: ${mapped.length} heroes`);
+}
+
+async function syncLeague() {
+  const versions = await json("https://ddragon.leagueoflegends.com/api/versions.json");
+  const version = versions[0];
+  const url = `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`;
+  const payload = await json(url);
+  const mapped = Object.values(payload.data).map((h) => ({
+    id: `lol:${h.id}`, name: h.name, game:"lol", gameLabel:"League of Legends", title:h.title,
+    image:`https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${h.image.full}`,
+    roles:h.tags || [], attackType:Number(h.stats.attackrange)>250?"ranged":"melee",
+    stats:{
+      health:Number(h.stats.hp)||600, attack:Number(h.stats.attackdamage)||55,
+      armor:Number(h.stats.armor)||25, speed:Number(h.stats.movespeed)||330,
+      range:Number(h.stats.attackrange)||175, attackRate:1.6
+    },
+    abilities:[...(h.spells||[]).map(s=>s.name),h.passive?.name].filter(Boolean),
+    source:"Riot Data Dragon",sourceUrl:"https://developer.riotgames.com/docs/lol#data-dragon",updatedAt:version,
+    description:h.blurb
+  }));
+  heroes.push(...mapped);
+  sources.push({id:"riot",label:"Riot Data Dragon",status:`live · patch ${version}`,count:mapped.length,url});
+  console.log(`League: ${mapped.length} champions (patch ${version})`);
+}
+
+async function main() {
+  const results = await Promise.allSettled([syncDota(),syncLeague()]);
+  const failures = results.filter(r=>r.status==="rejected");
+  if (!heroes.length) {
+    const old = JSON.parse(await readFile(OUTPUT,"utf8"));
+    throw new Error("All roster sources failed; keeping existing dataset. " + failures.map(f=>f.reason).join("; "));
+  }
+  for(const failure of failures) console.warn("Source unavailable:",failure.reason?.message||failure.reason);
+  const old = JSON.parse(await readFile(OUTPUT,"utf8").catch(()=>"{\"heroes\":[]}"));
+  const syncedGames = new Set(heroes.map(h=>h.game));
+  const preserved = (old.heroes||[]).filter(h=>!syncedGames.has(h.game));
+  const payload = { generatedAt:new Date().toISOString(), sources:[...sources,...(old.sources||[]).filter(s=>!sources.some(n=>n.id===s.id))], heroes:[...heroes,...preserved] };
+  await mkdir(dirname(new URL(OUTPUT).pathname),{recursive:true});
+  await writeFile(OUTPUT,JSON.stringify(payload,null,2)+"\n");
+  console.log(`Saved ${payload.heroes.length} heroes from ${payload.sources.length} sources.`);
+}
+
+main().catch(error=>{console.error(error);process.exitCode=1;});
