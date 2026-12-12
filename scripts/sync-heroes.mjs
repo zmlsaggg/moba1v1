@@ -68,7 +68,6 @@ async function syncDota() {
       const name = meta.dname || meta.name || key.replace(/^[a-z0-9]+_/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
       return { id:key, name, kind:(/PASSIVE/i.test(String(meta.behavior||""))||/passive/i.test(cleanText(meta.desc||""))?"passive":"active"), icon: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${key}.png`, description:cleanText(meta.desc || meta.dname || ""), cooldown:Number(String(meta.cd || "").split(" ")[0]) || undefined, source:"OpenDota constants" };
     });
-    const passives = abilityDetails.filter(a => a.kind === "passive");
     return {
       id: `dota2:${short}`, name: h.localized_name || h.name,
       game:"dota2",gameLabel:"Dota 2",title:h.localized_name||h.name,
@@ -92,7 +91,6 @@ async function syncDota() {
   if (!items.length) throw new Error("Dota item catalog returned no items; preserving previous item snapshot.");
   const feedByName = new Map(feedItems.map(item=>[item.name, item]));
   for(const item of items){const feed=feedByName.get(`item_${item.id.split(":")[1]}`);if(feed){item.name=feed.name_english_loc||feed.name_loc||item.name;item.neutralTier=Number(feed.neutral_item_tier);}}
-  heroes.push(...mapped);
   gameItems.push(...items);
   sources.push({id:"opendota",label:"OpenDota + Valve Dota data feed",status:"live · abilities and item catalog",count:mapped.length,url});
   itemSources.push({game:"dota2",label:"OpenDota constants + Valve item list",count:items.length,url:"https://www.dota2.com/datafeed/itemlist?language=english"});
