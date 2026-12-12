@@ -73,6 +73,7 @@ async function syncDota() {
       game:"dota2",gameLabel:"Dota 2",title:h.localized_name||h.name,
       image:h.img? `https://cdn.cloudflare.steamstatic.com${h.img.split("?")[0]}`:undefined,
       battleImage:undefined,
+      battleVideo:`https://cdn.cloudflare.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/${short}.webm`,
       roles:h.roles||[],attackType:String(h.attack_type).toLowerCase()==="ranged"?"ranged":"melee",
       stats:{health,attack:avgAttack,armor:((Number(h.base_armor)||0)+(Number(h.base_agi)||0)/6)*6,speed:Number(h.move_speed)||300,range:Number(h.attack_range)||150,attackRate:Number(h.attack_rate)||1.7},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
