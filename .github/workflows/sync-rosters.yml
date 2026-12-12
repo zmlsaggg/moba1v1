@@ -13,8 +13,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: hero-roster-sync
-  cancel-in-progress: false
+  group: hero-roster-sync-v2
+  cancel-in-progress: true
 jobs:
   sync:
     runs-on: ubuntu-latest
