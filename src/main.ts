@@ -687,7 +687,7 @@ function showSources() {
 }
 
 document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view as typeof activeView)));
-$("queue-cross").addEventListener("click",()=>{rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("ranked-hero-grid").hidden=true;renderRanked();});
+$("queue-cross").addEventListener("click",()=>{rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
 $("queue-discipline").addEventListener("click",()=>{rankedQueue="discipline";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";$("ranked-hero-grid").hidden=true;renderRanked();});
 $("ranked-discipline").addEventListener("change",event=>{rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";$("ranked-hero-grid").hidden=true;renderRanked();});
 $("ranked-search").addEventListener("input",()=>renderRankedHeroGrid());
