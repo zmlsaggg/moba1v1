@@ -421,7 +421,7 @@ async function syncSmite2() {
   ]);
   const wikiMeta=new Map();
   for(const row of wikiHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)){
-    const cells=[...row[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/td>/gi)].map(match=>match[1]);
+    const cells=[...row[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(match=>match[1]);
     if(cells.length<4)continue;
     const name=cleanText(cells[0]);
     if(!name||name.toLowerCase()==="god")continue;
