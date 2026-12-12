@@ -415,18 +415,11 @@ async function syncArenaOfValor() {
 
 async function syncSmite2() {
   const base="https://raw.githubusercontent.com/rearview-1/smite-2-calculator-and-optimizer/master/data/";
-  const [godCatalog,itemCatalog,wikiHtml,artworkPayload]=await Promise.all([
+  const [godCatalog,itemCatalog,wikiHtml]=await Promise.all([
     json(base+"gods-catalog.json"),json(base+"items-catalog.json"),
     text("https://wiki.smite2.com/w/List_of_gods").catch(()=> ""),
     Promise.resolve(null)
   ]);
-  const smiteImages=new Map();
-  for(const file of Object.values(artworkPayload?.query?.pages||{})){
-    const filename=String(file.title||"").replace(/^File:/i,"").replace(/\.[^.]+$/,"");
-    const match=filename.match(/^T\s*(.+?)S2\s+Default$/i);
-    const image=file.imageinfo?.[0]?.thumburl||file.imageinfo?.[0]?.url;
-    if(match&&image)smiteImages.set(match[1].toLowerCase().replace(/[^a-z0-9]/g,""),image);
-  }
   const wikiMeta=new Map();
   for(const row of wikiHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)){
     const cells=[...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(match=>match[1]);
@@ -447,7 +440,7 @@ async function syncSmite2() {
   };
   const mapped=godRows.map(g=>{
     const stats=g.stats||{},meta=wikiMeta.get(String(g.god||"").toLowerCase())||{};
-    const godKey=String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,"");\n    const portrait=meta.image||smiteImages.get(godKey)||(smiteArt[godKey]?"https://smite.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(smiteArt[godKey]):undefined);
+    const godKey=String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,"");\n    const portrait=meta.image||(smiteArt[godKey]?"https://smite.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(smiteArt[godKey]):undefined);
     const abilityDetails=[
       ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),source:"SMITE 2 data catalog"}]:[]),
       ...Object.entries(g.abilities||{}).map(([slot,ability])=>({
