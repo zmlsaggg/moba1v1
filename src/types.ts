@@ -23,6 +23,7 @@ export interface GameItem {
   cost?: number;
   icon?: string;
   description?: string;
+  stats?: string[];
   tags?: string[];
   source?: string;
 }
@@ -53,6 +54,8 @@ export interface Hero {
   sourceUrl: string;
   updatedAt?: string;
   description?: string;
+  lore?: string;
+  loreSource?: string;
 }
 
 export interface HeroDataset {
