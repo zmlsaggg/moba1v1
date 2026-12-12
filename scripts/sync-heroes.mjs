@@ -84,32 +84,26 @@ async function syncLeague() {
 
 async function syncMlbb() {
   const base = "https://mlbbdex.com";
-  const listUrl = base + "/api/v1/heroes";
-  const payload = await json(listUrl);
+  const url = base + "/api/v1/heroes";
+  const payload = await json(url);
   const rows = payload.data || [];
-  const details = await mapLimit(rows, 5, async (h) => {
-    try { return (await json(`${base}/api/v1/heroes/${encodeURIComponent(h.slug)}`)).data; }
-    catch (error) { console.warn(`MLBB detail unavailable for ${h.slug}:`, error.message); return h; }
-  });
-  const mapped = details.map(h => {
-    const stats = h.stats || {};
-    const num = (v, fallback) => Number.parseFloat(v) || fallback;
-    const hp = num(stats.hp1, 600);
-    const atk = num(stats.physical_atk1, 55);
-    const armor = num(stats.physical_def1, 25);
-    const portrait = h.images?.portrait || h.images?.icon;
+  const mapped = rows.map(h => {
+    const ratings = h.ratings || {};
+    const durability = Number(ratings.durability) || 5;
+    const offense = Number(ratings.offense) || 5;
+    const portrait = `${base}/visuels/heros/${h.slug}/portrait.webp`;
     return {
       id: `mlbb:${h.slug}`, name: h.name, game: "mlbb", gameLabel: "Mobile Legends: Bang Bang",
-      title: h.title || h.name, image: portrait ? (portrait.startsWith("http") ? portrait : base + portrait) : undefined,
-      roles: h.roles || [], attackType: /ranged|hybrid/i.test(h.attackType || "") ? "ranged" : "melee",
-      stats: { health: hp, attack: atk, armor, speed: num(stats.movement_spd, 260), range: num(stats.basic_atk_range, 2) * 100, attackRate: 1.65 },
-      abilities: (h.skills || []).map(s => s.name).filter(Boolean),
+      title: h.title || h.name, image: portrait,
+      roles: h.roles || [], attackType: "melee",
+      stats: { health: 450 + durability * 80, attack: 35 + offense * 10, armor: 15 + durability * 3, speed: 260, range: 180, attackRate: 1.65 },
+      abilities: h.skills || [],
       source: "MLBBDex / Mobile Legends Wiki", sourceUrl: `${base}/en/hero/${h.slug}`,
       description: (h.specialties || []).join(" · ")
     };
   });
   heroes.push(...mapped);
-  sources.push({ id:"mlbbdex", label:"MLBBDex", status:"live · community wiki data", count:mapped.length, url:listUrl });
+  sources.push({ id:"mlbbdex", label:"MLBBDex", status:"live · community wiki data + portrait CDN", count:mapped.length, url });
   console.log(`MLBB: ${mapped.length} heroes`);
 }
 
