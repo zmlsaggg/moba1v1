@@ -24,9 +24,9 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":
 const gameClass = (game: string) => game.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 app.innerHTML = `
-  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">HV</span><span>HERO<span class="brand-accent">VERSUS</span><small>CROSS-UNIVERSE DUEL SIMULATOR</small></span></a><div class="top-meta"><span class="live-dot"></span> PROTOTYPE BUILD <b>0.1.0</b><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">HV</span><span>HERO<span class="brand-accent">VERSUS</span><small>CROSS-UNIVERSE DUEL SIMULATOR</small></span></a><div class="top-meta"><span class="live-dot"></span> LIVE ROSTER<button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
   <main>
-    <section class="intro"><div><div class="eyebrow">ONE LANE. EVERY UNIVERSE.</div><h1>WHO WINS<br/><em>THE MID?</em></h1><p>Pick any two heroes from different worlds. Same arena. Same rules. No excuses.</p></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span>NEUTRAL MID DUEL</span></div></section>
+    <section class="intro"><div><div class="eyebrow">CROSS-UNIVERSE FIGHTING LEAGUE</div><h1>CHOOSE.<br/><em>FIGHT. WIN.</em></h1><p>Two champions. One arena. One winner.</p></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span>NEUTRAL MID DUEL</span></div></section>
     <section class="draft-layout">
       <aside class="picker-panel"><div class="section-head"><div><span class="eyebrow">01 / THE DRAFT</span><h2>CHOOSE YOUR FIGHTERS</h2></div><span class="count-pill" id="visible-count">0 HEROES</span></div>
         <div class="side-tabs"><button class="side-tab active" data-side="left">BLUE SIDE <span>01</span></button><button class="side-tab" data-side="right">RED SIDE <span>02</span></button></div>
@@ -43,7 +43,7 @@ app.innerHTML = `
         <div class="battle-feed"><div class="feed-title"><span class="eyebrow">COMBAT LOG</span><span id="battle-status">READY TO FIGHT</span></div><div id="battle-events" class="event-list"><span class="empty-feed">The arena is quiet. Pick your fighters.</span></div></div>
       </section>
     </section>
-    <section class="stat-section"><div class="section-head"><div><span class="eyebrow">03 / MATCHUP INTEL</span><h2>THE NUMBERS</h2></div><span class="muted">NORMALIZED FOR CROSS-GAME PLAY · LEVEL 1</span></div><div class="compare-grid" id="compare-grid"></div></section>
+    <section class="stat-section"><div class="section-head"><div><span class="eyebrow">03 / MATCHUP INTEL</span><h2>THE NUMBERS</h2></div><span class="muted">CROSS-GAME COMBAT PROFILE</span></div><div class="compare-grid" id="compare-grid"></div></section>
     <footer><span>HERO VERSUS <b>© 2026</b></span><span>FAN-MADE CROSSOVER EXPERIMENT · NOT AFFILIATED WITH GAME PUBLISHERS</span><span id="data-updated">DATA SNAPSHOT</span></footer>
   </main>
   <dialog id="sources-dialog"><div class="dialog-head"><div><span class="eyebrow">ROSTER PIPELINE</span><h2>DATA SOURCES</h2></div><button id="dialog-close">✕</button></div><div id="source-list"></div><p class="dialog-note">Rosters are imported from public data endpoints. Character artwork and trademarks belong to their respective publishers. Brawl Stars, MLBB and Honor of Kings adapters are planned; no live feed is claimed until a supported source is connected.</p><a class="source-link" href="https://github.com/zmlsaggg/mobaherocomp" target="_blank" rel="noreferrer">VIEW SOURCE CODE ↗</a></dialog>

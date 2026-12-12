@@ -1,85 +1,15 @@
 import type { Hero } from "./types";
-
-export interface Fighter {
-  hero: Hero;
-  hp: number;
-  maxHp: number;
-  x: number;
-  side: "left" | "right";
-  attackCooldown: number;
-  abilityCooldown: number;
-  flash: number;
-  wins: number;
-}
-
-export interface BattleEvent { time: number; text: string; side: "left" | "right" | "system"; }
-
+export type CombatKind = "hit" | "ability" | "critical" | "block" | "system";
+export interface Fighter { hero:Hero; hp:number; maxHp:number; x:number; side:"left"|"right"; attackCooldown:number; abilityCooldown:number; blockCooldown:number; flash:number; recoil:number; action:"idle"|"walk"|"attack"|"cast"|"block"|"hit"|"victory"; actionTime:number; lastDamage:number; lastBlocked:number; }
+export interface BattleEvent { time:number; text:string; side:"left"|"right"|"system"; kind:CombatKind; amount?:number; }
+const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
+const pick=<T,>(items:T[],fallback:T):T=>items.length?items[Math.floor(Math.random()*items.length)]:fallback;
 export class Duel {
-  fighters: [Fighter, Fighter];
-  events: BattleEvent[] = [];
-  elapsed = 0;
-  running = false;
-  finished = false;
-  winner: Fighter | null = null;
-  private lastAbility = [0, 0];
-
-  constructor(left: Hero, right: Hero) {
-    this.fighters = [
-      { hero: left, hp: left.stats.health, maxHp: left.stats.health, x: 0.34, side: "left", attackCooldown: 0.8, abilityCooldown: 3.2, flash: 0, wins: 0 },
-      { hero: right, hp: right.stats.health, maxHp: right.stats.health, x: 0.66, side: "right", attackCooldown: 1.1, abilityCooldown: 4.2, flash: 0, wins: 0 }
-    ];
-    this.log("The gates open. First blood wins.", "system");
-  }
-
-  private log(text: string, side: BattleEvent["side"]) {
-    this.events.unshift({ time: this.elapsed, text, side });
-    this.events = this.events.slice(0, 8);
-  }
-
-  step(dt: number) {
-    if (!this.running || this.finished) return;
-    this.elapsed += dt;
-    const [a, b] = this.fighters;
-    for (let i = 0; i < 2; i++) {
-      const f = this.fighters[i], target = this.fighters[1 - i];
-      f.attackCooldown -= dt;
-      f.abilityCooldown -= dt;
-      f.flash = Math.max(0, f.flash - dt);
-      const distance = Math.abs(target.x - f.x);
-      const reach = f.hero.attackType === "melee" ? 0.14 : 0.27;
-      if (distance > reach) {
-        f.x += (target.x > f.x ? 1 : -1) * Math.min(distance - reach, dt * (0.035 + f.hero.stats.speed / 16000));
-      } else if (f.attackCooldown <= 0) {
-        const armorFactor = 100 / (100 + Math.max(0, target.hero.stats.armor) * 0.8);
-        const damage = Math.max(9, f.hero.stats.attack * (0.72 + Math.random() * 0.22) * armorFactor);
-        target.hp = Math.max(0, target.hp - damage);
-        target.flash = 0.18;
-        f.attackCooldown = Math.max(0.55, f.hero.stats.attackRate);
-        this.log(`${f.hero.name} hits ${target.hero.name} for ${Math.round(damage)}`, f.side);
-      }
-      if (f.abilityCooldown <= 0 && target.hp > 0) {
-        const ability = f.hero.abilities[Math.floor(Math.random() * Math.max(1, f.hero.abilities.length))] || "Signature move";
-        const damage = Math.max(20, f.hero.stats.attack * (1.45 + Math.random() * 0.35));
-        target.hp = Math.max(0, target.hp - damage);
-        target.flash = 0.32;
-        f.abilityCooldown = 7 + Math.random() * 2;
-        this.log(`${f.hero.name} casts ${ability} · ${Math.round(damage)} damage`, f.side);
-      }
-    }
-    if (a.hp <= 0 || b.hp <= 0) {
-      this.finished = true;
-      this.running = false;
-      this.winner = a.hp > b.hp ? a : b;
-      this.log(`${this.winner.hero.name} wins the duel!`, "system");
-    }
-    if (this.elapsed >= 90 && !this.finished) {
-      this.finished = true;
-      this.running = false;
-      this.winner = a.hp / a.maxHp >= b.hp / b.maxHp ? a : b;
-      this.log(`Time limit — ${this.winner.hero.name} wins on remaining health.`, "system");
-    }
-  }
-
-  start() { if (!this.finished) this.running = true; }
-  pause() { this.running = false; }
+ fighters:[Fighter,Fighter]; events:BattleEvent[]=[]; elapsed=0; running=false; finished=false; winner:Fighter|null=null;
+ constructor(left:Hero,right:Hero){this.fighters=[{hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.22,side:"left",attackCooldown:.7,abilityCooldown:4,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0},{hero:right,hp:right.stats.health,maxHp:right.stats.health,x:.78,side:"right",attackCooldown:1.1,abilityCooldown:6,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0}];this.log("THE BELL RINGS — FIGHT!","system","system");}
+ private log(text:string,side:BattleEvent["side"],kind:CombatKind,amount?:number){this.events.unshift({time:this.elapsed,text,side,kind,amount});this.events=this.events.slice(0,12);}
+ private damage(attacker:Fighter,target:Fighter,base:number,kind:"hit"|"ability"){const raw=base*(.88+Math.random()*.24),critical=kind==="hit"&&Math.random()<.14;const amount=Math.max(1,raw*(critical?1.75:1)*100/(100+Math.max(0,target.hero.stats.armor)*.8));if(target.blockCooldown<=0&&Math.random()<.19){const blocked=Math.round(amount*.72),dealt=amount-blocked;target.lastBlocked=blocked;target.blockCooldown=2.2;target.action="block";target.actionTime=.42;target.hp=Math.max(0,target.hp-dealt);if(dealt>0)target.lastDamage=dealt;this.log(target.hero.name+" PERFECT GUARD · "+blocked+" damage blocked",target.side,"block",blocked);return;}target.hp=Math.max(0,target.hp-amount);target.lastDamage=Math.round(amount);target.flash=.28;target.recoil=.035;target.action="hit";target.actionTime=.24;if(critical)this.log("CRITICAL! "+attacker.hero.name+" lands "+Math.round(amount)+" damage",attacker.side,"critical",Math.round(amount));else this.log(attacker.hero.name+" hits "+target.hero.name+" · "+Math.round(amount)+" damage",attacker.side,kind,Math.round(amount));}
+ step(dt:number){if(!this.running||this.finished)return;this.elapsed+=dt;const [a,b]=this.fighters;for(let i=0;i<2;i++){const f=this.fighters[i],target=this.fighters[1-i];f.attackCooldown-=dt;f.abilityCooldown-=dt;f.blockCooldown-=dt;f.flash=Math.max(0,f.flash-dt);f.recoil=Math.max(0,f.recoil-dt*.12);f.actionTime=Math.max(0,f.actionTime-dt);if(f.actionTime===0&&["attack","cast","block","hit"].includes(f.action))f.action="idle";const dx=target.x-f.x,dist=Math.abs(dx),reach=f.hero.attackType==="melee"?.115:.245;if(dist>reach){const speed=clamp(f.hero.stats.speed/360,.55,1.35);f.x+=Math.sign(dx)*Math.min(dist-reach,dt*.19*speed);if(f.action==="idle")f.action="walk";}else if(dist<reach*.58)f.x-=Math.sign(dx)*dt*.045;f.x=clamp(f.x,.075,.925);if(f.attackCooldown<=0&&dist<=reach+.025&&target.hp>0){f.action="attack";f.actionTime=.28;this.damage(f,target,f.hero.stats.attack*(.72+Math.random()*.2),"hit");f.attackCooldown=clamp(f.hero.stats.attackRate,.62,1.8);}if(f.abilityCooldown<=0&&target.hp>0){const ability=pick(f.hero.abilities,"Signature move");if(Math.abs(target.x-f.x)<.34)f.x=clamp(f.x+Math.sign(target.x-f.x)*.055,.075,.925);f.action="cast";f.actionTime=.55;this.damage(f,target,f.hero.stats.attack*(1.35+Math.random()*.55),"ability");f.abilityCooldown=7+Math.random()*2.5;this.log(f.hero.name+" casts "+ability.toUpperCase(),f.side,"ability");}}if(a.hp<=0||b.hp<=0){this.finished=true;this.running=false;this.winner=a.hp>b.hp?a:b;this.winner.action="victory";this.log(this.winner.hero.name+" TAKES THE WIN!","system","system");}else if(this.elapsed>=90){this.finished=true;this.running=false;this.winner=a.hp/a.maxHp>=b.hp/b.maxHp?a:b;this.winner.action="victory";this.log("TIME — "+this.winner.hero.name+" wins on remaining health.","system","system");}}
+ start(){if(!this.finished)this.running=true;}
+ pause(){this.running=false;}
 }
