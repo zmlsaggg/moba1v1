@@ -53,8 +53,8 @@ async function syncDota() {
   const url = "https://api.opendota.com/api/heroStats";
   const [rows, heroAbilities, abilityConstants, itemConstants, itemFeed] = await Promise.all([
     json(url),
-    json("https://api.opendota.com/api/constants/hero_abilities"),
-    json("https://api.opendota.com/api/constants/abilities"),
+    json("https://api.opendota.com/api/constants/hero_abilities").catch(() => ({})),
+    json("https://api.opendota.com/api/constants/abilities").catch(() => ({})),
     json("https://api.opendota.com/api/constants/items").catch(() => ({})),
     json("https://www.dota2.com/datafeed/itemlist?language=english").catch(() => null)
   ]);
