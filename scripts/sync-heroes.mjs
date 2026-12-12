@@ -28,9 +28,12 @@ async function json(url) {
 }
 
 async function text(url) {
-  const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.2" } });
+  const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.2", "accept-language": "zh-CN,zh;q=0.9,en;q=0.7" } });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${url}`);
-  return response.text();
+  const buffer = new Uint8Array(await response.arrayBuffer());
+  const declared = response.headers.get("content-type")?.match(/charset=([\w-]+)/i)?.[1];
+  const encoding = declared || (url.includes("pvp.qq.com") ? "gbk" : "utf-8");
+  return new TextDecoder(encoding).decode(buffer);
 }
 
 async function mapLimit(items, limit, mapper) {
@@ -139,42 +142,43 @@ async function syncMlbb() {
   const base="https://mlbbdex.com";
   const url=base+"/api/v1/heroes";
   const payload=await json(url),rows=payload.data||[];
-  const details=await mapLimit(rows,10,async h=>{try{return {row:h,detail:await json(`${base}/api/v1/heroes/${h.slug}`)};}catch{return {row:h,detail:null};}});
+  // Fetch static item data first; the API serves cached English item records.
+  const itemUrl=base+"/api/v1/items?locale=en";
+  const itemPayload=await json(itemUrl);
+  const itemRows=Array.isArray(itemPayload.data)?itemPayload.data:Object.values(itemPayload.data||{});
+  const items=itemRows.map(item=>({
+    id:"mlbb:"+(item.slug||item.id||item.name),game:"mlbb",name:item.name,kind:"item",category:item.category||"Equipment",
+    cost:Number(item.price?.gold ?? item.price ?? item.cost ?? item.total_price)||0,
+    icon:item.icon||item.iconUrl||item.image||item.imageUrl||undefined,
+    description:cleanText([item.summary,item.bonus,item.passive,item.active].filter(Boolean).join(" · ")),
+    tags:[item.category].filter(Boolean),source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+  })).filter(item=>item.name);
+  if (!items.length) throw new Error("MLBB item catalog returned no items; preserving previous item snapshot.");
+  const details=await mapLimit(rows,6,async h=>{try{return {row:h,detail:await json(base+"/api/v1/heroes/"+h.slug)};}catch{return {row:h,detail:null};}});
   const mapped=details.filter(Boolean).map(({row:h,detail})=>{
     const d=detail?.data||detail||h;
     const ratings=h.ratings||d.ratings||{};
     const durability=Number(ratings.durability)||5,offense=Number(ratings.offense)||5;
-    const portrait=d.images?.portrait? (d.images.portrait.startsWith("http")?d.images.portrait:base+d.images.portrait):`${base}/visuels/heros/${h.slug}/portrait.webp`;
+    const portrait=d.images?.portrait? (d.images.portrait.startsWith("http")?d.images.portrait:base+d.images.portrait):base+"/visuels/heros/"+h.slug+"/portrait.webp";
     const abilityDetails=asArray(d.skills).map((skill,index)=>({
-      id:`mlbb:${h.slug}:skill:${index}`,name:skill.name||`Skill ${index+1}`,
+      id:"mlbb:"+h.slug+":skill:"+index,name:skill.name||"Skill "+(index+1),
       kind:index===0?"passive":"active",description:cleanText(skill.description||""),cooldown:Number(skill.cooldown?.[0]||skill.cooldown)||undefined,
       icon:skill.icon?(skill.icon.startsWith("http")?skill.icon:base+skill.icon):undefined,source:"MLBBDex / Mobile Legends Wiki"
     }));
     return {
-      id:`mlbb:${h.slug}`,name:d.name||h.name,game:"mlbb",gameLabel:"Mobile Legends: Bang Bang",
+      id:"mlbb:"+h.slug,name:d.name||h.name,game:"mlbb",gameLabel:"Mobile Legends: Bang Bang",
       title:d.title||h.title||h.name,image:portrait,battleImage:undefined,roles:d.roles||h.roles||[],attackType:/ranged|hybrid/i.test(d.attackType||"")?"ranged":"melee",
       stats:{health:450+durability*80,attack:35+offense*10,armor:15+durability*3,speed:Number(d.stats?.movement_spd)||260,range:180,attackRate:1.65},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
-      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:`${base}/en/hero/${h.slug}`,description:(d.specialties||h.specialties||[]).join(" · ")
+      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:base+"/en/hero/"+h.slug,description:(d.specialties||h.specialties||[]).join(" · ")
     };
   });
   heroes.push(...mapped);
-  const itemPayload=await json(base+"/api/v1/items");
-  const itemRows=Array.isArray(itemPayload.data)?itemPayload.data:Object.values(itemPayload.data||{});
-  const items=itemRows.map(item=>({
-    id:`mlbb:${item.id||item.slug||item.name}`,game:"mlbb",name:item.name,kind:"item",category:item.category||item.type||"Equipment",
-    cost:Number(item.price?.gold ?? item.price ?? item.cost ?? item.total_price)||0,
-    icon:item.image?(item.image.startsWith("http")?item.image:base+item.image):item.icon?(item.icon.startsWith("http")?item.icon:base+item.icon):undefined,
-    description:cleanText(item.passive||item.description||item.stats||""),tags:[item.category,item.type].filter(Boolean),
-    source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
-  })).filter(item=>item.name);
-  if (!items.length) throw new Error("MLBB item catalog returned no items; preserving previous item snapshot.");
   gameItems.push(...items);
   sources.push({id:"mlbbdex",label:"MLBBDex hero profiles",status:"live · detailed skills and profile data",count:mapped.length,url});
-  itemSources.push({game:"mlbb",label:"MLBBDex item catalog",count:items.length,url:base+"/api/v1/items"});
-  console.log(`MLBB: ${mapped.length} heroes, ${items.length} items`);
+  itemSources.push({game:"mlbb",label:"MLBBDex item catalog",count:items.length,url:itemUrl});
+  console.log("MLBB: "+mapped.length+" heroes, "+items.length+" items");
 }
-
 function extractTencentSkills(html) {
   const section=html.split(/技能介绍/)[1]?.split(/铭文搭配建议|技能加点建议|英雄关系/)[0]||html;
   const text=cleanText(section.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," "));
