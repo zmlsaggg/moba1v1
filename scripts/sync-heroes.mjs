@@ -298,7 +298,7 @@ async function syncHonorOfKings() {
 
   const translations=await translateHokNames([
     ...details.flatMap(record=>record.skills.map(skill=>skill.nativeName||skill.name)),
-    ...itemRows.map(item=>item.item_name||item.name)
+    ...itemRows.flatMap(item=>[item.item_name||item.name,item.des1,item.des2])
   ]);
   const mapped=details.map(({hero:h,skills,officialUrl})=>{
     const id=Number(h.ename),nativeName=String(h.cname||"").trim();
@@ -312,7 +312,7 @@ async function syncHonorOfKings() {
       const translated=translations[native]||hokSkillTranslations[native];
       return {...skill,id:"hok:"+id+":skill:"+index,name:translated||("Skill "+(index+1)),nativeName:native};
     });
-    return {id:"hok:"+id,name,nativeName,game:"hok",gameLabel:"Honor of Kings",title:roles.join(" / ")||"Hero",image,battleImage:battleArt[String(id)]||image,roles,
+    return {id:"hok:"+id,name,nativeName,game:"hok",gameLabel:"Honor of Kings",title:roles.join(" / ")||"Hero",image,battleImage:"https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/"+id+"/"+id+"-bigskin-1.jpg",roles,
       attackType:roles.some(role=>["Mage","Marksman","Support"].includes(role))?"ranged":"melee",
       stats:{health:700,attack:58,armor:28,speed:330,range:170,attackRate:1.65},
       abilities:abilityDetails.filter(skill=>skill.kind==="active").map(skill=>skill.name),abilityDetails,
@@ -347,7 +347,7 @@ async function syncBrawlStars() {
     ];
     const image=h.imageUrl2||h.imageUrl;
     return {id:`brawl-stars:${h.id}`,name:h.name,game:"brawl-stars",gameLabel:"Brawl Stars",title:h.rarity?.name?`${h.rarity.name} · ${className}`:className,
-      image,battleImage:undefined,roles:[className,h.rarity?.name].filter(Boolean),attackType:ranged||support?"ranged":"melee",
+      image,battleImage:"https://cdn.brawlify.com/brawlers/model/"+h.id+".png",roles:[className,h.rarity?.name].filter(Boolean),attackType:ranged||support?"ranged":"melee",
       stats:{health:tank?900:support?650:600,attack:assassin?72:ranged?58:62,armor:tank?38:20,speed:300,range:ranged?500:180,attackRate:1.45},
       abilities:gadgets.map(x=>x.name).filter(Boolean),abilityDetails,source:"BrawlAPI / Brawlify",sourceUrl:h.link||url,description:h.description||""};
   });
