@@ -181,13 +181,40 @@ async function syncMlbb() {
 }
 function extractTencentSkills(html) {
   const section=html.split(/技能介绍/)[1]?.split(/铭文搭配建议|技能加点建议|英雄关系/)[0]||html;
-  const text=cleanText(section.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," "));
-  const matches=[...text.matchAll(/([\p{Script=Han}A-Za-z0-9·：]{2,24})冷却值[:：]\s*([0-9./-]+)/gu)];
-  return matches.slice(0,6).map((match,index)=>({
-    id:`hok-skill-${index}`,name:match[1].trim(),kind:index===0?"passive":"active",cooldown:Number(match[2].split("/")[0])||undefined,
-    description:text.slice((match.index||0)+match[0].length,(matches[index+1]?.index||text.length)).slice(0,380),
-    source:"Tencent official hero detail"
-  })).filter(skill=>skill.name);
+  const showListStarts=[...section.matchAll(/<div[^>]*class=["'][^"']*\bshow-list\b[^"']*["'][^>]*>/gi)];
+  const iconList=html.match(/<ul[^>]*class=["'][^"']*\bskill-u1\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/i)?.[1]||"";
+  const icons=[...iconList.matchAll(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/gi)].map(match=>match[1].startsWith("//")?"https:"+match[1]:match[1]);
+  const blocks=showListStarts.map((start,index)=>{
+    const from=start.index+start[0].length,to=showListStarts[index+1]?.index??section.length,block=section.slice(from,to);
+    const skillName=cleanText(block.match(/<b[^>]*>([\s\S]*?)<\/b>/i)?.[1]||"");
+    const skillDesc=cleanText(block.match(/<p[^>]*class=["'][^"']*skill-desc[^"']*["'][^>]*>([\s\S]*?)<\/p>/i)?.[1]||"");
+    const cooldownText=cleanText(block.match(/冷却值\s*[:：]\s*([^<\s]+)/u)?.[1]||"");
+    return {name:skillName,description:skillDesc,cooldown:Number(cooldownText.split("/")[0])||undefined,icon:icons[index]};
+  }).filter(skill=>skill.name);
+  if(blocks.length) return blocks.slice(0,5).map((skill,index)=>({id:"hok-skill-"+index,...skill,kind:index===0?"passive":"active",nativeName:skill.name,source:"Tencent official hero detail"}));
+  const normalized=cleanText(section.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," "));
+  const matches=[...normalized.matchAll(/([^\s]{2,24})冷却值\s*[:：]\s*([0-9./-]+)/gu)];
+  return matches.slice(0,5).map((match,index)=>({id:"hok-skill-"+index,name:match[1],nativeName:match[1],description:normalized.slice((match.index||0)+match[0].length,(matches[index+1]?.index||normalized.length)).slice(0,380),cooldown:Number(match[2].split("/")[0])||undefined,kind:index===0?"passive":"active",source:"Tencent official hero detail"}));
+}
+
+async function translateHokNames(values) {
+  const unique=[...new Set(values.map(value=>String(value||"").trim()).filter(hasCjk))];
+  const missing=unique.filter(value=>!hokSkillTranslations[value]);
+  const translated=await mapLimit(missing,3,async value=>{
+    try {
+      const endpoint="https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=en&dt=t&q="+encodeURIComponent(value);
+      const payload=await json(endpoint);
+      const result=Array.isArray(payload?.[0])?payload[0].map(piece=>String(piece?.[0]||"")).join(""):"";
+      const cleaned=cleanText(result);
+      return [value,cleaned&&!hasCjk(cleaned)?cleaned:""];
+    } catch(error) {
+      console.warn("HoK translation unavailable:",value,error?.message||error);
+      return [value,""];
+    }
+  });
+  for(const [source,target] of translated) if(target) hokSkillTranslations[source]=target;
+  console.log("HoK skill/item translations: "+Object.keys(hokSkillTranslations).length+" cached");
+  return Object.fromEntries(unique.map(value=>[value,hokSkillTranslations[value]||""]));
 }
 
 async function syncHonorOfKings() {
@@ -195,34 +222,53 @@ async function syncHonorOfKings() {
   const rows=await json(url);
   const names=JSON.parse(await readFile(new URL("../data/hok-name-map.json",import.meta.url),"utf8"));
   const battleArt=JSON.parse(await readFile(new URL("../data/hok-battle-art.json",import.meta.url),"utf8"));
-  const details=await mapLimit(rows,8,async h=>{
-    const pageUrl=`https://pvp.qq.com/web201605/herodetail/${h.id_name}.shtml`;
-    try{return {hero:h,skills:extractTencentSkills(await text(pageUrl))};}catch{return {hero:h,skills:[]};}
+  // Tencent hero detail pages are GBK encoded; text() now decodes their declared charset.
+  const details=await mapLimit(rows,5,async h=>{
+    const pageUrl="https://pvp.qq.com/web201605/herodetail/"+h.id_name+".shtml";
+    try{return {hero:h,skills:extractTencentSkills(await text(pageUrl))};}catch(error){console.warn("HoK hero detail unavailable:",h.id_name,error?.message||error);return {hero:h,skills:[]};}
   });
-  const mapped=details.filter(Boolean).map(({hero:h,skills})=>{
+  const itemUrl="https://pvp.qq.com/web201605/js/item.json";
+  let itemRows=[];
+  try {
+    const payload=await json(itemUrl);
+    itemRows=Array.isArray(payload)?payload:Array.isArray(payload.item)?payload.item:Array.isArray(payload.data)?payload.data:Object.values(payload.data||payload);
+  } catch(error) { console.warn("HoK item feed unavailable:",error.message); }
+  const translations=await translateHokNames([
+    ...details.flatMap(record=>record.skills.map(skill=>skill.nativeName||skill.name)),
+    ...itemRows.map(item=>item.item_name||item.name)
+  ]);
+  const mapped=details.map(({hero:h,skills})=>{
     const id=Number(h.ename),nativeName=String(h.cname||"").trim();
     const romanized=String(h.id_name||"").replace(/[_-]+/g," ").replace(/\b[a-z]/g,c=>c.toUpperCase()).trim();
-    const name=names[String(id)]||romanized||`Hero ${id||""}`.trim();
-    const image=h.iconUrl||(id?`https://game.gtimg.cn/images/yxzj/img201606/heroimg/${id}/${id}.jpg`:undefined);
+    const name=names[String(id)]||romanized||("Hero "+(id||"")).trim();
+    const image=h.iconUrl||(id?"https://game.gtimg.cn/images/yxzj/img201606/heroimg/"+id+"/"+id+".jpg":undefined);
     const roleNames={"1":"Fighter","2":"Mage","3":"Tank","4":"Assassin","5":"Marksman","6":"Support"};
     const roles=[h.hero_type,h.new_type].filter(Boolean).map(value=>roleNames[String(value)]||String(value));
-    return {id:`hok:${id||encodeURIComponent(nativeName)}`,name,nativeName,game:"hok",gameLabel:"Honor of Kings",title:roles.join(" / ")||"Hero",image,battleImage:undefined,roles,
+    const abilityDetails=skills.map((skill,index)=>{
+      const native=skill.nativeName||skill.name;
+      const translated=translations[native]||hokSkillTranslations[native];
+      return {...skill,id:"hok:"+id+":skill:"+index,name:translated||("Skill "+(index+1)),nativeName:native};
+    });
+    return {id:"hok:"+id,name,nativeName,game:"hok",gameLabel:"Honor of Kings",title:roles.join(" / ")||"Hero",image,battleImage:battleArt[String(id)]||image,roles,
       attackType:roles.some(role=>["Mage","Marksman","Support"].includes(role))?"ranged":"melee",
       stats:{health:700,attack:58,armor:28,speed:330,range:170,attackRate:1.65},
-      abilities:skills.filter(s=>s.kind==="active").map(s=>s.name),abilityDetails:skills,
-      source:"Tencent official hero catalog + hero details",sourceUrl:pageUrlPlaceholder(h.id_name),description:h.skin_name||""};
+      abilities:abilityDetails.filter(skill=>skill.kind==="active").map(skill=>skill.name),abilityDetails,
+      source:"Tencent official hero catalog + official detail pages",sourceUrl:"https://pvp.qq.com/web201605/herodetail/"+h.id_name+".shtml",description:h.skin_name||""};
   });
   heroes.push(...mapped);
-  const itemUrl="https://pvp.qq.com/web201605/js/item.json";
-  let itemRows=[];try{const payload=await json(itemUrl);itemRows=Array.isArray(payload)?payload:Object.values(payload.data||payload); }catch(error){console.warn("HoK item feed unavailable:",error.message);}
-  const items=itemRows.map(item=>({id:`hok:${item.item_id||item.id}`,game:"hok",name:item.item_name||item.name,kind:"item",category:item.item_type||"Equipment",
-    cost:Number(item.total_price||item.price)||0,icon:`https://game.gtimg.cn/images/yxzj/img201606/itemimg/${item.item_id||item.id}.jpg`,
-    description:cleanText(item.des1||item.des2||""),tags:[item.item_type].filter(Boolean),source:"Tencent item catalog"})).filter(item=>item.name);
-  if (!items.length) throw new Error("HoK item catalog returned no items; preserving previous item snapshot.");
+  const items=itemRows.map(item=>{
+    const nativeName=String(item.item_name||item.name||"").trim();
+    const itemId=item.item_id||item.id;
+    return {id:"hok:"+itemId,game:"hok",name:translations[nativeName]||hokSkillTranslations[nativeName]||("HoK Item "+itemId),nativeName,kind:"item",
+      category:item.item_type||"Equipment",cost:Number(item.total_price||item.price)||0,
+      icon:"https://game.gtimg.cn/images/yxzj/img201606/itemimg/"+itemId+".jpg",
+      description:cleanText(item.des1||item.des2||""),tags:[item.item_type].filter(Boolean),source:"Tencent official item catalog"};
+  }).filter(item=>item.nativeName);
+  if(!items.length) throw new Error("HoK item catalog returned no items; preserving previous item snapshot.");
   gameItems.push(...items);
-  sources.push({id:"hok-tencent",label:"Tencent official hero list + hero detail pages",status:"live · English names and parsed native skill names",count:mapped.length,url});
-  itemSources.push({game:"hok",label:"Tencent item catalog",count:items.length,url:itemUrl});
-  console.log(`Honor of Kings: ${mapped.length} heroes, ${items.length} items, ${mapped.reduce((n,h)=>n+h.abilityDetails.length,0)} parsed skills`);
+  sources.push({id:"hok-tencent",label:"Tencent official hero list + hero detail pages",status:"live · English names, original names and parsed skills",count:mapped.length,url});
+  itemSources.push({game:"hok",label:"Tencent official item catalog",count:items.length,url:itemUrl});
+  console.log("Honor of Kings: "+mapped.length+" heroes, "+items.length+" items, "+mapped.reduce((n,h)=>n+h.abilityDetails.length,0)+" parsed skills");
 }
 function pageUrlPlaceholder(slug){return `https://pvp.qq.com/web201605/herodetail/${slug}.shtml`;}
 
