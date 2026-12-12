@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:14:27.454Z",
+  "generatedAt": "2026-12-12T16:30:58.180Z",
   "sources": [
     {
       "game": "brawl-stars",
@@ -20,8 +20,14 @@
       "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json"
     },
     {
+      "game": "mlbb",
+      "label": "MLBBDex item catalog",
+      "count": 102,
+      "url": "https://mlbbdex.com/api/v1/items?locale=en"
+    },
+    {
       "game": "hok",
-      "label": "Tencent item catalog",
+      "label": "Tencent official item catalog",
       "count": 115,
       "url": "https://pvp.qq.com/web201605/js/item.json"
     }
@@ -15662,9 +15668,1336 @@
       "source": "Riot Data Dragon"
     },
     {
+      "id": "mlbb:antique-cuirass",
+      "game": "mlbb",
+      "name": "Antique Cuirass",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2170,
+      "description": "Physical Attack Reduction · +920 HP, +40 Physical Defense, +4 HP Regen · Deter: When hit by a skill, reduces the attacker's Physical Damage by 6% for 2 seconds (this effect stacks up to 3 times).",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:arcane-boots",
+      "game": "mlbb",
+      "name": "Arcane Boots",
+      "kind": "item",
+      "category": "Movement",
+      "cost": 720,
+      "description": "Magic Penetration · +40 Movement Speed, +15 Magic Power, +10 Magic Penetration",
+      "tags": [
+        "Movement"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:ares-belt",
+      "game": "mlbb",
+      "name": "Ares Belt",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 700,
+      "description": "+600 HP",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:azure-blade",
+      "game": "mlbb",
+      "name": "Azure Blade",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 600,
+      "description": "+5 Mana Regen, +5% Cooldown Reduction · Judgement: After casting a skill, the next Basic Attack within 3 seconds deals 50 extra True Damage (1.5 seconds cooldown).",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:berserker-s-fury",
+      "game": "mlbb",
+      "name": "Berserker's Fury",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2390,
+      "description": "Crit Chance & Damage · +60 Physical Attack, +25% Crit Chance · Doom: When Basic Attacks Crit, they deal extra True Damage equal to 12% of the damage before reduction.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:black-ice-shield",
+      "game": "mlbb",
+      "name": "Black Ice Shield",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 780,
+      "description": "+20 Physical Defense, +20 Magic Defense · Fortress Shield: For each enemy hero within 3.55 units, Hybrid Defense is increased by 4, up to 20.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:blade-armor",
+      "game": "mlbb",
+      "name": "Blade Armor",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 1910,
+      "description": "Damage Reflection · +80 Physical Defense · Bladed Armor: When struck by a Basic Attack, deals Physical Damage equal to 30 (+2% Total Physical Defense)% of the incoming damage (calculated before Damage Reduction) to the attacker and slows them by 15% for 1 second.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:blade-of-despair",
+      "game": "mlbb",
+      "name": "Blade of Despair",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 3010,
+      "description": "Highest Physical Attack · +160 Physical Attack, +5% Movement Speed · Despair: Dealing damage to non-Minion enemies below 50% HP increases Physical Attack by 25% for 2 seconds (takes effect before the damage is dealt).",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:blade-of-the-heptaseas",
+      "game": "mlbb",
+      "name": "Blade of the Heptaseas",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 1950,
+      "description": "Best for Assassins · +70 Physical Attack, +250 HP · Ambush: If no damage is taken or dealt within 5 seconds (excluding from Minions or Creeps), the next Basic Attack will deal an additional 160 (+40% Total Physical Attack) Physical Damage and slow the target by 40% for 1.5 seconds.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:blood-wings",
+      "game": "mlbb",
+      "name": "Blood Wings",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2100,
+      "description": "Speed Boost Shield · +90 Magic Power · Guard: Gains a 800 (+100% Magic Power) Shield that will regenerate 20 seconds after being damaged. The Shield also grants 30 Movement Speed while it lasts and 150 Movement Speed for 1 second after it breaks.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:bloodlust-axe",
+      "game": "mlbb",
+      "name": "Bloodlust Axe",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 1970,
+      "description": "Spell Vamp · +70 Physical Attack, +10% Cooldown Reduction",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:book-of-sages",
+      "game": "mlbb",
+      "name": "Book of Sages",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 450,
+      "description": "+8 Magic Power, +5% Cooldown Reduction",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:boots",
+      "game": "mlbb",
+      "name": "Boots",
+      "kind": "item",
+      "category": "Movement",
+      "cost": 250,
+      "description": "+20 Movement Speed",
+      "tags": [
+        "Movement"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:brute-force-breastplate",
+      "game": "mlbb",
+      "name": "Brute Force Breastplate",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2070,
+      "description": "Attack, Speed Up, CC Reduction · +800 HP, +20 Physical Defense, +10% Cooldown Reduction · Brute Force: Each second after dealing damage, gain 8 extra Adaptive Attack and 2% extra Movement Speed for 4 seconds, up to 6 stacks. Gain 25% extra Control Duration Reduction at full stacks.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:bud-of-hope",
+      "game": "mlbb",
+      "name": "Bud of Hope",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 0,
+      "description": "+250 HP · Bud of Hope: Granted by Floryn and Dew. The equipment will reveal its true power once Dew evolves.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:calamity-reaper",
+      "game": "mlbb",
+      "name": "Calamity Reaper",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 1950,
+      "description": "Enhanced Basic Attacks · +70 Magic Power, +100 Mana, +6 Mana Regen, +10% Cooldown Reduction · Calamity: In 3 seconds after using the skill, the casters next Basic Attack deals additional True Damage as much as 120% of Magic Power with a cooldown of 1.5 seconds. Then briefly gains 10% Movement Speed.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:chastise-pauldron",
+      "game": "mlbb",
+      "name": "Chastise Pauldron",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2100,
+      "description": "Reduce Enemy Attack Speed · +900 HP, +40 Physical Defense · Chastise: Taking damage will reduce the Attack Speed and Attack Speed cap of the attacker to 75% of normal for 2 seconds. Redemption: When incoming damage reduces HP below 30%, recover 20% Max HP over the next 2 seconds. This effect has a 60 seconds cooldown.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:clock-of-destiny",
+      "game": "mlbb",
+      "name": "Clock of Destiny",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2030,
+      "description": "For Magic Tanks · +45 Magic Power, +400 HP, +400 Mana, +10% Cooldown Reduction · Destiny: Gains 4.5(+0.5*Hero Level) Hybrid Defense for 5 seconds when dealing Magic Damage to enemy heroes, stacking up to 6 times (can gain 1 stack every 0.4 seconds). Gift: When HP drops below 50%, recovers 15% of HP over the next 3 seconds. When Mana drops below 50%, restores 15% of Mana over the next 3 seconds. Cooldown: 60 seconds.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:concentrated-energy",
+      "game": "mlbb",
+      "name": "Concentrated Energy",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2020,
+      "description": "Continuous Damage Boost · +75 Magic Power, +400 HP · Recharge: Increases Magic Power by 5 after dealing Magic Damage (this effect stacks up to 6 times and can only gain 1 stack every 0.4 seconds). When reaching full stacks, increases Magic Damage by 12% for 5 seconds.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:corrosion-scythe",
+      "game": "mlbb",
+      "name": "Corrosion Scythe",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2050,
+      "description": "One-Hit Slow · +30 Physical Attack, +30% Attack Speed, +5% Movement Speed · Corrosive: Basic Attacks gain 80 extra Physical Damage and slow the target by 8% (halved for ranged Basic Attacks) for 1.5 seconds. Stacks up to 5 times. Impulse: Basic Attacks grant 6% extra Attack Speed for 3 seconds, capped at 5 stacks.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:cursed-helmet",
+      "game": "mlbb",
+      "name": "Cursed Helmet",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 1910,
+      "description": "Survivability & Lane Clearing · +1200 HP, +20 Magic Defense · Burning Soul: Deals (1.2% Total HP) Magic Damage to nearby enemies per second. This damage is increased by 125(+15*Hero Level)% against creeps and minions. Curse: Dealing damage with Burning Soul will reduce the target's Hybrid Defense by 3 for 3 seconds. Stacks up to 3 times.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:dagger",
+      "game": "mlbb",
+      "name": "Dagger",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 250,
+      "description": "+15 Physical Attack",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:demon-hunter-sword",
+      "game": "mlbb",
+      "name": "Demon Hunter Sword",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2180,
+      "description": "Tank Killer · +35 Physical Attack, +20% Attack Speed · Engulf: Basic Attacks deal 8% of the target's current HP as extra Physical Damage (capped at 60 against minions). Devour: Each Basic Attack recovers 10(+4*Hero Level) HP. This effect is halved against minions.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:demon-shoes",
+      "game": "mlbb",
+      "name": "Demon Shoes",
+      "kind": "item",
+      "category": "Movement",
+      "cost": 720,
+      "description": "Quick Mana Regen · +40 Movement Speed, +10 Mana Regen · Mysticism: Getting a kill or assist on an enemy Minion will restore 4% Mana. (An assist occurs when a Minion dies within 2 seconds after taking damage from the hero.)",
+      "tags": [
+        "Movement"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:divine-glaive",
+      "game": "mlbb",
+      "name": "Divine Glaive",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 1970,
+      "description": "Magic Penetration · +65 Magic Power · Spellbreaker: When attacking an enemy, gains 0.1% extra Magic Penetration for each point of the enemy's Magic Defense, capped at 20%.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:dominance-ice",
+      "game": "mlbb",
+      "name": "Dominance Ice",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2010,
+      "description": "Healing Reduction · +40 Physical Defense, +40 Magic Defense, +5% Movement Speed · Fortress Shield: For each enemy hero within 5 units, Hybrid Defense is increased by 8, up to 40. Lifebane: Reduces Shield and HP Regen effects of nearby enemies within 5 units to 60% of normal for 1 second.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:dreadnaught-armor",
+      "game": "mlbb",
+      "name": "Dreadnaught Armor",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 730,
+      "description": "+30 Physical Defense · Deter: When hit by a skill, reduces the attacker's Physical Damage by 4% for 2 seconds (this effect stacks up to 3 times).",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:elegant-gem",
+      "game": "mlbb",
+      "name": "Elegant Gem",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 700,
+      "description": "+300 HP, +380 Mana · Gift: When HP drops below 50%, recovers 15% of HP over the next 3 seconds. When Mana drops below 50%, restores 15% of Mana over the next 3 seconds. Cooldown: 60 seconds.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:enchanted-talisman",
+      "game": "mlbb",
+      "name": "Enchanted Talisman",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2070,
+      "description": "Mana Regen & CD Reduction · +70 Magic Power, +300 HP, +15% Cooldown Reduction · Mana Spring: Regenerates 15% of Max Mana every 10 seconds. Magic Mastery: Max Cooldown Reduction is increased by 5%.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:endless-battle",
+      "game": "mlbb",
+      "name": "Endless Battle",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2330,
+      "description": "Enhanced Basic Attacks · +60 Physical Attack, +250 HP, +10% Cooldown Reduction, +5% Movement Speed, +5 Mana Regen · Divine Justice: After casting a skill, the next Basic Attack within 3 seconds deals (60% Total Physical Attack) extra True Damage and recovers 80 (+40% of Total Physical Attack) HP (1.5 seconds cooldown).",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:exotic-veil",
+      "game": "mlbb",
+      "name": "Exotic Veil",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 600,
+      "description": "+30 Magic Power, +5% Movement Speed",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:expert-gloves",
+      "game": "mlbb",
+      "name": "Expert Gloves",
+      "kind": "item",
+      "category": "Attack & Magic",
+      "cost": 500,
+      "description": "+30 Adaptive Attack,",
+      "tags": [
+        "Attack & Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:feather-of-heaven",
+      "game": "mlbb",
+      "name": "Feather of Heaven",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2030,
+      "description": "Magic Basic Attacks · +60 Magic Power, +20% Attack Speed, +10% Lifesteal, +5% Cooldown Reduction · Affliction: Each Basic Attack deals extra 50 (+30% Total Magic Power) Magic Damage. Impulse: Basic Attacks grant 6% extra Attack Speed for 3 seconds, capped at 5 stacks.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:flask-of-the-oasis",
+      "game": "mlbb",
+      "name": "Flask of the Oasis",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 1850,
+      "description": "Protect Teammates · +60 Magic Power, +300 HP, +10% Cooldown Reduction · Blessing: When casting a healing or shield skill, if the target's HP is below 35%, or falls below 35% within 3 seconds, they will get a (100*Hero Level) shield that lasts 3 seconds. When this effect triggers, it also reduces the cooldown of the caster's skills by 2 seconds. (This effect can only trigger once every 60 seconds on the same target, and will not trigger on self-only healing and shield skills.)",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:fleeting-time",
+      "game": "mlbb",
+      "name": "Fleeting Time",
+      "kind": "item",
+      "category": "Attack, Magic & Defense",
+      "cost": 2050,
+      "description": "Ultimate CD Reduction · +30 Adaptive Attack, +600 HP, +15% Cooldown Reduction · Timestream: Hero kills or assists reduce the Ultimate's current cooldown by 30%.",
+      "tags": [
+        "Attack, Magic & Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:flower-of-hope",
+      "game": "mlbb",
+      "name": "Flower of Hope",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 0,
+      "description": "+5% Adaptive Attack · Flower of Hope: Every 6 seconds, the next skill or Basic Attack deals an additional 60 (+30% Total Physical Attack) (+30% Total Magic Power) Magic Damage.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:fury-hammer",
+      "game": "mlbb",
+      "name": "Fury Hammer",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 830,
+      "description": "+35 Physical Attack",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:genius-wand",
+      "game": "mlbb",
+      "name": "Genius Wand",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2000,
+      "description": "Magic Defense Reduction · +75 Magic Power, +5% Movement Speed · Magic: Dealing Magic Damage to enemy heroes will reduce their Magic Defense by 2.5+(0.5*Hero Level) for 2 seconds. Stacks up to 3 times.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:glowing-wand",
+      "game": "mlbb",
+      "name": "Glowing Wand",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2150,
+      "description": "Healing Reduction · +60 Magic Power, +300 HP, +5% Movement Speed · Scorch: Dealing Magic Damage burns the targets for 3 seconds, also dealing extra Magic Damage equal to 1% of the target's Max HP per second. Lifebane: Dealing damage to the target will reduce the Shield and HP Regen effects on them to 60% of normal for 3 seconds.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:golden-staff",
+      "game": "mlbb",
+      "name": "Golden Staff",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2000,
+      "description": "Enhance Attack Effects · +55 Physical Attack, +15% Attack Speed · Swift: Every 1% extra Crit Chance gained is converted into 1% extra Attack Speed. Endless Strike: After every 2 non-Crit Basic Attacks, the Attack Speed of the next Basic Attack is increased by 80% (and Attack Speed cap is increased to 500%) and triggers Attack Effects an additional 2 time(s).",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:great-dragon-spear",
+      "game": "mlbb",
+      "name": "Great Dragon Spear",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2140,
+      "description": "CD Reduction & Crit · +70 Physical Attack, +10% Cooldown Reduction, +20% Crit Chance · Supreme Warrior: After casting an Ultimate, increase Movement Speed by 30% for 7.5 seconds. This effect has a 15 seconds cooldown.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:guardian-helmet",
+      "game": "mlbb",
+      "name": "Guardian Helmet",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2500,
+      "description": "Constant HP Regen · +1800 HP, +20 HP Regen · Recovery: After 5 seconds out of combat, recover (2.5% Total HP) HP per second. Defender: Upon taking more than 500 damage in a single instance, recover 30 (+0.3% Total HP)% HP from the excess damage beyond that amount.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:haas-claws",
+      "game": "mlbb",
+      "name": "Haas' Claws",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2020,
+      "description": "Lifesteal · +40 Physical Attack, +15% Attack Speed, +20% Crit Chance · Frenzy: Critical strikes grant 20% extra Attack Speed for 2 seconds.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:healing-necklace",
+      "game": "mlbb",
+      "name": "Healing Necklace",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 140,
+      "description": "+4 HP Regen",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:hero-s-ring",
+      "game": "mlbb",
+      "name": "Hero's Ring",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 450,
+      "description": "+150 HP, +5% Cooldown Reduction",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:holy-crystal",
+      "game": "mlbb",
+      "name": "Holy Crystal",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 3000,
+      "description": "Max Magic Power · +165 Magic Power · Mystery: Gains 21%-35% extra Magic Power (scales with level).",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:hunter-strike",
+      "game": "mlbb",
+      "name": "Hunter Strike",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2010,
+      "description": "Brief Speed-Up · +80 Physical Attack, +10% Cooldown Reduction · Retribution: Dealing damage to the same enemy hero or creep 5 times in a row grants 50% extra Movement Speed that decays over 3 seconds (8 seconds cooldown).",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:ice-queen-wand",
+      "game": "mlbb",
+      "name": "Ice Queen Wand",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2040,
+      "description": "Slow on Skill Hit · +60 Magic Power, +10% Spell Vamp, +300 HP, +7% Movement Speed · Ice Bound: When a skill deals damage to an enemy hero, it will also slow them by 10% for 2 seconds (stacks up to 3 times). This effect has a 0.4 seconds cooldown.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:immortality",
+      "game": "mlbb",
+      "name": "Immortality",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2120,
+      "description": "Self-Resurrection · +850 HP, +15 Physical Defense · Immortal: Resurrect 2.5 seconds upon death and gets 16% Max HP and a shield that can absorb 150(+70*Hero Level）damage. Shield lasts 3 seconds. This effect has a 210 seconds cooldown.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:iron-hunting-bow",
+      "game": "mlbb",
+      "name": "Iron Hunting Bow",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 450,
+      "description": "+10 Physical Attack, +5% Cooldown Reduction",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:javelin",
+      "game": "mlbb",
+      "name": "Javelin",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 320,
+      "description": "+8% Crit Chance",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:knife",
+      "game": "mlbb",
+      "name": "Knife",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 280,
+      "description": "+10% Attack Speed",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:lantern-of-hope",
+      "game": "mlbb",
+      "name": "Lantern of Hope",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 0,
+      "description": "+20 Magic Power, +4% Movement Speed, +2% Cooldown Reduction · Lantern of Hope: The equipment's attributes scale with hero level.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:leather-jerkin",
+      "game": "mlbb",
+      "name": "Leather Jerkin",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 220,
+      "description": "+14 Physical Defense",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:legion-sword",
+      "game": "mlbb",
+      "name": "Legion Sword",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 910,
+      "description": "+60 Physical Attack",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:lightning-truncheon",
+      "game": "mlbb",
+      "name": "Lightning Truncheon",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2250,
+      "description": "Splash Damage · +75 Magic Power, +400 Mana, +10% Cooldown Reduction · Resonate: Every 6 seconds, the next skill echoes, dealing 255 (+85% Magic Power) extra Magic Damage to all enemies in range.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:magic-blade",
+      "game": "mlbb",
+      "name": "Magic Blade",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 1050,
+      "description": "+35 Physical Attack, +10% Lifesteal · Lifeline: When taking damage that reduces HP below 30%, gains a (+60*Hero Level) shield (increases with level) and 50% Movement Speed that rapidly decays over 3 seconds. This effect has a 60 seconds cooldown.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:magic-necklace",
+      "game": "mlbb",
+      "name": "Magic Necklace",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 120,
+      "description": "+2 Mana Regen",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:magic-potion",
+      "game": "mlbb",
+      "name": "Magic Potion",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 1500,
+      "description": "Increase Power: Automatically used after purchasing, increases Magic Power by 30 and Cooldown Reduction by 10% for 120s. Can only have one potion effect at a time.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:magic-resist-cloak",
+      "game": "mlbb",
+      "name": "Magic Resist Cloak",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 220,
+      "description": "+14 Magic Defense",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:magic-shoes",
+      "game": "mlbb",
+      "name": "Magic Shoes",
+      "kind": "item",
+      "category": "Movement",
+      "cost": 720,
+      "description": "CD Reduction · +40 Movement Speed, +10% Cooldown Reduction, +150 HP",
+      "tags": [
+        "Movement"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:magic-wand",
+      "game": "mlbb",
+      "name": "Magic Wand",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 820,
+      "description": "+45 Magic Power",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:malefic-gun",
+      "game": "mlbb",
+      "name": "Malefic Gun",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2120,
+      "description": "Attack Range Increase · +40 Physical Attack, +20% Attack Speed · Armor Buster: Increase Physical Penetration by 30%. Malefic Energy: Increases Basic Attack range by 12%. When hitting a target, gains 10% Movement Speed for 0.5 seconds.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:malefic-roar",
+      "game": "mlbb",
+      "name": "Malefic Roar",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2060,
+      "description": "High Physical Penetration · +60 Physical Attack · Armor Buster: Increase Physical Penetration by 30%. Breaker: When attacking an enemy, gains 0.1% extra Physical Penetration for each point of the enemy's Physical Defense, capped at 30%.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:molten-essence",
+      "game": "mlbb",
+      "name": "Molten Essence",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 800,
+      "description": "+540 HP · Burning Soul: Deals (0.6% Total HP) Magic Damage to nearby enemies per second. This damage is increased by 125(+15*Hero Level)% against creeps and minions.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:mystery-codex",
+      "game": "mlbb",
+      "name": "Mystery Codex",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 300,
+      "description": "+15 Magic Power",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:mystic-container",
+      "game": "mlbb",
+      "name": "Mystic Container",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 500,
+      "description": "+15 Magic Power, +8% Spell Vamp",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:necklace-of-durance",
+      "game": "mlbb",
+      "name": "Necklace of Durance",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2010,
+      "description": "Healing Reduction · +60 Magic Power, +300 HP, +380 Mana, +5% Cooldown Reduction · Gift: Regens 20% HP and Mana within 2 seconds of leveling up. Lifebane: Upon dealing damage to the target, reduces Shield and HP Regen of the target by 50% for 3 seconds.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:ogre-tomahawk",
+      "game": "mlbb",
+      "name": "Ogre Tomahawk",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 650,
+      "description": "+25 Physical Attack, +230 HP",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:oracle",
+      "game": "mlbb",
+      "name": "Oracle",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 1860,
+      "description": "Enhanced Regen · +850 HP, +20 Physical Defense, +20 Magic Defense, +10% Cooldown Reduction · Bless: Received Shield and HP Regen effects are increased by 25%.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:power-crystal",
+      "game": "mlbb",
+      "name": "Power Crystal",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 220,
+      "description": "+280 Mana",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:power-potion",
+      "game": "mlbb",
+      "name": "Power Potion",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 1500,
+      "description": "Increase Power: Automatically used after purchasing, giving 30 Physical Attack and 15% of Lifesteal for 120s. Can only have one potion effect at a time.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:queen-s-wings",
+      "game": "mlbb",
+      "name": "Queen's Wings",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2250,
+      "description": "Low-HP Retaliation · +750 HP, +30 Adaptive Attack, +10% Cooldown Reduction, +10% Spell Vamp · Demonize: When HP drops below 40%, gains 30% Damage Reduction for 3 seconds and reduces skill cooldowns by 2 seconds. This effect has a 60 seconds cooldown. Defiance: For every 1% HP lost, damage is increased by 0.25%, up to 15%.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:radiant-armor",
+      "game": "mlbb",
+      "name": "Radiant Armor",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 1880,
+      "description": "Magic Damage Reduction · +950 HP, +40 Magic Defense, +12 HP Regen · Holy Blessing: Taking Magic Damage grants 5(+1*Hero Level) Magic Defense for 5 seconds, up to 6 stacks (can only gain 1 stack(s) every 0.4 seconds).",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:rapid-boots",
+      "game": "mlbb",
+      "name": "Rapid Boots",
+      "kind": "item",
+      "category": "Movement",
+      "cost": 720,
+      "description": "Movement Speed · +55 Movement Speed, +35% Slow Reduction, +12 HP Regen",
+      "tags": [
+        "Movement"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:regular-spear",
+      "game": "mlbb",
+      "name": "Regular Spear",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 600,
+      "description": "+20 Physical Attack, +10% Attack Speed",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:rock-potion",
+      "game": "mlbb",
+      "name": "Rock Potion",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 1500,
+      "description": "Increase Power: Upon purchase, grants 500 Max HP and 5% Damage Reduction for 120 seconds. Can only have one potion effect at a time.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:rogue-meteor",
+      "game": "mlbb",
+      "name": "Rogue Meteor",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 900,
+      "description": "+15% Attack Speed, +10% Crit Chance",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:rose-gold-meteor",
+      "game": "mlbb",
+      "name": "Rose Gold Meteor",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2030,
+      "description": "Low-HP Shield · +30 Physical Attack, +20% Attack Speed, +10% Lifesteal · Dragon Scale: Every 4 extra Physical Attack increases Hybrid Defense by 1, up to 50 (effect is halved if Main Role is not Fighter). Lifeline: When taking damage that reduces HP below 30%, gains a (120*Hero Level) shield (increases with level) and 50% Movement Speed that rapidly decays over 3 seconds. This effect has a 60 seconds cooldown.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:scarlet-phantom",
+      "game": "mlbb",
+      "name": "Scarlet Phantom",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2020,
+      "description": "Crit & Attack Speed · +30 Physical Attack, +20% Attack Speed, +25% Crit Chance · Frenzy: Critical strikes grant 30% extra Attack Speed and 5% extra Crit Chance for 2 seconds.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:sea-halberd",
+      "game": "mlbb",
+      "name": "Sea Halberd",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2050,
+      "description": "Healing Reduction · +80 Physical Attack, +20% Attack Speed · Lifebane: Dealing damage to a target will reduce the Shield and HP Regen effects on them to 60% of normal for 3 seconds. Punish: Increase damage by 8% against enemy heroes with higher extra HP.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:shadow-twinblades",
+      "game": "mlbb",
+      "name": "Shadow Twinblades",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 1960,
+      "description": "Best for Assassins · +75 Magic Power, +15% Magic Lifesteal, +5% Movement Speed · Assassination: If no damage is taken or dealt within 5 sseconds, the next Basic Attack will deal extra Magic Damage equal to 200 plus 50% Magic Power, and inflict 60% slow effects upon the target for 1.5 seconds.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:shimmering-lantern",
+      "game": "mlbb",
+      "name": "Shimmering Lantern",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 0,
+      "description": "+20 Magic Power, +5% Movement Speed · Floryn can share the power of Dew's Lantern with an allied hero. The Lantern is not strong enough yet and can evolve once it absorbs enough energy in battle.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:silence-robe",
+      "game": "mlbb",
+      "name": "Silence Robe",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 1020,
+      "description": "+540 HP, +23 Magic Defense",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:sky-piercer",
+      "game": "mlbb",
+      "name": "Sky Piercer",
+      "kind": "item",
+      "category": "Attack & Magic",
+      "cost": 1500,
+      "description": "Best for Finishers · +60 Adaptive Attack, +15 Movement Speed · Lethality: After dealing damage to an enemy hero, executes the hero if their HP is lower than 4%. Gains 10 stack(s) of Lethality for each kill and loses 30% current stack(s) for each death. Each stack of Lethality increases the HP threshold of the execute effect by 0.1%, stacking up 80 times.",
+      "tags": [
+        "Attack & Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:starlium-scythe",
+      "game": "mlbb",
+      "name": "Starlium Scythe",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2120,
+      "description": "Enhanced Basic Attacks · +75 Magic Power, +10% Cooldown Reduction, +8% Hybrid Lifesteal, +6 Mana Regen · Crisis: After casting a skill, the next Basic Attack within 3 seconds deals 90 (+60% Total Magic Power) extra True Damage and reduces the target's Movement Speed by 15% for 1.5 seconds (1.5 seconds cooldown).",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:steel-legplates",
+      "game": "mlbb",
+      "name": "Steel Legplates",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 630,
+      "description": "+35 Physical Defense",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:swift-boots",
+      "game": "mlbb",
+      "name": "Swift Boots",
+      "kind": "item",
+      "category": "Movement",
+      "cost": 720,
+      "description": "Attack Speed · +40 Movement Speed, +15% Attack Speed",
+      "tags": [
+        "Movement"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:swift-crossbow",
+      "game": "mlbb",
+      "name": "Swift Crossbow",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 1000,
+      "description": "+20% Attack Speed · Crossbow: Each Basic Attack deals 40 extra Adaptive Damage. Impulse: Basic Attacks grant 3% extra Attack Speed for 3 seconds, capped at 5 stacks.",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:thunder-belt",
+      "game": "mlbb",
+      "name": "Thunder Belt",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 1820,
+      "description": "Damage for Tanks · +600 HP, +15 Physical Defense, +15 Magic Defense, +20 Movement Speed · Thunderbolt: Every 4 seconds, the next Basic Attack deals 50 (+100% Extra Physical Defense) (+100% Extra Magic Defense) extra True Damage to the target and enemies around them, and briefly slows them by 99%. Hybrid Defense permanently increases by 1 each time the attack hits an enemy hero. (This effect is reduced to 50% for Marksmen, Mages, and Assassins)",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:tome-of-evil",
+      "game": "mlbb",
+      "name": "Tome of Evil",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 950,
+      "description": "+30 Magic Power, +2 Mana Regen, +10% Cooldown Reduction",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:tough-boots",
+      "game": "mlbb",
+      "name": "Tough Boots",
+      "kind": "item",
+      "category": "Movement",
+      "cost": 720,
+      "description": "CC Duration Reduction · +40 Movement Speed, +18 Magic Defense · Fortitude: CC and Slow Duration reduced by 25%.",
+      "tags": [
+        "Movement"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:twilight-armor",
+      "game": "mlbb",
+      "name": "Twilight Armor",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2100,
+      "description": "High Damage Resistance · +1200 HP, +15 Physical Defense · Twilight: Upon taking more than 500 damage in a single instance, the excess damage beyond that amount is reduced by 20 (+0.2% Total HP)%. Redemption: When incoming damage reduces HP below 30%, recover 20% Max HP over the next 4 seconds. This effect has a 60 seconds cooldown.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:valkyrie-s-shield",
+      "game": "mlbb",
+      "name": "Valkyrie's Shield",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 2150,
+      "description": "Resist Burst Magic Damage · +900 HP, +48 Magic Defense, +2 HP Regen · Shield: Upon taking Magic Damage from enemy hero skills or Basic Attacks, reduces Magic Damage taken by 25% for 3 seconds (including the damage that triggers the effect)s. Regains this effect 5 seconds after leaving combat.",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:vampire-mallet",
+      "game": "mlbb",
+      "name": "Vampire Mallet",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 400,
+      "description": "+8 Physical Attack, +8% Lifesteal",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:vitality-crystal",
+      "game": "mlbb",
+      "name": "Vitality Crystal",
+      "kind": "item",
+      "category": "Defense",
+      "cost": 300,
+      "description": "+230 HP",
+      "tags": [
+        "Defense"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:war-axe",
+      "game": "mlbb",
+      "name": "War Axe",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 2100,
+      "description": "Continuous Damage Boost · +35 Physical Attack, +400 HP, +10% Cooldown Reduction, +8% Hybrid Lifesteal · Fighting Spirit: Attacks grants 12 extra Physical Attack per second for 4 seconds, up to 6 stacks. Deals 10% extra True Damage based on the damage dealt (no damage reduction counted) at full stacks. (Marksmen, Mages, and Supports only receive 50% of these stacked effects.)",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:warrior-boots",
+      "game": "mlbb",
+      "name": "Warrior Boots",
+      "kind": "item",
+      "category": "Movement",
+      "cost": 720,
+      "description": "Stackable Physical Defense · +40 Movement Speed, +18 Physical Defense · Valor: Gains 4 extra Physical Defense for 3 seconds when taking Physical Damage, up to 20.",
+      "tags": [
+        "Movement"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:wind-of-nature",
+      "game": "mlbb",
+      "name": "Wind of Nature",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 1910,
+      "description": "Physical Damage Immunity · +30 Physical Attack, +20% Attack Speed, +10% Lifesteal · Wind Chant: Become immune to all Physical Damage for 2 seconds (duration is halved if Main Role is not Marksman; 90 seconds cooldown).",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:windtalker",
+      "game": "mlbb",
+      "name": "Windtalker",
+      "kind": "item",
+      "category": "Attack",
+      "cost": 1880,
+      "description": "Splash Damage · +35% Attack Speed, +20% Crit Chance, +20 Movement Speed · Typhoon: Every 5–2 seconds (reduced by 0.2 seconds for each Basic Attack), the next Basic Attack will hit up to 3 enemy units for 150–362 Magic Damage. (This attack can Crit and the damage increases to 200% against Minions.)",
+      "tags": [
+        "Attack"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:winter-crown",
+      "game": "mlbb",
+      "name": "Winter Crown",
+      "kind": "item",
+      "category": "Attack & Magic",
+      "cost": 1910,
+      "description": "Temporary Invincibility · +45 Adaptive Attack, +400 HP, +5% Cooldown Reduction · Frozen: Becomes frozen, untargetable, and immune to damage for 2 seconds (100 seconds cooldown). Cannot move or cast skills while frozen, but skills already cast won't be interrupted.",
+      "tags": [
+        "Attack & Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
+      "id": "mlbb:wishing-lantern",
+      "game": "mlbb",
+      "name": "Wishing Lantern",
+      "kind": "item",
+      "category": "Magic",
+      "cost": 2250,
+      "description": "Counter High HP · +75 Magic Power, +400 Mana, +10% Cooldown Reduction · Butterfly Goddess: For every 900 Magic Damage dealt to an enemy hero (calculated before Damage Reduction), a Butterfly Goddess is summoned to attack the enemy hero, dealing Magic Damage equal to 8% of their Current HP.",
+      "tags": [
+        "Magic"
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
+    },
+    {
       "id": "hok:1111",
       "game": "hok",
-      "name": "铁剑",
+      "name": "iron sword",
+      "nativeName": "铁剑",
       "kind": "item",
       "category": 1,
       "cost": 275,
@@ -15673,12 +17006,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1112",
       "game": "hok",
-      "name": "匕首",
+      "name": "dagger",
+      "nativeName": "匕首",
       "kind": "item",
       "category": 1,
       "cost": 300,
@@ -15687,12 +17021,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1113",
       "game": "hok",
-      "name": "搏击拳套",
+      "name": "boxing gloves",
+      "nativeName": "搏击拳套",
       "kind": "item",
       "category": 1,
       "cost": 300,
@@ -15701,12 +17036,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1114",
       "game": "hok",
-      "name": "吸血之镰",
+      "name": "Vampire Scythe",
+      "nativeName": "吸血之镰",
       "kind": "item",
       "category": 1,
       "cost": 300,
@@ -15715,12 +17051,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1116",
       "game": "hok",
-      "name": "雷鸣刃",
+      "name": "Thunder Blade",
+      "nativeName": "雷鸣刃",
       "kind": "item",
       "category": 1,
       "cost": 820,
@@ -15729,12 +17066,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1121",
       "game": "hok",
-      "name": "风暴巨剑",
+      "name": "Storm Greatsword",
+      "nativeName": "风暴巨剑",
       "kind": "item",
       "category": 1,
       "cost": 850,
@@ -15743,12 +17081,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1122",
       "game": "hok",
-      "name": "日冕",
+      "name": "corona",
+      "nativeName": "日冕",
       "kind": "item",
       "category": 1,
       "cost": 760,
@@ -15757,12 +17096,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1123",
       "game": "hok",
-      "name": "狂暴双刃",
+      "name": "Raging Blades",
+      "nativeName": "狂暴双刃",
       "kind": "item",
       "category": 1,
       "cost": 760,
@@ -15771,12 +17111,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1124",
       "game": "hok",
-      "name": "陨星",
+      "name": "meteor",
+      "nativeName": "陨星",
       "kind": "item",
       "category": 1,
       "cost": 760,
@@ -15785,12 +17126,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1131",
       "game": "hok",
-      "name": "碎星锤",
+      "name": "Starbreaker",
+      "nativeName": "碎星锤",
       "kind": "item",
       "category": 1,
       "cost": 2080,
@@ -15799,12 +17141,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1126",
       "game": "hok",
-      "name": "末世",
+      "name": "the end of the world",
+      "nativeName": "末世",
       "kind": "item",
       "category": 1,
       "cost": 2100,
@@ -15813,12 +17156,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1127",
       "game": "hok",
-      "name": "名刀·司命",
+      "name": "Famous Sword·Si Ming",
+      "nativeName": "名刀·司命",
       "kind": "item",
       "category": 1,
       "cost": 2060,
@@ -15827,12 +17171,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1128",
       "game": "hok",
-      "name": "寒霜袭侵",
+      "name": "Frost attack",
+      "nativeName": "寒霜袭侵",
       "kind": "item",
       "category": 1,
       "cost": 2040,
@@ -15841,12 +17186,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1129",
       "game": "hok",
-      "name": "速击之枪",
+      "name": "quick-fire gun",
+      "nativeName": "速击之枪",
       "kind": "item",
       "category": 1,
       "cost": 800,
@@ -15855,12 +17201,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:11210",
       "game": "hok",
-      "name": "制裁之刃",
+      "name": "Blade of Sanction",
+      "nativeName": "制裁之刃",
       "kind": "item",
       "category": 1,
       "cost": 2080,
@@ -15869,12 +17216,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1132",
       "game": "hok",
-      "name": "泣血之刃",
+      "name": "Weeping Blade",
+      "nativeName": "泣血之刃",
       "kind": "item",
       "category": 1,
       "cost": 2020,
@@ -15883,12 +17231,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1133",
       "game": "hok",
-      "name": "无尽战刃",
+      "name": "Endless Glaive",
+      "nativeName": "无尽战刃",
       "kind": "item",
       "category": 1,
       "cost": 2060,
@@ -15897,12 +17246,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1134",
       "game": "hok",
-      "name": "宗师之力",
+      "name": "Grandmaster's power",
+      "nativeName": "宗师之力",
       "kind": "item",
       "category": 1,
       "cost": 2100,
@@ -15911,12 +17261,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1135",
       "game": "hok",
-      "name": "闪电匕首",
+      "name": "Lightning Dagger",
+      "nativeName": "闪电匕首",
       "kind": "item",
       "category": 1,
       "cost": 2040,
@@ -15925,12 +17276,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1136",
       "game": "hok",
-      "name": "影刃",
+      "name": "Shadow Blade",
+      "nativeName": "影刃",
       "kind": "item",
       "category": 1,
       "cost": 2040,
@@ -15939,12 +17291,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1137",
       "game": "hok",
-      "name": "暗影战斧",
+      "name": "Shadow Ax",
+      "nativeName": "暗影战斧",
       "kind": "item",
       "category": 1,
       "cost": 2090,
@@ -15953,12 +17306,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1138",
       "game": "hok",
-      "name": "强者破军",
+      "name": "The strong destroys the army",
+      "nativeName": "强者破军",
       "kind": "item",
       "category": 1,
       "cost": 2540,
@@ -15967,12 +17321,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:11311",
       "game": "hok",
-      "name": "纯净苍穹",
+      "name": "pure sky",
+      "nativeName": "纯净苍穹",
       "kind": "item",
       "category": 1,
       "cost": 2140,
@@ -15981,12 +17336,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1141",
       "game": "hok",
-      "name": "逐日之弓",
+      "name": "Sun Chaser's Bow",
+      "nativeName": "逐日之弓",
       "kind": "item",
       "category": 1,
       "cost": 2100,
@@ -15995,12 +17351,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1125",
       "game": "hok",
-      "name": "破魔刀",
+      "name": "Demon Breaking Knife",
+      "nativeName": "破魔刀",
       "kind": "item",
       "category": 1,
       "cost": 2060,
@@ -16009,12 +17366,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1154",
       "game": "hok",
-      "name": "穿云弓",
+      "name": "Cloud Chuan Bow",
+      "nativeName": "穿云弓",
       "kind": "item",
       "category": 1,
       "cost": 800,
@@ -16023,12 +17381,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1155",
       "game": "hok",
-      "name": "仁者破晓",
+      "name": "The benevolent dawns",
+      "nativeName": "仁者破晓",
       "kind": "item",
       "category": 1,
       "cost": 2500,
@@ -16037,12 +17396,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1211",
       "game": "hok",
-      "name": "咒术典籍",
+      "name": "Books of Spells",
+      "nativeName": "咒术典籍",
       "kind": "item",
       "category": 2,
       "cost": 275,
@@ -16051,12 +17411,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1212",
       "game": "hok",
-      "name": "蓝宝石",
+      "name": "sapphire",
+      "nativeName": "蓝宝石",
       "kind": "item",
       "category": 2,
       "cost": 275,
@@ -16065,12 +17426,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1214",
       "game": "hok",
-      "name": "圣者法典",
+      "name": "Code of Saints",
+      "nativeName": "圣者法典",
       "kind": "item",
       "category": 2,
       "cost": 800,
@@ -16079,12 +17441,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1221",
       "game": "hok",
-      "name": "大棒",
+      "name": "Big stick",
+      "nativeName": "大棒",
       "kind": "item",
       "category": 2,
       "cost": 820,
@@ -16093,12 +17456,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1222",
       "game": "hok",
-      "name": "血族之书",
+      "name": "Book of Blood",
+      "nativeName": "血族之书",
       "kind": "item",
       "category": 2,
       "cost": 800,
@@ -16107,12 +17471,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1227",
       "game": "hok",
-      "name": "炽热支配",
+      "name": "fiery domination",
+      "nativeName": "炽热支配",
       "kind": "item",
       "category": 2,
       "cost": 2040,
@@ -16121,12 +17486,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:12211",
       "game": "hok",
-      "name": "梦魇之牙",
+      "name": "Nightmare Fang",
+      "nativeName": "梦魇之牙",
       "kind": "item",
       "category": 2,
       "cost": 2050,
@@ -16135,12 +17501,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1231",
       "game": "hok",
-      "name": "虚无法杖",
+      "name": "Nothing can be done",
+      "nativeName": "虚无法杖",
       "kind": "item",
       "category": 2,
       "cost": 2040,
@@ -16149,12 +17516,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1232",
       "game": "hok",
-      "name": "博学者之怒",
+      "name": "Wrath of the Loremaster",
+      "nativeName": "博学者之怒",
       "kind": "item",
       "category": 2,
       "cost": 2140,
@@ -16163,12 +17531,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1239",
       "game": "hok",
-      "name": "辉月",
+      "name": "Huiyue",
+      "nativeName": "辉月",
       "kind": "item",
       "category": 2,
       "cost": 2080,
@@ -16177,12 +17546,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1233",
       "game": "hok",
-      "name": "回响之杖",
+      "name": "Echoing Staff",
+      "nativeName": "回响之杖",
       "kind": "item",
       "category": 2,
       "cost": 2050,
@@ -16191,12 +17561,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1234",
       "game": "hok",
-      "name": "凝冰之息",
+      "name": "Breath of Ice",
+      "nativeName": "凝冰之息",
       "kind": "item",
       "category": 2,
       "cost": 2100,
@@ -16205,12 +17576,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1235",
       "game": "hok",
-      "name": "痛苦面具",
+      "name": "Pain Mask",
+      "nativeName": "痛苦面具",
       "kind": "item",
       "category": 2,
       "cost": 2080,
@@ -16219,12 +17591,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1236",
       "game": "hok",
-      "name": "巫术法杖",
+      "name": "Witchcraft Staff",
+      "nativeName": "巫术法杖",
       "kind": "item",
       "category": 2,
       "cost": 2080,
@@ -16233,12 +17606,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1226",
       "game": "hok",
-      "name": "圣杯",
+      "name": "holy grail",
+      "nativeName": "圣杯",
       "kind": "item",
       "category": 2,
       "cost": 2020,
@@ -16247,12 +17621,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1237",
       "game": "hok",
-      "name": "时之预言",
+      "name": "prophecy of time",
+      "nativeName": "时之预言",
       "kind": "item",
       "category": 2,
       "cost": 2150,
@@ -16261,12 +17636,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1238",
       "game": "hok",
-      "name": "贤者天书",
+      "name": "Sage's Book",
+      "nativeName": "贤者天书",
       "kind": "item",
       "category": 2,
       "cost": 2610,
@@ -16275,12 +17651,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1240",
       "game": "hok",
-      "name": "噬神之书",
+      "name": "God-Eating Book",
+      "nativeName": "噬神之书",
       "kind": "item",
       "category": 2,
       "cost": 2060,
@@ -16289,12 +17666,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1311",
       "game": "hok",
-      "name": "红玛瑙",
+      "name": "red agate",
+      "nativeName": "红玛瑙",
       "kind": "item",
       "category": 3,
       "cost": 300,
@@ -16303,12 +17681,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1312",
       "game": "hok",
-      "name": "布甲",
+      "name": "cloth armor",
+      "nativeName": "布甲",
       "kind": "item",
       "category": 3,
       "cost": 275,
@@ -16317,12 +17696,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1313",
       "game": "hok",
-      "name": "抗魔披风",
+      "name": "Anti-Magic Cloak",
+      "nativeName": "抗魔披风",
       "kind": "item",
       "category": 3,
       "cost": 275,
@@ -16331,12 +17711,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1321",
       "game": "hok",
-      "name": "力量腰带",
+      "name": "power belt",
+      "nativeName": "力量腰带",
       "kind": "item",
       "category": 3,
       "cost": 850,
@@ -16345,12 +17726,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1323",
       "game": "hok",
-      "name": "神隐斗篷",
+      "name": "cloak of invisibility",
+      "nativeName": "神隐斗篷",
       "kind": "item",
       "category": 3,
       "cost": 800,
@@ -16359,12 +17741,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1324",
       "game": "hok",
-      "name": "雪山圆盾",
+      "name": "Snow Mountain Buckler",
+      "nativeName": "雪山圆盾",
       "kind": "item",
       "category": 3,
       "cost": 750,
@@ -16373,12 +17756,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1325",
       "game": "hok",
-      "name": "守护者之铠",
+      "name": "Guardian's Armor",
+      "nativeName": "守护者之铠",
       "kind": "item",
       "category": 3,
       "cost": 800,
@@ -16387,12 +17771,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1327",
       "game": "hok",
-      "name": "反伤刺甲",
+      "name": "Anti-injury spike armor",
+      "nativeName": "反伤刺甲",
       "kind": "item",
       "category": 3,
       "cost": 2020,
@@ -16401,12 +17786,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1328",
       "game": "hok",
-      "name": "血魔之怒",
+      "name": "Blood Demon's Wrath",
+      "nativeName": "血魔之怒",
       "kind": "item",
       "category": 3,
       "cost": 2180,
@@ -16415,12 +17801,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1331",
       "game": "hok",
-      "name": "红莲斗篷",
+      "name": "Red lotus cloak",
+      "nativeName": "红莲斗篷",
       "kind": "item",
       "category": 3,
       "cost": 2040,
@@ -16429,12 +17816,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1332",
       "game": "hok",
-      "name": "霸者重装",
+      "name": "Tyrant reload",
+      "nativeName": "霸者重装",
       "kind": "item",
       "category": 3,
       "cost": 2450,
@@ -16443,12 +17831,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1341",
       "game": "hok",
-      "name": "冰霜冲击",
+      "name": "frost blast",
+      "nativeName": "冰霜冲击",
       "kind": "item",
       "category": 3,
       "cost": 2030,
@@ -16457,12 +17846,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1333",
       "game": "hok",
-      "name": "不祥征兆",
+      "name": "ominous sign",
+      "nativeName": "不祥征兆",
       "kind": "item",
       "category": 3,
       "cost": 2020,
@@ -16471,12 +17861,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1334",
       "game": "hok",
-      "name": "不死鸟之眼",
+      "name": "Eye of the Phoenix",
+      "nativeName": "不死鸟之眼",
       "kind": "item",
       "category": 3,
       "cost": 2020,
@@ -16485,12 +17876,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1335",
       "game": "hok",
-      "name": "魔女斗篷",
+      "name": "Witch Cloak",
+      "nativeName": "魔女斗篷",
       "kind": "item",
       "category": 3,
       "cost": 2020,
@@ -16499,12 +17891,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1336",
       "game": "hok",
-      "name": "极寒风暴",
+      "name": "extreme cold storm",
+      "nativeName": "极寒风暴",
       "kind": "item",
       "category": 3,
       "cost": 2040,
@@ -16513,12 +17906,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:13310",
       "game": "hok",
-      "name": "冰痕之握",
+      "name": "Ice-scarred grip",
+      "nativeName": "冰痕之握",
       "kind": "item",
       "category": 3,
       "cost": 2060,
@@ -16527,12 +17921,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1337",
       "game": "hok",
-      "name": "贤者的庇护",
+      "name": "The refuge of the wise",
+      "nativeName": "贤者的庇护",
       "kind": "item",
       "category": 3,
       "cost": 2280,
@@ -16541,12 +17936,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1338",
       "game": "hok",
-      "name": "暴烈之甲",
+      "name": "Armor of Violence",
+      "nativeName": "暴烈之甲",
       "kind": "item",
       "category": 3,
       "cost": 2050,
@@ -16555,12 +17951,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1411",
       "game": "hok",
-      "name": "神速之靴",
+      "name": "Boots of Speed",
+      "nativeName": "神速之靴",
       "kind": "item",
       "category": 4,
       "cost": 250,
@@ -16569,12 +17966,13 @@
       "tags": [
         4
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1421",
       "game": "hok",
-      "name": "影忍之足",
+      "name": "Foot of Shadow Ninja",
+      "nativeName": "影忍之足",
       "kind": "item",
       "category": 4,
       "cost": 700,
@@ -16583,12 +17981,13 @@
       "tags": [
         4
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1422",
       "game": "hok",
-      "name": "抵抗之靴",
+      "name": "Boots of Resistance",
+      "nativeName": "抵抗之靴",
       "kind": "item",
       "category": 4,
       "cost": 700,
@@ -16597,12 +17996,13 @@
       "tags": [
         4
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1423",
       "game": "hok",
-      "name": "冷静之靴",
+      "name": "Boots of Calmness",
+      "nativeName": "冷静之靴",
       "kind": "item",
       "category": 4,
       "cost": 700,
@@ -16611,12 +18011,13 @@
       "tags": [
         4
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1424",
       "game": "hok",
-      "name": "秘法之靴",
+      "name": "Boots of Arcana",
+      "nativeName": "秘法之靴",
       "kind": "item",
       "category": 4,
       "cost": 700,
@@ -16625,12 +18026,13 @@
       "tags": [
         4
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1425",
       "game": "hok",
-      "name": "急速战靴",
+      "name": "Boots of Haste",
+      "nativeName": "急速战靴",
       "kind": "item",
       "category": 4,
       "cost": 700,
@@ -16639,12 +18041,13 @@
       "tags": [
         4
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1426",
       "game": "hok",
-      "name": "疾步之靴",
+      "name": "Boots of Swift Step",
+      "nativeName": "疾步之靴",
       "kind": "item",
       "category": 4,
       "cost": 700,
@@ -16653,12 +18056,13 @@
       "tags": [
         4
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1511",
       "game": "hok",
-      "name": "狩猎宽刃",
+      "name": "Hunting Broadblade",
+      "nativeName": "狩猎宽刃",
       "kind": "item",
       "category": 5,
       "cost": 250,
@@ -16667,12 +18071,13 @@
       "tags": [
         5
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1521",
       "game": "hok",
-      "name": "游击弯刀",
+      "name": "Guerrilla scimitar",
+      "nativeName": "游击弯刀",
       "kind": "item",
       "category": 5,
       "cost": 700,
@@ -16681,12 +18086,13 @@
       "tags": [
         5
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1522",
       "game": "hok",
-      "name": "巡守利斧",
+      "name": "Patrol Ax",
+      "nativeName": "巡守利斧",
       "kind": "item",
       "category": 5,
       "cost": 700,
@@ -16695,12 +18101,13 @@
       "tags": [
         5
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1523",
       "game": "hok",
-      "name": "追击刀锋",
+      "name": "Chasing the Blade",
+      "nativeName": "追击刀锋",
       "kind": "item",
       "category": 5,
       "cost": 700,
@@ -16709,12 +18116,13 @@
       "tags": [
         5
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1531",
       "game": "hok",
-      "name": "符文大剑",
+      "name": "Rune Greatsword",
+      "nativeName": "符文大剑",
       "kind": "item",
       "category": 5,
       "cost": 2100,
@@ -16723,12 +18131,13 @@
       "tags": [
         5
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1532",
       "game": "hok",
-      "name": "巨人之握",
+      "name": "Giant's Grip",
+      "nativeName": "巨人之握",
       "kind": "item",
       "category": 5,
       "cost": 2100,
@@ -16737,12 +18146,13 @@
       "tags": [
         5
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1533",
       "game": "hok",
-      "name": "贪婪之噬",
+      "name": "Greed's Bite",
+      "nativeName": "贪婪之噬",
       "kind": "item",
       "category": 5,
       "cost": 2100,
@@ -16751,12 +18161,13 @@
       "tags": [
         5
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1727",
       "game": "hok",
-      "name": "日暮之流",
+      "name": "Higurashi's flow",
+      "nativeName": "日暮之流",
       "kind": "item",
       "category": 2,
       "cost": 2040,
@@ -16765,12 +18176,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1728",
       "game": "hok",
-      "name": "金色圣剑",
+      "name": "golden holy sword",
+      "nativeName": "金色圣剑",
       "kind": "item",
       "category": 2,
       "cost": 2070,
@@ -16779,12 +18191,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1534",
       "game": "hok",
-      "name": "怒龙剑盾",
+      "name": "Raging Dragon Sword and Shield",
+      "nativeName": "怒龙剑盾",
       "kind": "item",
       "category": 3,
       "cost": 2040,
@@ -16793,12 +18206,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1345",
       "game": "hok",
-      "name": "荆棘护手",
+      "name": "Gauntlets of Thorns",
+      "nativeName": "荆棘护手",
       "kind": "item",
       "category": 3,
       "cost": 750,
@@ -16807,12 +18221,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1347",
       "game": "hok",
-      "name": "永夜守护",
+      "name": "Guardian of the Everlasting Night",
+      "nativeName": "永夜守护",
       "kind": "item",
       "category": 3,
       "cost": 2020,
@@ -16821,12 +18236,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1349",
       "game": "hok",
-      "name": "原初遗珠",
+      "name": "original bead",
+      "nativeName": "原初遗珠",
       "kind": "item",
       "category": 3,
       "cost": 800,
@@ -16835,12 +18251,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1350",
       "game": "hok",
-      "name": "侵掠·怒魂",
+      "name": "Invasion·Raging Soul",
+      "nativeName": "侵掠·怒魂",
       "kind": "item",
       "category": 3,
       "cost": 3300,
@@ -16849,12 +18266,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1351",
       "game": "hok",
-      "name": "徐行·凛冬",
+      "name": "Xu Xing·Winter",
+      "nativeName": "徐行·凛冬",
       "kind": "item",
       "category": 3,
       "cost": 3190,
@@ -16863,12 +18281,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1156",
       "game": "hok",
-      "name": "迅疾·日渊",
+      "name": "Swift·Riyuan",
+      "nativeName": "迅疾·日渊",
       "kind": "item",
       "category": 1,
       "cost": 3320,
@@ -16877,12 +18296,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1157",
       "game": "hok",
-      "name": "不动·天穹",
+      "name": "Immobile·Sky",
+      "nativeName": "不动·天穹",
       "kind": "item",
       "category": 1,
       "cost": 3280,
@@ -16891,12 +18311,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1242",
       "game": "hok",
-      "name": "难知·月神",
+      "name": "Unknown·Moon God",
+      "nativeName": "难知·月神",
       "kind": "item",
       "category": 2,
       "cost": 3340,
@@ -16905,12 +18326,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1224",
       "game": "hok",
-      "name": "魔道之石",
+      "name": "Stone of magic",
+      "nativeName": "魔道之石",
       "kind": "item",
       "category": 2,
       "cost": 800,
@@ -16919,12 +18341,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1243",
       "game": "hok",
-      "name": "云灵木",
+      "name": "Yun Ling Mu",
+      "nativeName": "云灵木",
       "kind": "item",
       "category": 2,
       "cost": 840,
@@ -16933,12 +18356,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1115",
       "game": "hok",
-      "name": "迅捷长矛",
+      "name": "Swift Spear",
+      "nativeName": "迅捷长矛",
       "kind": "item",
       "category": 1,
       "cost": 760,
@@ -16947,12 +18371,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1244",
       "game": "hok",
-      "name": "破茧之衣",
+      "name": "The Clothes of the Cocoon",
+      "nativeName": "破茧之衣",
       "kind": "item",
       "category": 2,
       "cost": 2120,
@@ -16961,12 +18386,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1158",
       "game": "hok",
-      "name": "血魂刃",
+      "name": "Blood Soul Blade",
+      "nativeName": "血魂刃",
       "kind": "item",
       "category": 1,
       "cost": 800,
@@ -16975,12 +18401,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1159",
       "game": "hok",
-      "name": "逐风",
+      "name": "chasing the wind",
+      "nativeName": "逐风",
       "kind": "item",
       "category": 1,
       "cost": 2080,
@@ -16989,12 +18416,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1353",
       "game": "hok",
-      "name": "旭日初光",
+      "name": "first light of rising sun",
+      "nativeName": "旭日初光",
       "kind": "item",
       "category": 3,
       "cost": 2040,
@@ -17003,12 +18431,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1701",
       "game": "hok",
-      "name": "学识宝石",
+      "name": "Gem of Knowledge",
+      "nativeName": "学识宝石",
       "kind": "item",
       "category": 7,
       "cost": 300,
@@ -17017,12 +18446,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1711",
       "game": "hok",
-      "name": "极影",
+      "name": "extreme shadow",
+      "nativeName": "极影",
       "kind": "item",
       "category": 7,
       "cost": 1900,
@@ -17031,12 +18461,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1714",
       "game": "hok",
-      "name": "近卫",
+      "name": "Konoe",
+      "nativeName": "近卫",
       "kind": "item",
       "category": 7,
       "cost": 850,
@@ -17045,12 +18476,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1721",
       "game": "hok",
-      "name": "极影·救赎",
+      "name": "Extreme Shadow·Redemption",
+      "nativeName": "极影·救赎",
       "kind": "item",
       "category": 7,
       "cost": 2080,
@@ -17059,12 +18491,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1747",
       "game": "hok",
-      "name": "极影·星泉",
+      "name": "Jiying·Xingquan",
+      "nativeName": "极影·星泉",
       "kind": "item",
       "category": 7,
       "cost": 2080,
@@ -17073,12 +18506,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1723",
       "game": "hok",
-      "name": "极影·奔狼",
+      "name": "Jiying · Running Wolf",
+      "nativeName": "极影·奔狼",
       "kind": "item",
       "category": 7,
       "cost": 2080,
@@ -17087,12 +18521,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1737",
       "game": "hok",
-      "name": "极影·形昭",
+      "name": "Jiying·Xingzhao",
+      "nativeName": "极影·形昭",
       "kind": "item",
       "category": 7,
       "cost": 2080,
@@ -17101,12 +18536,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1724",
       "game": "hok",
-      "name": "近卫·救赎",
+      "name": "Guard·Salvation",
+      "nativeName": "近卫·救赎",
       "kind": "item",
       "category": 7,
       "cost": 2080,
@@ -17115,12 +18551,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1725",
       "game": "hok",
-      "name": "近卫·星泉",
+      "name": "Konoe·Xingquan",
+      "nativeName": "近卫·星泉",
       "kind": "item",
       "category": 7,
       "cost": 2080,
@@ -17129,12 +18566,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1753",
       "game": "hok",
-      "name": "近卫·奔狼",
+      "name": "Guard · Running Wolf",
+      "nativeName": "近卫·奔狼",
       "kind": "item",
       "category": 7,
       "cost": 2080,
@@ -17143,12 +18581,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1754",
       "game": "hok",
-      "name": "近卫·形昭",
+      "name": "Konoe·Xingaaki",
+      "nativeName": "近卫·形昭",
       "kind": "item",
       "category": 7,
       "cost": 2080,
@@ -17157,12 +18596,13 @@
       "tags": [
         7
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1317",
       "game": "hok",
-      "name": "急速铠甲",
+      "name": "Haste Armor",
+      "nativeName": "急速铠甲",
       "kind": "item",
       "category": 3,
       "cost": 800,
@@ -17171,12 +18611,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1217",
       "game": "hok",
-      "name": "秘法残页",
+      "name": "Secret pages",
+      "nativeName": "秘法残页",
       "kind": "item",
       "category": 2,
       "cost": 300,
@@ -17185,12 +18626,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:11110",
       "game": "hok",
-      "name": "附魔之羽",
+      "name": "Enchanted Feather",
+      "nativeName": "附魔之羽",
       "kind": "item",
       "category": 1,
       "cost": 300,
@@ -17199,12 +18641,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1218",
       "game": "hok",
-      "name": "元流结晶",
+      "name": "Yuanliu Crystal",
+      "nativeName": "元流结晶",
       "kind": "item",
       "category": 2,
       "cost": 300,
@@ -17213,12 +18656,13 @@
       "tags": [
         2
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:13212",
       "game": "hok",
-      "name": "天地石",
+      "name": "Heaven and earth stone",
+      "nativeName": "天地石",
       "kind": "item",
       "category": 3,
       "cost": 800,
@@ -17227,12 +18671,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:11211",
       "game": "hok",
-      "name": "精钢锻刀",
+      "name": "Stainless steel forged knife",
+      "nativeName": "精钢锻刀",
       "kind": "item",
       "category": 1,
       "cost": 850,
@@ -17241,12 +18686,13 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:13211",
       "game": "hok",
-      "name": "玛瑙护心镜",
+      "name": "Agate Breast Guard",
+      "nativeName": "玛瑙护心镜",
       "kind": "item",
       "category": 3,
       "cost": 800,
@@ -17255,12 +18701,13 @@
       "tags": [
         3
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     },
     {
       "id": "hok:1161",
       "game": "hok",
-      "name": "幽影袖箭",
+      "name": "Shadow Sleeve Arrow",
+      "nativeName": "幽影袖箭",
       "kind": "item",
       "category": 1,
       "cost": 2040,
@@ -17269,7 +18716,7 @@
       "tags": [
         1
       ],
-      "source": "Tencent item catalog"
+      "source": "Tencent official item catalog"
     }
   ]
 }
