@@ -55,14 +55,15 @@ const ctx = canvas.getContext("2d")!;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const portraitCache = new Map<string, HTMLImageElement>();
 function getHeroPortrait(hero: Hero): HTMLImageElement | null {
-  if (!hero.image) return null;
-  let image = portraitCache.get(hero.image);
+  const source = hero.battleImage || hero.image;
+  if (!source) return null;
+  let image = portraitCache.get(source);
   if (!image) {
     image = new Image();
     image.decoding = "async";
     image.onload = () => drawArena();
-    image.src = hero.image;
-    portraitCache.set(hero.image, image);
+    image.src = source;
+    portraitCache.set(source, image);
   }
   return image.complete && image.naturalWidth > 0 ? image : null;
 }
@@ -216,7 +217,7 @@ function drawFighter(f: Fighter, idx: number) {
     ctx.strokeStyle = accent; ctx.globalAlpha = .45 + Math.sin(progress * Math.PI) * .45; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(0, -77, 54 + progress * 12, 73 + progress * 9, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
   }
-  const frameX = -59, frameY = -166, frameW = 118, frameH = 154;
+  const frameX = -78, frameY = -232, frameW = 156, frameH = 216;
   ctx.fillStyle = "rgba(9,17,22,.92)"; ctx.fillRect(frameX - 5, frameY - 5, frameW + 10, frameH + 10);
   ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.globalAlpha = .9; ctx.strokeRect(frameX - 5, frameY - 5, frameW + 10, frameH + 10); ctx.globalAlpha = 1;
   ctx.save(); ctx.beginPath(); ctx.rect(frameX, frameY, frameW, frameH); ctx.clip();
@@ -246,7 +247,7 @@ function drawFighter(f: Fighter, idx: number) {
   }
   ctx.fillStyle = accent; ctx.font = "bold 13px DM Mono, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
   const label = f.hero.name.length > 18 ? f.hero.name.slice(0, 17) + "…" : f.hero.name;
-  ctx.fillText(label, 0, -178);
+  ctx.fillText(label, 0, -244);
   ctx.restore();
 }
 function drawArena() {

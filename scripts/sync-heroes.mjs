@@ -48,6 +48,7 @@ async function syncDota() {
       id: `dota2:${h.name.replace(/^npc_dota_hero_/, "")}`, name: h.localized_name || h.name,
       game: "dota2", gameLabel: "Dota 2", title: h.localized_name || h.name,
       image: h.img ? `https://cdn.cloudflare.steamstatic.com${h.img.split("?")[0]}` : undefined,
+      battleImage: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${h.name.replace(/^npc_dota_hero_/, "")}_full.png`,
       roles: h.roles || [], attackType: String(h.attack_type).toLowerCase() === "ranged" ? "ranged" : "melee",
       stats: { health, attack: avgAttack, armor: ((Number(h.base_armor)||0) + (Number(h.base_agi)||0)/6) * 6, speed: Number(h.move_speed)||300, range: Number(h.attack_range)||150, attackRate },
       abilities: [], source: "OpenDota", sourceUrl: url
@@ -66,6 +67,7 @@ async function syncLeague() {
   const mapped = Object.values(payload.data).map((h) => ({
     id: `lol:${h.id}`, name: h.name, game:"lol", gameLabel:"League of Legends", title:h.title,
     image:`https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${h.image.full}`,
+    battleImage:`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${h.id}_0.jpg`,
     roles:h.tags || [], attackType:Number(h.stats.attackrange)>250?"ranged":"melee",
     stats:{
       health:Number(h.stats.hp)||600, attack:Number(h.stats.attackdamage)||55,
@@ -94,7 +96,7 @@ async function syncMlbb() {
     const portrait = `${base}/visuels/heros/${h.slug}/portrait.webp`;
     return {
       id: `mlbb:${h.slug}`, name: h.name, game: "mlbb", gameLabel: "Mobile Legends: Bang Bang",
-      title: h.title || h.name, image: portrait,
+      title: h.title || h.name, image: portrait, battleImage: portrait,
       roles: h.roles || [], attackType: "melee",
       stats: { health: 450 + durability * 80, attack: 35 + offense * 10, armor: 15 + durability * 3, speed: 260, range: 180, attackRate: 1.65 },
       abilities: h.skills || [],
@@ -111,6 +113,7 @@ async function syncHonorOfKings() {
   const url = "https://pvp.qq.com/web201605/js/herolist.json";
   const rows = await json(url);
   const names = JSON.parse(await readFile(new URL("../data/hok-name-map.json", import.meta.url), "utf8"));
+  const battleArt = JSON.parse(await readFile(new URL("../data/hok-battle-art.json", import.meta.url), "utf8"));
   const mapped = rows.map(h => {
     const id = Number(h.ename);
     const nativeName = String(h.cname || "").trim();
@@ -122,6 +125,7 @@ async function syncHonorOfKings() {
     const attackType = roles.some(role => ["Mage", "Marksman", "Support"].includes(role)) ? "ranged" : "melee";
     return {
       id: `hok:${id || encodeURIComponent(nativeName)}`, name, nativeName,
+      battleImage: battleArt[String(id)] || image,
       game: "hok", gameLabel: "Honor of Kings", title: roles.join(" / ") || "Hero",
       image, roles, attackType,
       stats: { health: 700, attack: 58, armor: 28, speed: 330, range: 170, attackRate: 1.65 },
@@ -148,7 +152,7 @@ async function syncBrawlStars() {
     return {
       id: `brawl-stars:${h.id}`, name: h.name, game: "brawl-stars", gameLabel: "Brawl Stars",
       title: h.rarity?.name ? `${h.rarity.name} · ${className}` : className,
-      image: h.imageUrl2 || h.imageUrl, roles: [className, h.rarity?.name].filter(Boolean),
+      image: h.imageUrl2 || h.imageUrl, battleImage: h.imageUrl2 || h.imageUrl, roles: [className, h.rarity?.name].filter(Boolean),
       attackType: ranged || support ? "ranged" : "melee",
       stats: { health: tank ? 900 : support ? 650 : 600, attack: assassin ? 72 : ranged ? 58 : 62, armor: tank ? 38 : 20, speed: 300, range: ranged ? 500 : 180, attackRate: 1.45 },
       abilities: [...(h.starPowers || []), ...(h.gadgets || [])].map(x => x.name).filter(Boolean).slice(0, 8),

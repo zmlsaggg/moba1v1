@@ -8,6 +8,7 @@ export interface Hero {
   gameLabel: string;
   title: string;
   image?: string;
+  battleImage?: string;
   roles: string[];
   attackType: "melee" | "ranged";
   stats: {

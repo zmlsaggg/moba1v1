@@ -8,7 +8,7 @@ Pick two characters from different MOBA universes and let them fight on a shared
 
 - Hero picker with search, universe filters, and Blue / Red side selection.
 - Dota 2, League of Legends, Mobile Legends: Bang Bang, Honor of Kings, and Brawl Stars roster adapters.
-- Arena fighters render the selected hero artwork in an aspect-ratio-safe portrait rig with movement, attack slashes, guard shields, hit recoil, and ability effects. These are interim portrait-based animations, not native per-hero sprite sheets.
+- Arena fighters use a dedicated `battleImage` asset separate from the picker thumbnail: Dota full-hero renders, League loading-screen art, MLBB hero portraits, official HoK hero artwork, and Brawl Stars borderless character renders. The rig adds movement, attack slashes, guard shields, hit recoil, and ability effects; it is still not native per-hero skeletal animation or sprite sheets.
 - 2D lane navigation with shared obstacle/collision geometry, so bots route around rocks, crates, and pillars instead of walking through them.
 - Start, pause, reset, health bars, visible ability slots/cooldowns, typed combat feed (hit, skill, critical, guard), and winner detection.
 - Cross-game stat comparison using a shared prototype combat model.
@@ -25,7 +25,7 @@ Pick two characters from different MOBA universes and let them fight on a shared
 | Honor of Kings | [Tencent official hero catalogue](https://pvp.qq.com/web201605/js/herolist.json) + [official global English hero records](https://world.honorofkings.com/zlkdatasys/yuzhouzhan/hero/detail/en/) + Tencent portrait CDN | Hero metadata, English display names, preserved Chinese native names, roles and portraits |
 | Brawl Stars | [BrawlAPI](https://brawlapi.com/) + [Brawlify CDN](https://github.com/Brawlify/CDN) | Brawlers, classes, rarity, descriptions, abilities and borderless PNG portraits |
 
-Run `npm run sync:heroes` to refresh supported rosters. The workflow also runs weekly. HoK display names are resolved from a committed English name map, with `id_name` romanization as fallback; original Chinese names remain in `nativeName` for search and provenance. Source names, links, generated timestamps and portrait URLs are stored with the dataset. Brawl Stars combat attributes are provisional class-based estimates because the public roster feed does not expose a directly comparable MOBA stat sheet. HoK ratings are mapped into the prototype's shared scale; they are not official base stats.
+Run `npm run sync:heroes` to refresh supported rosters. The workflow also runs weekly. `image` remains the compact picker portrait; `battleImage` is used in the arena and falls back to `image` when a larger render is unavailable. HoK display names are resolved from a committed English name map, with `id_name` romanization as fallback; original Chinese names remain in `nativeName` for search and provenance. Source names, links, generated timestamps and portrait URLs are stored with the dataset. Brawl Stars combat attributes are provisional class-based estimates because the public roster feed does not expose a directly comparable MOBA stat sheet. HoK ratings are mapped into the prototype's shared scale; they are not official base stats.
 
 ## Run locally
 
