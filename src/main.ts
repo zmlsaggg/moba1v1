@@ -54,6 +54,11 @@ const canvas = document.querySelector<HTMLCanvasElement>("#arena")!;
 const ctx = canvas.getContext("2d")!;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
+function setActiveSide(side: "left" | "right") {
+  activeSide = side;
+  document.querySelectorAll<HTMLButtonElement>(".side-tab").forEach(button => button.classList.toggle("active", button.dataset.side === side));
+}
+
 function renderFilters() {
   $("game-filters").innerHTML = games.map(g => `<button class="game-filter ${gameFilter === g.id ? "selected" : ""}" data-game="${g.id}">${g.label}</button>`).join("");
   $("game-filters").querySelectorAll<HTMLButtonElement>("[data-game]").forEach(b => b.addEventListener("click", () => { gameFilter = b.dataset.game as GameId | "all"; renderFilters(); renderGrid(); }));
@@ -69,9 +74,9 @@ function renderGrid() {
   }).join("") || '<div class="no-results">No heroes found in this filter.</div>';
   grid.querySelectorAll<HTMLButtonElement>("[data-hero]").forEach(b => b.addEventListener("click", () => {
     const id = b.dataset.hero!;
-    if (activeSide === "left") { leftId = id; activeSide = "right"; }
-    else { rightId = id; activeSide = "left"; }
-    if (leftId === rightId) { activeSide = activeSide === "left" ? "right" : "left"; }
+    if ((activeSide === "left" && id === rightId) || (activeSide === "right" && id === leftId)) return;
+    if (activeSide === "left") { leftId = id; setActiveSide("right"); }
+    else { rightId = id; setActiveSide("left"); }
     resetDuel(); renderGrid(); renderSelection();
   }));
 }
@@ -213,7 +218,7 @@ function showSources() {
 }
 
 $("hero-search").addEventListener("input", e => { query = (e.target as HTMLInputElement).value; renderGrid(); });
-document.querySelectorAll<HTMLButtonElement>(".side-tab").forEach(b => b.addEventListener("click", () => { activeSide = b.dataset.side as "left" | "right"; document.querySelectorAll(".side-tab").forEach(x=>x.classList.toggle("active",x===b)); }));
+document.querySelectorAll<HTMLButtonElement>(".side-tab").forEach(b => b.addEventListener("click", () => { setActiveSide(b.dataset.side as "left" | "right"); }));
 $("start-btn").addEventListener("click", startDuel);
 $("reset-btn").addEventListener("click", resetDuel);
 $("sources-open").addEventListener("click", showSources);
