@@ -1,6 +1,6 @@
 import type { GameItem, Hero, HeroAbility } from "./types";
 
-export type CombatKind = "hit" | "ability" | "critical" | "block" | "system" | "purchase" | "gadget" | "passive" | "buff";
+export type CombatKind = "hit" | "ability" | "critical" | "block" | "system" | "purchase" | "gadget" | "passive" | "buff" | "status";
 export interface ArenaObstacle { id:string; x1:number; x2:number; d1:number; d2:number; kind:"crate"|"rock"|"pillar"; }
 export const ARENA_OBSTACLES:ArenaObstacle[]=[
   {id:"west-ruin",x1:.405,x2:.455,d1:.38,d2:.57,kind:"rock"},
@@ -9,12 +9,16 @@ export const ARENA_OBSTACLES:ArenaObstacle[]=[
   {id:"south-crate",x1:.735,x2:.785,d1:.72,d2:.86,kind:"crate"}
 ];
 export interface NavTarget{x:number;depth:number;obstacleId:string}
+export type StatusId = "stun"|"freeze"|"burn"|"poison"|"shield"|"silence"|"slow"|"root"|"regen"|"vulnerable";
+export interface CombatStatus { id:StatusId; label:string; remaining:number; duration:number; potency:number; stacks:number; source:string; tickTimer:number; }
+export type VisualEffectKind = "fire"|"ice"|"poison"|"lightning"|"shield"|"arcane"|"root"|"heal"|"impact";
+export interface CombatVisualEffect { id:number; kind:VisualEffectKind; x:number; depth:number; remaining:number; duration:number; side:"left"|"right"; label:string; }
 export interface Fighter {
   hero:Hero;hp:number;maxHp:number;x:number;depth:number;navTarget?:NavTarget;side:"left"|"right";
   attackCooldown:number;abilityCooldown:number;abilityIndex:number;blockCooldown:number;flash:number;recoil:number;
   action:"idle"|"walk"|"attack"|"cast"|"block"|"hit"|"victory";actionTime:number;
   lastDamage:number;lastBlocked:number;popupText:string;popupTime:number;popupKind:"hit"|"critical"|"block"|"ability"|"none";
-  purchasedItems:GameItem[];lastPurchaseAt:number;purchaseCount:number;lastGadgetAt:number;gadgetCount:number;powerCubes:number;lastPowerCubeAt:number;
+  purchasedItems:GameItem[];lastPurchaseAt:number;purchaseCount:number;lastGadgetAt:number;gadgetCount:number;powerCubes:number;lastPowerCubeAt:number;statuses:CombatStatus[];
 }
 export interface BattleEvent{time:number;text:string;side:"left"|"right"|"system";kind:CombatKind;amount?:number;icon?:string;itemId?:string}
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
@@ -57,32 +61,69 @@ function itemScore(item:GameItem,hero:Hero){
 }
 
 export class Duel{
- fighters:[Fighter,Fighter];events:BattleEvent[]=[];elapsed=0;running=false;finished=false;winner:Fighter|null=null;
+ fighters:[Fighter,Fighter];events:BattleEvent[]=[];visualEffects:CombatVisualEffect[]=[];elapsed=0;running=false;finished=false;winner:Fighter|null=null; private visualId=0;
  private readonly items:GameItem[];
  constructor(left:Hero,right:Hero,items:GameItem[]=[]){
   this.items=items;
   this.fighters=[
-   {hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.19,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:2.4,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1},
-   {hero:right,hp:right.stats.health,maxHp:right.stats.health,x:.81,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:4.2,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1}
+   {hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.19,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:2.4,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]},
+   {hero:right,hp:right.stats.health,maxHp:right.stats.health,x:.81,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:4.2,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]}
   ];
   this.log("THE BELL RINGS — FIGHT!","system","system");
   for(const f of this.fighters){
-   for(const passive of passiveAbilities(f.hero).slice(0,2))this.log(f.hero.name+" passive active: "+passive.name,f.side,"passive",undefined,passive.icon);
+   for(const passive of passiveAbilities(f.hero).slice(0,2)){
+    this.log(f.hero.name+" passive active: "+passive.name,f.side,"passive",undefined,passive.icon);
+    const passiveText=(passive.name+" "+(passive.description||"")).toLowerCase();
+    if(/counterspell|anti.magic shell|shield|barrier|absorb/.test(passiveText))this.applyStatus(f,"shield","SHIELDED",5,Math.max(1,f.hero.stats.health*.1),passive.name);
+   }
   }
  }
  private log(text:string,side:BattleEvent["side"],kind:CombatKind,amount?:number,icon?:string,itemId?:string){
   this.events.unshift({time:this.elapsed,text,side,kind,amount,icon,itemId});this.events=this.events.slice(0,24);
  }
+ private addVisual(target:Fighter,kind:VisualEffectKind,label:string){
+  this.visualEffects.push({id:++this.visualId,kind,x:target.x,depth:target.depth,remaining:1.15,duration:1.15,side:target.side,label});
+  if(this.visualEffects.length>32)this.visualEffects.shift();
+ }
+ private applyStatus(target:Fighter,id:StatusId,label:string,duration:number,potency=1,source="Ability"){
+  const existing=target.statuses.find(status=>status.id===id);
+  if(existing){existing.remaining=Math.max(existing.remaining,duration);existing.duration=Math.max(existing.duration,duration);existing.potency=Math.max(existing.potency,potency);existing.stacks=Math.min(5,existing.stacks+1);}
+  else target.statuses.push({id,label,remaining:duration,duration,potency,stacks:1,source,tickTimer:.5});
+  target.popupText=label.toUpperCase();target.popupTime=1.05;target.popupKind="ability";
+  this.addVisual(target,id==="burn"?"fire":id==="freeze"?"ice":id==="poison"?"poison":id==="shield"?"shield":id==="stun"?"lightning":id==="root"?"root":id==="regen"?"heal":"arcane",label);
+  this.log(target.hero.name+" affected by "+label+" · "+duration.toFixed(1)+"s",target.side,"status",undefined);
+ }
+ private resolveAbilityEffects(attacker:Fighter,target:Fighter,ability:HeroAbility){
+  const text=(ability.name+" "+(ability.description||"")).toLowerCase();
+  const apply=(id:StatusId,label:string,duration:number,potency=1)=>this.applyStatus(target,id,label,duration,potency,ability.name);
+  if(/freeze|frozen|frost|ice|chill|冰冻|冻结/.test(text))apply("freeze","FROZEN",2.4);
+  else if(/stun|stunned|daze|knock.?down|knockback|眩晕|击飞|击退/.test(text))apply("stun","STUNNED",1.65);
+  else if(/burn|burning|ignite|fire damage|flame|灼烧|燃烧/.test(text))apply("burn","BURNING",4,Math.max(3,attacker.hero.stats.attack*.07));
+  else if(/poison|venom|toxin|中毒/.test(text))apply("poison","POISONED",4,Math.max(2,attacker.hero.stats.attack*.055));
+  else if(/shield|barrier|absorb|counterspell|护盾|护甲|免伤/.test(text)){this.applyStatus(attacker,"shield","SHIELDED",4,Math.max(1,attacker.hero.stats.health*.12),ability.name);}
+  else if(/damage block|damage reduction/.test(text))apply("shield","SHIELDED",3,Math.max(1,attacker.hero.stats.health*.08));
+  else if(/silence|mute|unable to cast|沉默/.test(text))apply("silence","SILENCED",2.2);
+  else if(/root|snare|immobiliz|entangle|定身|禁锢/.test(text))apply("root","ROOTED",2);
+  else if(/slow|slows|movement speed reduction|cripple|减速/.test(text))apply("slow","SLOWED",3);
+  else if(/heal|healing|restore health|regenerat|治疗|回复生命|回血/.test(text))this.applyStatus(attacker,"regen","REGENERATING",3,Math.max(3,attacker.hero.stats.health*.035),ability.name);
+  else if(/armor reduction|expose|vulnerab|amplif.*damage/.test(text))apply("vulnerable","VULNERABLE",3);
+  else this.addVisual(target,/projectile|missile|arrow|bolt/.test(text)?"impact":"arcane",ability.name);
+  if(/dash|blink|teleport|leap|charge/.test(text)){attacker.x=clamp(attacker.x+(attacker.side==="left"?.055:-.055),.07,.93);this.addVisual(attacker,"lightning","DASH");}
+ }
  private damage(attacker:Fighter,target:Fighter,base:number,kind:"hit"|"ability"){
   const raw=base*(1+attacker.powerCubes*.1)*(.88+Math.random()*.24),critical=kind==="hit"&&Math.random()<.14;
-  const amount=Math.max(1,raw*(critical?1.75:1)*100/(100+Math.max(0,target.hero.stats.armor)*.8));
+  const vulnerability=target.statuses.some(status=>status.id==="vulnerable")?1.3:1;
+  const amount=Math.max(1,raw*(critical?1.75:1)*vulnerability*100/(100+Math.max(0,target.hero.stats.armor)*.8));
   if(target.blockCooldown<=0&&Math.random()<.19){
    const blocked=Math.round(amount*.72),dealt=amount-blocked;target.lastBlocked=blocked;target.popupText="BLOCK";target.popupTime=.82;target.popupKind="block";
    target.blockCooldown=2.2;target.action="block";target.actionTime=.42;target.hp=Math.max(0,target.hp-dealt);
    if(dealt>0)target.lastDamage=dealt;
    this.log(target.hero.name+" guarded · "+blocked+" damage blocked",target.side,"block",blocked);return;
   }
-  target.hp=Math.max(0,target.hp-amount);target.lastDamage=Math.round(amount);
+  const shield=target.statuses.find(status=>status.id==="shield"&&status.remaining>0);
+  let dealt=amount;
+  if(shield){const absorbed=Math.min(shield.potency,amount);shield.potency-=absorbed;dealt-=absorbed;target.lastBlocked=Math.round(absorbed);if(shield.potency<=0)target.statuses=target.statuses.filter(status=>status!==shield);this.log(target.hero.name+" shield absorbed "+Math.round(absorbed)+" damage",target.side,"block",Math.round(absorbed));}
+  target.hp=Math.max(0,target.hp-dealt);target.lastDamage=Math.round(dealt);
   target.popupText=(critical?"CRIT ":"")+("-"+Math.round(amount));target.popupTime=.88;target.popupKind=critical?"critical":kind;target.flash=.28;target.recoil=.035;target.action="hit";target.actionTime=.24;
   if(critical)this.log("CRITICAL! "+attacker.hero.name+" lands "+Math.round(amount)+" damage",attacker.side,"critical",Math.round(amount));
   else this.log(attacker.hero.name+" hits "+target.hero.name+" · "+Math.round(amount)+" damage",attacker.side,kind,Math.round(amount));
@@ -105,12 +146,12 @@ export class Duel{
   f.purchasedItems.push(item);f.lastPurchaseAt=this.elapsed;f.purchaseCount++;
   this.log(f.hero.name+" purchased "+item.name,f.side,"purchase",item.cost,item.icon,item.id);
  }
- private maybeGadget(f:Fighter){
+ private maybeGadget(f:Fighter,target:Fighter){
   if(f.hero.game!=="brawl-stars"||f.gadgetCount>=2||this.elapsed<15||this.elapsed-f.lastGadgetAt<20)return;
   const gadget=(f.hero.abilityDetails||[]).filter(a=>a.kind==="gadget");
   if(!gadget.length)return;
   const selected=gadget[f.gadgetCount%gadget.length];f.gadgetCount++;f.abilityIndex=f.gadgetCount;f.lastGadgetAt=this.elapsed;
-  f.action="cast";f.actionTime=.42;f.popupText=selected.name.toUpperCase().slice(0,16);f.popupTime=.85;f.popupKind="ability";
+  this.resolveAbilityEffects(f,target,selected);f.action="cast";f.actionTime=.42;f.popupText=selected.name.toUpperCase().slice(0,16);f.popupTime=.85;f.popupKind="ability";
   this.log(f.hero.name+" activates gadget: "+selected.name,f.side,"gadget",undefined,selected.icon);
  }
  private maybePowerCube(f:Fighter){
@@ -122,11 +163,12 @@ export class Duel{
  }
  private castAbility(f:Fighter,target:Fighter){
   const abilities=activeAbilities(f.hero);
-  if(!abilities.length||f.abilityCooldown>0||target.hp<=0)return;
+  if(!abilities.length||f.abilityCooldown>0||target.hp<=0||f.statuses.some(status=>status.id==="silence"||status.id==="stun"||status.id==="freeze"))return;
   const ability=abilities[f.abilityIndex%abilities.length];f.abilityIndex++;
   const dx=target.x-f.x;f.x=clamp(f.x+Math.sign(dx)*.025,.07,.93);
   f.action="cast";f.actionTime=.55;f.popupText=ability.name.toUpperCase().slice(0,16);f.popupTime=.72;f.popupKind="ability";
   const cooldown=Number(ability.cooldown)||7;f.abilityCooldown=Math.max(3,Math.min(24,cooldown));
+  this.resolveAbilityEffects(f,target,ability);
   this.damage(f,target,f.hero.stats.attack*(1.25+Math.random()*.35),"ability");
   this.log(f.hero.name+" casts "+ability.name,f.side,"ability",undefined,ability.icon);
  }
@@ -134,14 +176,23 @@ export class Duel{
   if(!this.running||this.finished)return;this.elapsed+=dt;const[a,b]=this.fighters;
   for(let i=0;i<2;i++){
    const f=this.fighters[i],target=this.fighters[1-i];
-   f.attackCooldown-=dt;f.abilityCooldown-=dt;f.blockCooldown-=dt;f.flash=Math.max(0,f.flash-dt);f.recoil=Math.max(0,f.recoil-dt*.12);f.popupTime=Math.max(0,f.popupTime-dt);f.actionTime=Math.max(0,f.actionTime-dt);
+   f.attackCooldown-=dt;f.abilityCooldown-=dt;f.blockCooldown-=dt;f.flash=Math.max(0,f.flash-dt);
+   for(const status of [...f.statuses]){
+    status.remaining-=dt;
+    if(status.id==="burn"||status.id==="poison"||status.id==="regen"){status.tickTimer-=dt;if(status.tickTimer<=0){status.tickTimer=.5;if(status.id==="regen")f.hp=Math.min(f.maxHp,f.hp+status.potency*status.stacks);else{f.hp=Math.max(0,f.hp-status.potency*status.stacks);f.lastDamage=Math.round(status.potency*status.stacks);this.log(f.hero.name+" takes "+Math.round(status.potency*status.stacks)+" "+status.id+" damage",f.side,"status");}}}
+    if(status.remaining<=0){this.log(f.hero.name+" is no longer "+status.label.toLowerCase(),f.side,"status");}
+   }
+   f.statuses=f.statuses.filter(status=>status.remaining>0&&status.potency>0);
+   this.visualEffects=this.visualEffects.map(effect=>({...effect,remaining:effect.remaining-dt})).filter(effect=>effect.remaining>0);f.recoil=Math.max(0,f.recoil-dt*.12);f.popupTime=Math.max(0,f.popupTime-dt);f.actionTime=Math.max(0,f.actionTime-dt);
    if(f.actionTime===0&&["attack","cast","block","hit"].includes(f.action))f.action="idle";
-   this.maybePurchase(f);this.maybeGadget(f);this.maybePowerCube(f);
+   this.maybePurchase(f);this.maybeGadget(f,target);this.maybePowerCube(f);
+   const disabled=f.statuses.some(status=>["stun","freeze"].includes(status.id));
+   const movementDisabled=disabled||f.statuses.some(status=>status.id==="root");
    let distance=metric(f.x,f.depth,target.x,target.depth),reach=f.hero.attackType==="melee"?.115:.245;
-   if(distance>reach){this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35));if(f.action==="idle")f.action="walk";}
-   else if(distance<reach*.58){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,.07,.93);}
+   if(distance>reach&&!movementDisabled){const slow=f.statuses.some(status=>status.id==="slow") ? 0.48 : 1;this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35)*slow);if(f.action==="idle")f.action="walk";}
+   else if(distance<reach*.58&&!movementDisabled){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,.07,.93);}
    distance=metric(f.x,f.depth,target.x,target.depth);
-   if(f.attackCooldown<=0&&distance<=reach+.025&&target.hp>0){
+   if(!disabled&&f.attackCooldown<=0&&distance<=reach+.025&&target.hp>0){
     f.action="attack";f.actionTime=.28;this.damage(f,target,f.hero.stats.attack*(.72+Math.random()*.2),"hit");f.attackCooldown=clamp(f.hero.stats.attackRate,.62,1.8);
    }
    const abilityReach=f.hero.attackType==="melee"?.29:.43;

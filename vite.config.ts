@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/mobaherocomp/",
+  base: "/moba1v1/",
   build: { target: "es2022" }
 });
