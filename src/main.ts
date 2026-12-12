@@ -40,7 +40,7 @@ app.innerHTML = `
       </aside>
       <section class="arena-panel">
         <div class="arena-head"><div><span class="eyebrow">02 / THE SHOWDOWN</span><h2>THE MIDDLE LANE</h2></div><span class="arena-tag">ARENA // 01 <i></i></span></div>
-        <div class="arena-wrap"><canvas id="arena" width="1000" height="560" aria-label="Pixel-art mid lane arena with two standing fighters"></canvas><div class="arena-overlay"><span>NEUTRAL TERRITORY</span><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
+        <div class="arena-wrap"><canvas id="arena" width="1000" height="640" aria-label="Pixel-art mid lane arena with two standing fighters"></canvas><div class="arena-overlay"><span>NEUTRAL TERRITORY</span><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
         <div class="versus-strip"><div class="versus-player blue"><div class="player-avatar" id="left-avatar"></div><div class="player-data"><small>BLUE SIDE · PLAYER 01</small><strong id="left-name">Select a hero</strong><span id="left-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="left-hp">—</b></div><div class="hp-track"><i id="left-hp-bar"></i></div></div></div><div class="versus-symbol">VS</div><div class="versus-player red"><div class="player-avatar" id="right-avatar"></div><div class="player-data"><small>RED SIDE · PLAYER 02</small><strong id="right-name">Select a hero</strong><span id="right-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="right-hp">—</b></div><div class="hp-track"><i id="right-hp-bar"></i></div></div></div></div>
         <div class="skill-hud"><div class="skill-side blue"><small>BLUE · REAL ABILITIES</small><div id="left-skills" class="skill-buttons"></div><div id="left-passives" class="passive-list"></div></div><div class="skill-side red"><small>RED · REAL ABILITIES</small><div id="right-skills" class="skill-buttons"></div><div id="right-passives" class="passive-list"></div></div></div><div class="loadout-hud"><div class="loadout-side blue"><small>BLUE · MATCH INVENTORY</small><div id="left-build" class="loadout-slots"></div></div><div class="loadout-side red"><small>RED · MATCH INVENTORY</small><div id="right-build" class="loadout-slots"></div></div></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
         <div class="battle-feed"><div class="feed-title"><span class="eyebrow">COMBAT LOG</span><span id="battle-status">READY TO FIGHT</span></div><div id="battle-events" class="event-list"><span class="empty-feed">The arena is quiet. Pick your fighters.</span></div></div>
@@ -190,7 +190,7 @@ function polygon(points: [number,number][], fill: string, stroke?: string) {
 }
 function laneY(x:number, depth:number) {
   const edge = 315 - 50 * (1 - Math.abs(x - .5) * 2);
-  return edge + (560 - edge) * depth;
+  return edge + (630 - edge) * depth;
 }
 function hashText(value:string){let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}return hash>>>0;}
 function drawFighter(f: Fighter, idx: number) {
@@ -272,21 +272,22 @@ function drawArenaObstacle(obstacle: typeof ARENA_OBSTACLES[number]) {
   if(obstacle.kind==="crate"){ctx.strokeStyle="rgba(35,29,22,.55)";ctx.beginPath();ctx.moveTo(left+7,top+7);ctx.lineTo(right-7,frontY-7);ctx.moveTo(right-7,top+7);ctx.lineTo(left+7,frontY-7);ctx.stroke();}
 }
 function drawArena() {
-  const w = 1000, h = 560;
+  const w = 1000, h = 640;
+  ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0,0,w,h);
   const sky = ctx.createLinearGradient(0,0,0,h); sky.addColorStop(0,"#17242b"); sky.addColorStop(.55,"#283a38"); sky.addColorStop(1,"#172329"); ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
   // Distant tree line and stone ruins.
   for(let i=0;i<30;i++){const x=i*38;ctx.fillStyle=i%2?"#1b302c":"#203a31";ctx.fillRect(x,175+(i%4)*8,30,95);ctx.fillStyle="#2e4a3b";ctx.fillRect(x+5,158+(i%3)*7,21,30);}
   ctx.fillStyle="#43534a";ctx.fillRect(0,248,w,22);ctx.fillStyle="#596456";ctx.fillRect(0,264,w,8);
   // Isometric lane: wide stone plane with a visible top surface and bevelled edges.
-  polygon([[0,560],[0,315],[500,265],[1000,315],[1000,560]],"#6c7668","#a0a58a");
-  polygon([[0,560],[0,520],[500,478],[1000,520],[1000,560]],"#4c5c51");
+  polygon([[0,640],[0,315],[500,265],[1000,315],[1000,640]],"#6c7668","#a0a58a");
+  polygon([[0,640],[0,600],[500,558],[1000,600],[1000,640]],"#4c5c51");
   polygon([[0,315],[500,265],[1000,315],[1000,350],[500,303],[0,350]],"#89917a");
   // Stone tiles.
-  for(let row=0;row<5;row++)for(let col=0;col<13;col++){const x=col*85-20+row*7,y=340+row*43;ctx.strokeStyle="rgba(30,43,38,.22)";ctx.lineWidth=2;ctx.strokeRect(x,y,82,40);if((row+col)%3===0){ctx.fillStyle="rgba(205,197,158,.08)";ctx.fillRect(x+5,y+5,30,4);}}
+  for(let row=0;row<7;row++)for(let col=0;col<13;col++){const x=col*85-20+row*7,y=340+row*43;ctx.strokeStyle="rgba(30,43,38,.22)";ctx.lineWidth=2;ctx.strokeRect(x,y,82,40);if((row+col)%3===0){ctx.fillStyle="rgba(205,197,158,.08)";ctx.fillRect(x+5,y+5,30,4);}}
   // Lane markings and rune circle.
-  ctx.strokeStyle="rgba(210,205,163,.22)";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(500,310);ctx.lineTo(500,550);ctx.stroke();
-  ctx.strokeStyle="rgba(103,201,187,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(500,416,72,26,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(500,416,43,15,0,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle="rgba(210,205,163,.22)";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(500,310);ctx.lineTo(500,630);ctx.stroke();
+  ctx.strokeStyle="rgba(103,201,187,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(500,468,82,30,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(500,468,48,18,0,0,Math.PI*2);ctx.stroke();
   // Tower ruins at the ends.
   for(const x of [70,930]){ctx.fillStyle="#3d4945";ctx.fillRect(x-25,250,50,70);ctx.fillStyle="#8b927d";ctx.fillRect(x-34,245,68,14);ctx.fillStyle="#c1b88f";ctx.fillRect(x-11,222,22,25);ctx.fillStyle="#273631";ctx.fillRect(x-8,260,16,40);}
   // Grass and shrubs frame the playable strip.
