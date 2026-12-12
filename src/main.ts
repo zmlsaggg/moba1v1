@@ -1,6 +1,6 @@
 import dataset from "../data/heroes.json";
 import type { Hero, HeroDataset, GameId } from "./types";
-import { Duel, type Fighter } from "./engine";
+import { ARENA_OBSTACLES, Duel, type Fighter } from "./engine";
 import "./style.css";
 
 const data = dataset as HeroDataset;
@@ -184,9 +184,13 @@ function tick(now: number) {
 function polygon(points: [number,number][], fill: string, stroke?: string) {
   ctx.beginPath(); points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y)); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
 }
+function laneY(x:number, depth:number) {
+  const edge = 315 - 50 * (1 - Math.abs(x - .5) * 2);
+  return edge + (560 - edge) * depth;
+}
 function drawFighter(f: Fighter, idx: number) {
   const x = f.x * 1000;
-  const floor = 405 + Math.sin(x / 130) * 2;
+  const floor = laneY(f.x, f.depth) + Math.sin(x / 130) * 2;
   const blue = f.side === "left";
   const accent = blue ? "#69c8ff" : "#ff8589";
   const facing = blue ? 1 : -1;
@@ -265,6 +269,21 @@ function drawArena() {
   for(const x of [70,930]){ctx.fillStyle="#3d4945";ctx.fillRect(x-25,250,50,70);ctx.fillStyle="#8b927d";ctx.fillRect(x-34,245,68,14);ctx.fillStyle="#c1b88f";ctx.fillRect(x-11,222,22,25);ctx.fillStyle="#273631";ctx.fillRect(x-8,260,16,40);}
   // Grass and shrubs frame the playable strip.
   for(let i=0;i<34;i++){const x=i*31;ctx.fillStyle=i%2?"#304e39":"#3e6343";ctx.fillRect(x,303+(i%3)*7,12,9);ctx.fillRect(x+5,294+(i%4)*6,8,12);}
+  // Real collision props: the same normalized rectangles are used by the duel navigation.
+  for (const obstacle of [...ARENA_OBSTACLES].sort((a,b)=>a.d2-b.d2)) {
+    const center=(obstacle.x1+obstacle.x2)/2, left=obstacle.x1*1000, right=obstacle.x2*1000;
+    const backY=laneY(center,obstacle.d1), frontY=laneY(center,obstacle.d2);
+    const width=right-left, height=obstacle.kind==="pillar"?52:obstacle.kind==="rock"?34:39;
+    const depth= Math.max(12,frontY-backY);
+    ctx.fillStyle="rgba(5,10,12,.34)";ctx.beginPath();ctx.ellipse((left+right)/2,frontY+5,width*.72,9,0,0,Math.PI*2);ctx.fill();
+    const top=frontY-height;
+    ctx.fillStyle=obstacle.kind==="rock"?"#4a5550":obstacle.kind==="pillar"?"#53635b":"#685b49";
+    ctx.fillRect(left,top,width,height);
+    polygon([[left,top-depth],[right,top-depth],[right,top],[left,top]],obstacle.kind==="rock"?"#718077":obstacle.kind==="pillar"?"#879184":"#a08a69","#26342f");
+    polygon([[right-5,top],[right,top-depth],[right,frontY-depth],[right-5,frontY]],obstacle.kind==="rock"?"#313f3a":"#3f493f");
+    ctx.strokeStyle="rgba(18,27,25,.55)";ctx.lineWidth=2;ctx.strokeRect(left+4,top+4,width-8,height-8);
+    if(obstacle.kind==="crate"){ctx.strokeStyle="rgba(35,29,22,.55)";ctx.beginPath();ctx.moveTo(left+7,top+7);ctx.lineTo(right-7,frontY-7);ctx.moveTo(right-7,top+7);ctx.lineTo(left+7,frontY-7);ctx.stroke();}
+  }
   if(duel){drawFighter(duel.fighters[0],0);drawFighter(duel.fighters[1],1);}
   // Top HUD plaque.
   ctx.fillStyle="rgba(8,15,19,.78)";ctx.fillRect(370,18,260,42);ctx.strokeStyle="rgba(199,180,123,.5)";ctx.strokeRect(370,18,260,42);
