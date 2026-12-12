@@ -147,17 +147,17 @@ async function syncLeague() {
     return {
       id:`lol:${h.id}`,name:h.name,game:"lol",gameLabel:"League of Legends",title:h.title,
       image:`https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${h.image.full}`,
-      battleImage:undefined,roles:h.tags||[],attackType:Number(h.stats.attackrange)>250?"ranged":"melee",
+      battleImage:"https://ddragon.leagueoflegends.com/cdn/img/champion/centered/"+h.id+"_0.jpg",roles:h.tags||[],attackType:Number(h.stats.attackrange)>250?"ranged":"melee",
       stats:{health:Number(h.stats.hp)||600,attack:Number(h.stats.attackdamage)||55,armor:Number(h.stats.armor)||25,speed:Number(h.stats.movespeed)||330,range:Number(h.stats.attackrange)||175,attackRate:Number(h.stats.attackspeed)||.65},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
-      source:"Riot Data Dragon",sourceUrl:"https://developer.riotgames.com/docs/lol#data-dragon",updatedAt:version,description:h.blurb
+      source:"Riot Data Dragon",sourceUrl:"https://developer.riotgames.com/docs/lol#data-dragon",updatedAt:version,description:h.blurb,lore:h.lore||h.blurb||"",loreSource:"Riot Data Dragon champion lore"
     };
   });
   heroes.push(...mapped);
   const items=Object.entries(itemPayload.data||{}).filter(([id,item])=>item.maps?.["11"]&&item.gold?.purchasable!==false&&item.inStore!==false).map(([id,item])=>({
     id:`lol:${id}`,game:"lol",name:item.name,kind:"item",category:(item.tags||[])[0]||"Equipment",
     cost:Number(item.gold?.total)||0,icon:`https://ddragon.leagueoflegends.com/cdn/${version}/img/item/${id}.png`,
-    description:cleanText(item.description),tags:item.tags||[],source:"Riot Data Dragon"
+    description:cleanText(item.description),stats:Object.entries(item.stats||{}).filter(([,value])=>Number(value)!==0).map(([key,value])=>key.replace(/Mod$/,"").replace(/([a-z])([A-Z])/g,"$1 $2")+": "+value),tags:item.tags||[],source:"Riot Data Dragon"
   })).filter(item=>item.cost>0);
   if (!items.length) { itemSyncFailures.add("lol"); console.warn("Riot item catalog empty; preserving previous item snapshot."); }
   gameItems.push(...items);
