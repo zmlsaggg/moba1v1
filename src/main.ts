@@ -371,7 +371,7 @@ function renderRankedPreview() {
       : "<span>OPPONENT PICK</span><b>Find a game, then choose your hero.</b>";
     $("ranked-fight").setAttribute("disabled","true");return;
   }
-  $("ranked-match-preview").innerHTML="<div class='ranked-preview-player blue'><small>YOUR PICK</small>"+(player.image?"<img src='"+escapeHtml(player.image)+"' alt=''/>":"")+"<b>"+escapeHtml(player.name)+"</b><span>"+escapeHtml(player.gameLabel)+"</span></div><strong>VS</strong><div class='ranked-preview-player red'><small>RANDOM OPPONENT</small>"+(opponent.image?"<img src='"+escapeHtml(opponent.image)+"' alt=''/>":"")+"<b>"+escapeHtml(opponent.name)+"</b><span>"+escapeHtml(opponent.gameLabel)+"</span></div>";
+  $("ranked-match-preview").innerHTML="<div class='ranked-preview-player blue'>"+(player.image?"<img src='"+escapeHtml(player.image)+"' alt=''/>":"")+"<b>"+escapeHtml(player.name)+"</b><span>"+escapeHtml(player.gameLabel)+"</span></div><strong>VS</strong><div class='ranked-preview-player red'><small>RANDOM OPPONENT</small>"+(opponent.image?"<img src='"+escapeHtml(opponent.image)+"' alt=''/>":"")+"<b>"+escapeHtml(opponent.name)+"</b><span>"+escapeHtml(opponent.gameLabel)+"</span></div>";
   $("ranked-fight").removeAttribute("disabled");
 }
 
