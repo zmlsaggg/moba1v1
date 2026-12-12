@@ -57,7 +57,7 @@ export class Duel {
    distance=metric(f.x,f.depth,target.x,target.depth);
    if(f.attackCooldown<=0&&distance<=reach+.025&&target.hp>0){f.action="attack";f.actionTime=.28;this.damage(f,target,f.hero.stats.attack*(.72+Math.random()*.2),"hit");f.attackCooldown=clamp(f.hero.stats.attackRate,.62,1.8);}
    const abilityReach=f.hero.attackType==="melee"?.29:.43;
-   if(f.abilityCooldown<=0&&distance<=abilityReach&&target.hp>0){const ability=String(pick(f.hero.abilities,"Signature move"));const dx=target.x-f.x;f.x=clamp(f.x+Math.sign(dx)*.025,.07,.93);f.action="cast";f.actionTime=.55;this.damage(f,target,f.hero.stats.attack*(1.35+Math.random()*.55),"ability");f.abilityCooldown=7+Math.random()*2.5;this.log(f.hero.name+" casts "+ability.toUpperCase(),f.side,"ability");}
+   if(f.abilityCooldown<=0&&distance<=abilityReach&&target.hp>0){const ability=String(pick(f.hero.abilities,"Signature move"));const dx=target.x-f.x;f.x=clamp(f.x+Math.sign(dx)*.025,.07,.93);f.action="cast";f.actionTime=.55;f.popupText=ability.toUpperCase().slice(0,16);f.popupTime=.72;f.popupKind="ability";this.damage(f,target,f.hero.stats.attack*(1.35+Math.random()*.55),"ability");f.abilityCooldown=7+Math.random()*2.5;this.log(f.hero.name+" casts "+ability.toUpperCase(),f.side,"ability");}
   }
   if(a.hp<=0||b.hp<=0){this.finished=true;this.running=false;this.winner=a.hp>b.hp?a:b;this.winner.action="victory";this.log(this.winner.hero.name+" TAKES THE WIN!","system","system");}
   else if(this.elapsed>=90){this.finished=true;this.running=false;this.winner=a.hp/a.maxHp>=b.hp/b.maxHp?a:b;this.winner.action="victory";this.log("TIME — "+this.winner.hero.name+" wins on remaining health.","system","system");}
