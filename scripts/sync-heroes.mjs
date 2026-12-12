@@ -439,7 +439,8 @@ async function syncSmite2() {
   };
   const mapped=godRows.map(g=>{
     const stats=g.stats||{},meta=wikiMeta.get(String(g.god||"").toLowerCase())||{};
-    const godKey=String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,"");\n    const portrait=meta.image||(smiteArt[godKey]?"https://smite.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(smiteArt[godKey]):undefined);
+    const godKey=String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const portrait=meta.image||(smiteArt[godKey]?"https://smite.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(smiteArt[godKey]):undefined);
     const abilityDetails=[
       ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),source:"SMITE 2 data catalog"}]:[]),
       ...Object.entries(g.abilities||{}).map(([slot,ability])=>({
