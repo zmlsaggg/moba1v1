@@ -27,22 +27,24 @@ jobs:
       - run: npm run sync:heroes
       - name: Commit refreshed rosters
         run: |
-          if git diff --quiet -- data/heroes.json data/game-items.json; then
+          if git diff --quiet -- data/heroes.json data/game-items.json data/hok-skill-translation-cache.json; then
             echo "Roster data is already current."
             exit 0
           fi
           cp data/heroes.json /tmp/hero-versus-rosters.json
           cp data/game-items.json /tmp/hero-versus-items.json
+          cp data/hok-skill-translation-cache.json /tmp/hero-versus-hok-translations.json
           git fetch origin main
           git reset --hard origin/main
           cp /tmp/hero-versus-rosters.json data/heroes.json
           cp /tmp/hero-versus-items.json data/game-items.json
+          cp /tmp/hero-versus-hok-translations.json data/hok-skill-translation-cache.json
           if git diff --quiet -- data/heroes.json data/game-items.json; then
             echo "Roster data already matches the latest main branch."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/heroes.json data/game-items.json
+          git add data/heroes.json data/game-items.json data/hok-skill-translation-cache.json
           git commit -m "chore: refresh cross-game hero rosters"
           git push origin main
