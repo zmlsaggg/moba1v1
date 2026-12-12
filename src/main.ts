@@ -39,7 +39,7 @@ app.innerHTML = `
         <div class="arena-head"><div><span class="eyebrow">02 / THE SHOWDOWN</span><h2>THE MIDDLE LANE</h2></div><span class="arena-tag">ARENA // 01 <i></i></span></div>
         <div class="arena-wrap"><canvas id="arena" width="1000" height="560" aria-label="Pixel-art mid lane arena with two standing fighters"></canvas><div class="arena-overlay"><span>NEUTRAL TERRITORY</span><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
         <div class="versus-strip"><div class="versus-player blue"><div class="player-avatar" id="left-avatar"></div><div class="player-data"><small>BLUE SIDE · PLAYER 01</small><strong id="left-name">Select a hero</strong><span id="left-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="left-hp">—</b></div><div class="hp-track"><i id="left-hp-bar"></i></div></div></div><div class="versus-symbol">VS</div><div class="versus-player red"><div class="player-avatar" id="right-avatar"></div><div class="player-data"><small>RED SIDE · PLAYER 02</small><strong id="right-name">Select a hero</strong><span id="right-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="right-hp">—</b></div><div class="hp-track"><i id="right-hp-bar"></i></div></div></div></div>
-        <div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
+        <div class="skill-hud"><div class="skill-side blue"><small>BLUE · BOT SKILLS</small><div id="left-skills" class="skill-buttons"></div></div><div class="skill-side red"><small>RED · BOT SKILLS</small><div id="right-skills" class="skill-buttons"></div></div></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
         <div class="battle-feed"><div class="feed-title"><span class="eyebrow">COMBAT LOG</span><span id="battle-status">READY TO FIGHT</span></div><div id="battle-events" class="event-list"><span class="empty-feed">The arena is quiet. Pick your fighters.</span></div></div>
       </section>
     </section>
@@ -53,6 +53,19 @@ const grid = document.querySelector<HTMLDivElement>("#hero-grid")!;
 const canvas = document.querySelector<HTMLCanvasElement>("#arena")!;
 const ctx = canvas.getContext("2d")!;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const portraitCache = new Map<string, HTMLImageElement>();
+function getHeroPortrait(hero: Hero): HTMLImageElement | null {
+  if (!hero.image) return null;
+  let image = portraitCache.get(hero.image);
+  if (!image) {
+    image = new Image();
+    image.decoding = "async";
+    image.onload = () => drawArena();
+    image.src = hero.image;
+    portraitCache.set(hero.image, image);
+  }
+  return image.complete && image.naturalWidth > 0 ? image : null;
+}
 
 function setActiveSide(side: "left" | "right") {
   activeSide = side;
@@ -111,7 +124,7 @@ function resetDuel() {
   $("arena-clock").textContent = "00:00";
   $("battle-status").textContent = "READY TO FIGHT";
   $("start-btn").textContent = "▶ START DUEL";
-  renderEvents(); updateHealth(); drawArena();
+  renderEvents(); updateHealth(); renderSkills(); drawArena();
 }
 
 function updateHealth() {
@@ -124,9 +137,22 @@ function updateHealth() {
   $("arena-clock").textContent = ` ${String(Math.floor(duel.elapsed/60)).padStart(2,"0")}:${String(Math.floor(duel.elapsed%60)).padStart(2,"0")} `;
 }
 
+function renderSkills() {
+  if (!duel) return;
+  for (const fighter of duel.fighters) {
+    const node = $(fighter.side + "-skills");
+    const abilities = fighter.hero.abilities.filter(Boolean).slice(0, 4);
+    const labels = abilities.length ? abilities : ["Signature ability"];
+    node.innerHTML = labels.map((ability, index) => {
+      const active = fighter.action === "cast" && fighter.actionTime > .2 && index === 0;
+      const cooldown = Math.max(0, Math.min(100, (1 - fighter.abilityCooldown / 9) * 100));
+      return `<div class="skill-chip ${active ? "casting" : ""}" title="${escapeHtml(ability)}"><b>${["Q", "W", "E", "R"][index]}</b><span>${escapeHtml(ability)}</span><i style="--cooldown:${cooldown}%"></i></div>`;
+    }).join("");
+  }
+}
 function renderEvents() {
   if (!duel) return;
-  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side}"><time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><span>${escapeHtml(e.text)}</span></div>`).join("");
+  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}"><time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
 }
 
 function startDuel() {
@@ -144,7 +170,7 @@ function tick(now: number) {
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
   duel.step(dt);
-  updateHealth(); renderEvents(); drawArena();
+  updateHealth(); renderEvents(); renderSkills(); drawArena();
   if (duel.finished) {
     $("battle-status").textContent = "DUEL COMPLETE";
     $("start-btn").textContent = "↻ FIGHT AGAIN";
@@ -159,33 +185,66 @@ function polygon(points: [number,number][], fill: string, stroke?: string) {
   ctx.beginPath(); points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y)); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
 }
 function drawFighter(f: Fighter, idx: number) {
-  const x = f.x * 1000, floor = 350 + Math.sin(x/100)*3, s = 1.0;
+  const x = f.x * 1000;
+  const floor = 405 + Math.sin(x / 130) * 2;
   const blue = f.side === "left";
-  const main = blue ? "#59b9ef" : "#f07879", dark = blue ? "#1e4c78" : "#813c50", light = blue ? "#b9edff" : "#ffd0a5";
-  const bob = duel?.running ? Math.sin((duel.elapsed*8)+(idx*2))*3 : 0;
-  const y = floor + bob;
-  ctx.save(); ctx.translate(x,y);
-  ctx.fillStyle = "rgba(5,10,14,.45)"; ctx.beginPath(); ctx.ellipse(0,6,38,12,0,0,Math.PI*2); ctx.fill();
-  // Feet and legs: upright pixel adventurer, with a clear ground contact shadow.
-  ctx.fillStyle = dark; ctx.fillRect(-18,-28,13,28); ctx.fillRect(7,-28,13,28);
-  ctx.fillStyle = "#1a2028"; ctx.fillRect(-21,-4,18,8); ctx.fillRect(5,-4,19,8);
-  // Torso, shoulder armor and belt.
-  ctx.fillStyle = dark; ctx.fillRect(-25,-82,50,54);
-  ctx.fillStyle = main; ctx.fillRect(-20,-79,40,44);
-  ctx.fillStyle = light; ctx.fillRect(-24,-83,12,17); ctx.fillRect(12,-83,12,17);
-  ctx.fillStyle = "#e7d6a5"; ctx.fillRect(-14,-39,28,7);
-  // Head, hair/helmet, face.
-  ctx.fillStyle = "#dcae86"; ctx.fillRect(-16,-112,32,31);
-  ctx.fillStyle = blue ? "#d9e8ef" : "#f2c9ad"; ctx.fillRect(-12,-107,24,17);
-  ctx.fillStyle = dark; ctx.fillRect(-19,-119,38,10); ctx.fillRect(-22,-113,8,18);
-  ctx.fillStyle = "#20242b"; ctx.fillRect(blue ? 3 : -10,-101,5,4);
-  // Weapon silhouette.
-  ctx.fillStyle = "#b8c5c8"; ctx.fillRect(blue ? 23 : -34,-78,9,65);
-  ctx.fillStyle = "#e9e2c7"; ctx.fillRect(blue ? 19 : -39,-83,18,12);
-  if (f.flash > 0) { ctx.globalAlpha = Math.min(.7,f.flash*3); ctx.fillStyle = "#fff"; ctx.fillRect(-30,-125,60,130); }
+  const accent = blue ? "#69c8ff" : "#ff8589";
+  const facing = blue ? 1 : -1;
+  const actionDuration = f.action === "attack" ? .28 : f.action === "cast" ? .55 : f.action === "block" ? .42 : f.action === "hit" ? .24 : .35;
+  const progress = Math.max(0, Math.min(1, 1 - f.actionTime / actionDuration));
+  const walk = f.action === "walk" && duel?.running;
+  const bob = walk ? Math.sin((duel?.elapsed || 0) * 13 + idx) * 4 : Math.sin((duel?.elapsed || 0) * 3 + idx) * 1.8;
+  const lunge = f.action === "attack" ? facing * Math.sin(progress * Math.PI) * 24 : f.action === "cast" ? facing * Math.sin(progress * Math.PI) * 13 : 0;
+  const recoil = f.action === "hit" ? -facing * (5 + Math.sin(progress * Math.PI * 3) * 3) : 0;
+  const tilt = f.action === "attack" ? facing * .12 * Math.sin(progress * Math.PI) : f.action === "hit" ? -facing * .09 : walk ? facing * .025 * Math.sin((duel?.elapsed || 0) * 13 + idx) : 0;
+  const art = getHeroPortrait(f.hero);
+
+  ctx.save();
+  ctx.translate(x + lunge + recoil, floor + bob);
+  ctx.rotate(tilt);
+  ctx.fillStyle = "rgba(5,10,14,.48)";
+  ctx.beginPath(); ctx.ellipse(0, 5, f.action === "cast" ? 48 : 40, 12, 0, 0, Math.PI * 2); ctx.fill();
+  const aura = ctx.createRadialGradient(0, -72, 10, 0, -72, 94);
+  aura.addColorStop(0, blue ? "rgba(67,174,235,.22)" : "rgba(235,92,110,.22)");
+  aura.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = aura; ctx.beginPath(); ctx.ellipse(0, -75, 78, 94, 0, 0, Math.PI * 2); ctx.fill();
+  if (f.action === "cast") {
+    ctx.strokeStyle = accent; ctx.globalAlpha = .45 + Math.sin(progress * Math.PI) * .45; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(0, -77, 54 + progress * 12, 73 + progress * 9, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  const frameX = -59, frameY = -166, frameW = 118, frameH = 154;
+  ctx.fillStyle = "rgba(9,17,22,.92)"; ctx.fillRect(frameX - 5, frameY - 5, frameW + 10, frameH + 10);
+  ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.globalAlpha = .9; ctx.strokeRect(frameX - 5, frameY - 5, frameW + 10, frameH + 10); ctx.globalAlpha = 1;
+  ctx.save(); ctx.beginPath(); ctx.rect(frameX, frameY, frameW, frameH); ctx.clip();
+  const panel = ctx.createLinearGradient(0, frameY, 0, 0);
+  panel.addColorStop(0, blue ? "#18384b" : "#4b252d"); panel.addColorStop(1, "#10191e");
+  ctx.fillStyle = panel; ctx.fillRect(frameX, frameY, frameW, frameH);
+  if (art) {
+    const scale = Math.min((frameW - 8) / art.naturalWidth, (frameH - 8) / art.naturalHeight);
+    const drawW = art.naturalWidth * scale, drawH = art.naturalHeight * scale;
+    ctx.drawImage(art, -drawW / 2, frameY + (frameH - drawH) / 2, drawW, drawH);
+  } else {
+    ctx.fillStyle = accent; ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(0, frameY + 68, 42, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = "#f3eee1"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "900 38px Barlow Condensed, sans-serif"; ctx.fillText(f.hero.name.slice(0, 2).toUpperCase(), 0, frameY + 72);
+  }
+  if (f.flash > 0) { ctx.fillStyle = "rgba(255,255,255," + Math.min(.58, f.flash * 2.2) + ")"; ctx.fillRect(frameX, frameY, frameW, frameH); }
+  ctx.restore();
+  if (f.action === "attack") {
+    ctx.save(); ctx.translate(facing * 28, -86); ctx.strokeStyle = "#fff1bd"; ctx.lineWidth = 5; ctx.globalAlpha = Math.sin(progress * Math.PI) * .9;
+    ctx.beginPath(); ctx.arc(0, 0, 52, facing > 0 ? -.95 : Math.PI - .95, facing > 0 ? .65 : Math.PI + .65); ctx.stroke(); ctx.restore();
+  }
+  if (f.action === "block") {
+    ctx.fillStyle = "rgba(113,220,239,.16)"; ctx.strokeStyle = "#91e8f4"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(facing * 36, -145); ctx.lineTo(facing * 70, -125); ctx.lineTo(facing * 67, -54); ctx.lineTo(facing * 36, -31); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  if (f.action === "victory") {
+    ctx.strokeStyle = "#f1d28c"; ctx.lineWidth = 3; ctx.globalAlpha = .8; ctx.beginPath(); ctx.ellipse(0, -88, 72, 86, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  ctx.fillStyle = accent; ctx.font = "bold 13px DM Mono, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  const label = f.hero.name.length > 18 ? f.hero.name.slice(0, 17) + "…" : f.hero.name;
+  ctx.fillText(label, 0, -178);
   ctx.restore();
 }
-
 function drawArena() {
   const w = 1000, h = 560;
   ctx.clearRect(0,0,w,h);
