@@ -101,7 +101,7 @@ function switchView(view: typeof activeView) {
 }
 
 app.innerHTML = `
-  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">1V1</span><span>MOBA<span class="brand-accent">ARENA</span></span></a><div class="top-meta"><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">1V1</span><span>MOBA <span class="brand-accent">1V1</span></span></a><div class="top-meta"><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
   <main>
     <nav class="primary-tabs" aria-label="Main sections"><button class="primary-tab active" data-view="ranked">RANKED SOLO</button><button class="primary-tab" data-view="items">ITEM DATABASE</button><button class="primary-tab" data-view="arena">ARENA LAB</button><button class="primary-tab" data-view="heroes">HERO DATABASE</button></nav>
     <section id="tab-arena" class="tab-panel active">
