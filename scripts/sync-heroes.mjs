@@ -50,6 +50,7 @@ async function mapLimit(items, limit, mapper) {
 }
 
 const asArray = value => Array.isArray(value) ? value : [];
+const hasCjk = value => /[\u3400-\u9FFF]/u.test(String(value || ""));
 const cleanText = value => String(value ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 
 async function syncDota() {
