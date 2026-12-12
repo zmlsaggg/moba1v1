@@ -512,8 +512,9 @@ function polygon(points: [number,number][], fill: string, stroke?: string) {
   ctx.beginPath(); points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y)); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
 }
 function laneY(x:number, depth:number) {
-  const edge = 315 - 50 * (1 - Math.abs(x - .5) * 2);
-  return edge + (630 - edge) * depth;
+  const map=currentMap(),top=map.size==="compact"?338:map.size==="wide"?294:315,bottom=map.size==="compact"?610:map.size==="wide"?635:630;
+  const edge=top-50*(1-Math.abs(x-.5)*2);
+  return edge+(bottom-edge)*depth;
 }
 function hashText(value:string){let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}return hash>>>0;}
 function drawFighter(f: Fighter, idx: number) {
@@ -611,43 +612,52 @@ function drawCombatVisuals(){
  }
 }
 function drawArena() {
-  const w = 1000, h = 640;
-  ctx.imageSmoothingEnabled = false;
-  ctx.clearRect(0,0,w,h);
-  const sky = ctx.createLinearGradient(0,0,0,h); sky.addColorStop(0,"#17242b"); sky.addColorStop(.55,"#283a38"); sky.addColorStop(1,"#172329"); ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-  // Distant tree line and stone ruins.
-  for(let i=0;i<30;i++){const x=i*38;ctx.fillStyle=i%2?"#1b302c":"#203a31";ctx.fillRect(x,175+(i%4)*8,30,95);ctx.fillStyle="#2e4a3b";ctx.fillRect(x+5,158+(i%3)*7,21,30);}
-  ctx.fillStyle="#43534a";ctx.fillRect(0,248,w,22);ctx.fillStyle="#596456";ctx.fillRect(0,264,w,8);
-  // Isometric lane: wide stone plane with a visible top surface and bevelled edges.
-  polygon([[0,640],[0,315],[500,265],[1000,315],[1000,640]],"#6c7668","#a0a58a");
-  polygon([[0,640],[0,600],[500,558],[1000,600],[1000,640]],"#4c5c51");
-  polygon([[0,315],[500,265],[1000,315],[1000,350],[500,303],[0,350]],"#89917a");
-  // Stone tiles.
-  for(let row=0;row<7;row++)for(let col=0;col<13;col++){const x=col*85-20+row*7,y=340+row*43;ctx.strokeStyle="rgba(30,43,38,.22)";ctx.lineWidth=2;ctx.strokeRect(x,y,82,40);if((row+col)%3===0){ctx.fillStyle="rgba(205,197,158,.08)";ctx.fillRect(x+5,y+5,30,4);}}
-  // Lane markings and rune circle.
-  ctx.strokeStyle="rgba(210,205,163,.22)";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(500,310);ctx.lineTo(500,630);ctx.stroke();
-  ctx.strokeStyle="rgba(103,201,187,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(500,468,82,30,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(500,468,48,18,0,0,Math.PI*2);ctx.stroke();
-  // Tower ruins at the ends.
-  for(const x of [70,930]){ctx.fillStyle="#3d4945";ctx.fillRect(x-25,250,50,70);ctx.fillStyle="#8b927d";ctx.fillRect(x-34,245,68,14);ctx.fillStyle="#c1b88f";ctx.fillRect(x-11,222,22,25);ctx.fillStyle="#273631";ctx.fillRect(x-8,260,16,40);}
-  // Grass and shrubs frame the playable strip.
-  for(let i=0;i<34;i++){const x=i*31;ctx.fillStyle=i%2?"#304e39":"#3e6343";ctx.fillRect(x,303+(i%3)*7,12,9);ctx.fillRect(x+5,294+(i%4)*6,8,12);}
-  // Draw fighters and collidable scenery in back-to-front depth order.
-  const layers: { depth:number; draw:()=>void }[] = currentMap().obstacles.map(obstacle=>({
-    depth:(obstacle.d1+obstacle.d2)/2,
-    draw:()=>drawArenaObstacle(obstacle)
-  }));
-  if(duel){
-    duel.fighters.forEach((fighter,index)=>layers.push({depth:fighter.depth,draw:()=>drawFighter(fighter,index)}));
+  const w=1000,h=640,map=currentMap(),biome=map.biome;
+  ctx.imageSmoothingEnabled=true;ctx.clearRect(0,0,w,h);
+  const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,map.sky[0]);sky.addColorStop(.58,map.sky[1]);sky.addColorStop(1,map.sky[2]);ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  if(biome==="ice"){
+    for(let i=0;i<9;i++){const x=i*145-45,peak=105+(i%3)*35;polygon([[x,270],[x+70,peak],[x+145,270]],i%2?"#789bad":"#587f96");polygon([[x+70,peak],[x+96,peak+47],[x+81,peak+36],[x+70,peak+54],[x+57,peak+35],[x+43,peak+48]],"#e2f5f5");}
+    for(let i=0;i<18;i++){const x=i*61;polygon([[x,270],[x+26,172+(i%4)*13],[x+53,270]],"#214b5c");}
+  }else if(biome==="volcano"){
+    polygon([[0,278],[160,230],[285,90],[410,246],[545,278]],"#34272a");polygon([[490,278],[660,80],[815,258],[1000,278]],"#392427");
+    ctx.fillStyle="#ff8a42";ctx.beginPath();ctx.ellipse(664,126,37,9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#e65d34";ctx.fillRect(655,129,18,83);
+    for(let i=0;i<12;i++){const x=i*91+20;ctx.fillStyle=i%2?"#3e2d2b":"#4d302a";ctx.beginPath();ctx.arc(x,255+(i%3)*7,24+(i%4)*5,Math.PI,0);ctx.fill();}
+  }else if(biome==="desert"){
+    for(let i=0;i<5;i++){ctx.fillStyle=i%2?"#9c674b":"#b77a4f";ctx.beginPath();ctx.ellipse(i*260-30,260-i%2*20,210,68,0,Math.PI,Math.PI*2);ctx.fill();}
+    polygon([[110,270],[190,150],[270,270]],"#79513d");polygon([[640,270],[760,125],[880,270]],"#875b40");
+    for(const x of [70,910]){ctx.fillStyle="#38634c";ctx.fillRect(x,204,13,70);ctx.fillRect(x-14,218,14,9);ctx.fillRect(x+12,231,14,9);}
+  }else if(biome==="ocean"){
+    for(let i=0;i<15;i++){const x=i*78;ctx.strokeStyle="rgba(129,239,222,.16)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,70+i%4*32);ctx.bezierCurveTo(x+20,50,x+48,90,x+70,67);ctx.stroke();}
+    for(const x of [90,910]){ctx.fillStyle="#285e67";ctx.fillRect(x-12,145,24,128);ctx.fillStyle="#65aaa0";ctx.fillRect(x-25,140,50,12);ctx.fillRect(x-19,164,38,7);}
+    for(let i=0;i<8;i++){const x=i*140+20;ctx.fillStyle="#2b7774";ctx.beginPath();ctx.arc(x,260,32,Math.PI,0);ctx.fill();}
+  }else if(biome==="night"){
+    for(let i=0;i<24;i++){const x=i*44,width=25+(i%3)*7,height=75+(i*37%105);ctx.fillStyle=i%2?"#171f3b":"#20274a";ctx.fillRect(x,270-height,width,height);for(let y=285-height;y<260;y+=18){ctx.fillStyle=i%3?"#8b8cf0":"#4fc4ce";ctx.fillRect(x+6,y,4,6);ctx.fillRect(x+16,y,4,6);}}
+    ctx.strokeStyle="rgba(145,137,255,.55)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,240);ctx.lineTo(1000,240);ctx.stroke();
+  }else{
+    for(let i=0;i<30;i++){const x=i*38;ctx.fillStyle=i%2?"#1b302c":"#203a31";ctx.fillRect(x,175+(i%4)*8,30,95);ctx.fillStyle="#2e4a3b";ctx.fillRect(x+5,158+(i%3)*7,21,30);}
   }
-  layers.sort((a,b)=>a.depth-b.depth);
-  for(const layer of layers)layer.draw();
-  drawCombatVisuals();
-
-  // Top HUD plaque.
-  ctx.fillStyle="rgba(8,15,19,.78)";ctx.fillRect(370,18,260,42);ctx.strokeStyle="rgba(199,180,123,.5)";ctx.strokeRect(370,18,260,42);
-  ctx.fillStyle="#d9c99c";ctx.font="bold 14px monospace";ctx.textAlign="center";ctx.fillText("THE CROSSROADS",500,44);
+  const top=map.size==="compact"?338:map.size==="wide"?294:315;
+  polygon([[0,640],[0,top],[500,top-50],[1000,top],[1000,640]],map.ground,map.groundEdge);
+  polygon([[0,640],[0,600],[500,558],[1000,600],[1000,640]],map.groundEdge);
+  polygon([[0,top],[500,top-50],[1000,top],[1000,top+34],[500,top-12],[0,top+34]],"rgba(255,255,255,.16)");
+  for(let row=0;row<7;row++)for(let col=0;col<13;col++){
+    const x=col*85-20+row*7,y=340+row*43;
+    ctx.strokeStyle=biome==="ocean"?"rgba(9,43,56,.3)":"rgba(20,30,34,.2)";ctx.lineWidth=1.5;ctx.strokeRect(x,y,82,40);
+    if((row+col)%3===0){ctx.fillStyle="rgba(255,255,255,.07)";ctx.fillRect(x+5,y+5,30,4);}
+  }
+  ctx.strokeStyle=map.accent+"66";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(500,top-2);ctx.lineTo(500,630);ctx.stroke();
+  ctx.strokeStyle=map.accent+"99";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(500,468,94,34,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(500,468,55,20,0,0,Math.PI*2);ctx.stroke();
+  if(biome==="volcano"){ctx.strokeStyle="#ff7a3d";ctx.lineWidth=7;ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(30,595);ctx.bezierCurveTo(180,560,150,620,320,590);ctx.moveTo(690,590);ctx.bezierCurveTo(810,560,850,620,970,582);ctx.stroke();ctx.globalAlpha=1;}
+  if(biome==="ice"){ctx.strokeStyle="rgba(226,251,255,.65)";ctx.lineWidth=2;for(let i=0;i<12;i++){const x=i*91+20;ctx.beginPath();ctx.moveTo(x,390+i%4*39);ctx.lineTo(x+18,410+i%4*39);ctx.lineTo(x+9,424+i%4*39);ctx.stroke();}}
+  if(biome==="desert"){for(let i=0;i<18;i++){const x=i*59;ctx.fillStyle="rgba(255,231,176,.25)";ctx.beginPath();ctx.ellipse(x,330+i%4*7,28,5,0,0,Math.PI*2);ctx.fill();}}
+  if(biome==="ocean"){for(let i=0;i<22;i++){const x=i*47+12;ctx.fillStyle="rgba(139,246,225,.35)";ctx.beginPath();ctx.arc(x,330+i%5*7,2+i%3,0,Math.PI*2);ctx.fill();}}
+  if(biome==="night"){ctx.strokeStyle="rgba(153,146,255,.5)";ctx.lineWidth=2;for(let i=0;i<12;i++){ctx.beginPath();ctx.moveTo(i*90,310);ctx.lineTo(i*90+40,295);ctx.stroke();}}
+  const layers:{depth:number;draw:()=>void}[]=map.obstacles.map(obstacle=>({depth:(obstacle.d1+obstacle.d2)/2,draw:()=>drawArenaObstacle(obstacle)}));
+  if(duel)duel.fighters.forEach((fighter,index)=>layers.push({depth:fighter.depth,draw:()=>drawFighter(fighter,index)}));
+  layers.sort((a,b)=>a.depth-b.depth);for(const layer of layers)layer.draw();drawCombatVisuals();
+  ctx.fillStyle="rgba(8,15,19,.78)";ctx.fillRect(370,18,260,42);ctx.strokeStyle=map.accent+"88";ctx.strokeRect(370,18,260,42);
+  ctx.fillStyle="#f1e7d0";ctx.font="bold 14px monospace";ctx.textAlign="center";ctx.fillText(map.name.toUpperCase(),500,44);
 }
-
 function showSources() {
   $("source-list").innerHTML = data.sources.map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>${escapeHtml(s.status)}</small></div><span>${s.count} HEROES</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + (itemData.sources || []).map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>Match items and loadout data</small></div><span>${s.count} ITEMS</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + `<div class="source-row planned"><div><b>Community JSON import</b><small>Local custom roster · works now</small></div><span>READY</span><span>＋</span></div>`;
   ($("sources-dialog") as HTMLDialogElement).showModal();
