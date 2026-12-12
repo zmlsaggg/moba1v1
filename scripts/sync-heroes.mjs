@@ -16,14 +16,14 @@ async function syncDota() {
   const rows = await json(url);
   const mapped = rows.map(h => {
     const avgAttack = ((Number(h.base_attack_min)||45) + (Number(h.base_attack_max)||55)) / 2;
-    const health = Number(h.base_health) || (560 + (Number(h.base_str)||20)*20);
+    const health = (Number(h.base_health) || 120) + (Number(h.base_str) || 20) * 22;
     const attackRate = Number(h.attack_rate) || 1.7;
     return {
       id: `dota2:${h.name.replace(/^npc_dota_hero_/, "")}`, name: h.localized_name || h.name,
       game: "dota2", gameLabel: "Dota 2", title: h.localized_name || h.name,
       image: h.img ? `https://cdn.cloudflare.steamstatic.com${h.img.split("?")[0]}` : undefined,
       roles: h.roles || [], attackType: String(h.attack_type).toLowerCase() === "ranged" ? "ranged" : "melee",
-      stats: { health, attack: avgAttack, armor: Number(h.base_armor)||0, speed: Number(h.move_speed)||300, range: Number(h.attack_range)||150, attackRate },
+      stats: { health, attack: avgAttack, armor: ((Number(h.base_armor)||0) + (Number(h.base_agi)||0)/6) * 6, speed: Number(h.move_speed)||300, range: Number(h.attack_range)||150, attackRate },
       abilities: [], source: "OpenDota", sourceUrl: url
     };
   });
