@@ -417,12 +417,11 @@ async function syncSmite2() {
   const base="https://raw.githubusercontent.com/rearview-1/smite-2-calculator-and-optimizer/master/data/";
   const [godCatalog,itemCatalog,wikiHtml]=await Promise.all([
     json(base+"gods-catalog.json"),json(base+"items-catalog.json"),
-    text("https://wiki.smite2.com/w/List_of_gods").catch(()=> ""),
-    Promise.resolve(null)
+    text("https://wiki.smite2.com/w/List_of_gods").catch(()=> "")
   ]);
   const wikiMeta=new Map();
   for(const row of wikiHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)){
-    const cells=[...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(match=>match[1]);
+    const cells=[...row[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/td>/gi)].map(match=>match[1]);
     if(cells.length<4)continue;
     const name=cleanText(cells[0]);
     if(!name||name.toLowerCase()==="god")continue;
