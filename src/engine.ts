@@ -1,6 +1,6 @@
 import type { GameItem, Hero, HeroAbility } from "./types";
 
-export type CombatKind = "hit" | "ability" | "critical" | "block" | "system" | "purchase" | "gadget" | "passive" | "buff";
+export type CombatKind = "hit" | "ability" | "critical" | "block" | "system" | "purchase" | "gadget" | "passive" | "buff" | "status";
 export interface ArenaObstacle { id:string; x1:number; x2:number; d1:number; d2:number; kind:"crate"|"rock"|"pillar"; }
 export const ARENA_OBSTACLES:ArenaObstacle[]=[
   {id:"west-ruin",x1:.405,x2:.455,d1:.38,d2:.57,kind:"rock"},
@@ -96,7 +96,8 @@ export class Duel{
   else if(/stun|stunned|daze|knock.?down|knockback/.test(text))apply("stun","STUNNED",1.65);
   else if(/burn|burning|ignite|fire damage|flame/.test(text))apply("burn","BURNING",4,Math.max(3,attacker.hero.stats.attack*.07));
   else if(/poison|venom|toxin/.test(text))apply("poison","POISONED",4,Math.max(2,attacker.hero.stats.attack*.055));
-  else if(/shield|barrier|absorb|counterspell|damage block|damage reduction/.test(text))apply("shield","SHIELDED",4,Math.max(1,attacker.hero.stats.health*.12));
+  else if(/shield|barrier|absorb|counterspell/.test(text)){this.applyStatus(attacker,"shield","SHIELDED",4,Math.max(1,attacker.hero.stats.health*.12),ability.name);}
+  else if(/damage block|damage reduction/.test(text))apply("shield","SHIELDED",3,Math.max(1,attacker.hero.stats.health*.08));
   else if(/silence|mute|unable to cast/.test(text))apply("silence","SILENCED",2.2);
   else if(/root|snare|immobiliz|entangle/.test(text))apply("root","ROOTED",2);
   else if(/slow|slows|movement speed reduction|cripple/.test(text))apply("slow","SLOWED",3);
@@ -182,7 +183,7 @@ export class Duel{
    this.maybePurchase(f);this.maybeGadget(f);this.maybePowerCube(f);
    const disabled=f.statuses.some(status=>["stun","freeze","root"].includes(status.id));
    let distance=metric(f.x,f.depth,target.x,target.depth),reach=f.hero.attackType==="melee"?.115:.245;
-   if(distance>reach&&!disabled){const slow=f.statuses.some(status=>status.id==="slow")?.48:1;this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35)*slow);if(f.action==="idle")f.action="walk";}
+   if(distance>reach&&!disabled){const slow=f.statuses.some(status=>status.id==="slow") ? 0.48 : 1;this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35)*slow);if(f.action==="idle")f.action="walk";}
    else if(distance<reach*.58){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,.07,.93);}
    distance=metric(f.x,f.depth,target.x,target.depth);
    if(!disabled&&f.attackCooldown<=0&&distance<=reach+.025&&target.hp>0){
