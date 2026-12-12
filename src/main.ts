@@ -66,7 +66,6 @@ function ensureDotaRender(hero: Hero) {
   video.loop = true;
   video.playsInline = true;
   video.preload = "none";
-  video.crossOrigin = "anonymous";
   const frame = document.createElement("canvas");
   frame.width = 56; frame.height = 84;
   const frameCtx = frame.getContext("2d");
