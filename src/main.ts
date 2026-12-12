@@ -21,7 +21,7 @@ let gameFilter: GameId | "all" = "all";
 let duel: Duel | null = null;
 let lastFrame = 0;
 let animation = 0;
-let activeView: "arena" | "ranked" | "items" | "heroes" = "arena";
+let activeView: "arena" | "ranked" | "items" | "heroes" = "ranked";
 let selectedItemId = "";
 let selectedDatabaseHeroId = heroes[0]?.id || "";
 let itemQuery = "";
@@ -65,7 +65,7 @@ function switchView(view: typeof activeView) {
 app.innerHTML = `
   <header class="topbar"><a class="brand" href="#"><span class="brand-mark">HV</span><span>HERO<span class="brand-accent">VERSUS</span></span></a><div class="top-meta"><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
   <main>
-    <nav class="primary-tabs" aria-label="Main sections"><button class="primary-tab active" data-view="arena">ARENA</button><button class="primary-tab" data-view="items">ITEM DATABASE</button><button class="primary-tab" data-view="heroes">HERO DATABASE</button><button class="primary-tab" data-view="ranked">PLAY RANKED</button></nav>
+    <nav class="primary-tabs" aria-label="Main sections"><button class="primary-tab active" data-view="ranked">RANKED SOLO</button><button class="primary-tab" data-view="items">ITEM DATABASE</button><button class="primary-tab" data-view="arena">ARENA LAB</button><button class="primary-tab" data-view="heroes">HERO DATABASE</button></nav>
     <section id="tab-arena" class="tab-panel active">
     <section class="intro"><div><h1>CHOOSE.<br/><em>FIGHT. WIN.</em></h1></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span>NEUTRAL MID DUEL</span></div></section>
     <section class="draft-layout">
@@ -416,7 +416,7 @@ function renderBuilds() {
 
 function renderEvents() {
   if (!duel) return;
-  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}">${e.icon ? `<img class="event-icon" src="${escapeHtml(e.icon)}" alt="" loading="lazy"/>` : ""}<time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "purchase" ? "BUY" : e.kind === "gadget" ? "GADGET" : e.kind === "passive" ? "PASSIVE" : e.kind === "buff" ? "PICKUP" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
+  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}">${e.icon ? `<img class="event-icon" src="${escapeHtml(e.icon)}" alt="" loading="lazy"/>` : ""}<time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "purchase" ? "BUY" : e.kind === "gadget" ? "GADGET" : e.kind === "passive" ? "PASSIVE" : e.kind === "buff" ? "PICKUP" : e.kind === "status" ? "STATUS" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
 }
 
 function startDuel() {
@@ -529,6 +529,14 @@ function drawFighter(f: Fighter, idx: number) {
     p(facing>0?bodyWidth+2:-bodyWidth-4,-22+armSwing,2,12,"#8a6847");p(facing>0?bodyWidth:-bodyWidth-6,-27+armSwing,5,5,"#c8d3d5");
   }
   }
+  const statusColors:Record<string,string>={stun:"#ffe17b",freeze:"#8deaff",burn:"#ff7548",poison:"#8bd66d",shield:"#7ddcff",silence:"#c7a2ff",slow:"#b6a0e8",root:"#9cbd68",regen:"#82f0ad",vulnerable:"#ff9a9a"};
+  f.statuses.forEach((status,index)=>{
+    const color=statusColors[status.id]||"#fff",angle=t*2+index*Math.PI*.72,rx=29+index*3,ry=-64+Math.sin(t*4+index)*5;
+    ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;ctx.globalAlpha=.9;
+    ctx.beginPath();ctx.arc(Math.cos(angle)*rx,ry+Math.sin(angle)*7,5,0,Math.PI*2);ctx.fill();
+    ctx.font="bold 10px DM Mono,monospace";ctx.textAlign="center";ctx.fillText(status.label+" "+status.remaining.toFixed(1)+"s",0,-188-index*13);
+    ctx.restore();
+  });
   // Action frames: attack slash, casting particles, guard shield and hit flash.
   if(f.action==="attack"){ctx.save();ctx.translate(facing*24,-73);ctx.rotate(facing*(.3+swing*.7));ctx.strokeStyle="#fff0b6";ctx.lineWidth=5;ctx.globalAlpha=.9*swing;ctx.beginPath();ctx.arc(0,0,31,-1.2,.95);ctx.stroke();ctx.restore();}
   if(f.action==="cast"){ctx.fillStyle="#b6e8ff";ctx.globalAlpha=.75;for(let i=0;i<5;i++){const ang=t*7+i*Math.PI*2/5;ctx.fillRect(Math.cos(ang)*28,-58+Math.sin(ang)*32,4,4);}ctx.globalAlpha=1;}
@@ -552,6 +560,23 @@ function drawArenaObstacle(obstacle: typeof ARENA_OBSTACLES[number]) {
   polygon([[right-5,top],[right,top-depth],[right,frontY-depth],[right-5,frontY]],obstacle.kind==="rock"?"#313f3a":"#3f493f");
   ctx.strokeStyle="rgba(18,27,25,.55)";ctx.lineWidth=2;ctx.strokeRect(left+4,top+4,width-8,height-8);
   if(obstacle.kind==="crate"){ctx.strokeStyle="rgba(35,29,22,.55)";ctx.beginPath();ctx.moveTo(left+7,top+7);ctx.lineTo(right-7,frontY-7);ctx.moveTo(right-7,top+7);ctx.lineTo(left+7,frontY-7);ctx.stroke();}
+}
+function drawCombatVisuals(){
+ if(!duel)return;
+ for(const effect of duel.visualEffects){
+  const x=effect.x*1000,y=laneY(effect.x,effect.depth)-24,progress=1-effect.remaining/effect.duration,alpha=Math.max(0,effect.remaining/effect.duration);
+  ctx.save();ctx.globalAlpha=alpha;ctx.lineWidth=4;
+  const colors:Record<string,string>={fire:"#ff7548",ice:"#8deaff",poison:"#8bd66d",lightning:"#f5e58b",shield:"#7ddcff",arcane:"#c9a1ff",root:"#9cbd68",heal:"#82f0ad",impact:"#f6d69a"};
+  ctx.strokeStyle=colors[effect.kind]||"#fff";ctx.fillStyle=ctx.strokeStyle;
+  const radius=18+progress*34;
+  if(effect.kind==="shield"){ctx.beginPath();ctx.ellipse(x,y-42,30+progress*5,54+progress*5,0,0,Math.PI*2);ctx.stroke();}
+  else if(effect.kind==="ice"){ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.moveTo(x,y-35);ctx.lineTo(x+Math.cos(a)*radius,y-35+Math.sin(a)*radius);}ctx.stroke();}
+  else if(effect.kind==="root"){for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(x-20+i*12,y);ctx.quadraticCurveTo(x-32+i*12,y-35,x-18+i*12,y-48);ctx.stroke();}}
+  else if(effect.kind==="fire"||effect.kind==="poison"||effect.kind==="heal"){for(let i=0;i<7;i++){const a=progress*5+i*Math.PI*2/7;ctx.beginPath();ctx.arc(x+Math.cos(a)*radius*.55,y-35+Math.sin(a)*radius,3+((i%3)*1.5),0,Math.PI*2);ctx.fill();}}
+  else {ctx.beginPath();ctx.arc(x,y-42,radius,0,Math.PI*2);ctx.stroke();}
+  if(progress<.7){ctx.font="bold 11px DM Mono,monospace";ctx.textAlign="center";ctx.fillText(effect.label.slice(0,22),x,y-94-progress*12);}
+  ctx.restore();
+ }
 }
 function drawArena() {
   const w = 1000, h = 640;
@@ -584,6 +609,7 @@ function drawArena() {
   }
   layers.sort((a,b)=>a.depth-b.depth);
   for(const layer of layers)layer.draw();
+  drawCombatVisuals();
 
   // Top HUD plaque.
   ctx.fillStyle="rgba(8,15,19,.78)";ctx.fillRect(370,18,260,42);ctx.strokeStyle="rgba(199,180,123,.5)";ctx.strokeRect(370,18,260,42);
@@ -630,5 +656,5 @@ window.addEventListener("keydown", e => {
   if (e.key.toLowerCase() === "r" && !["INPUT","TEXTAREA"].includes((e.target as HTMLElement).tagName)) resetDuel();
 });
 
-renderFilters(); renderGrid(); renderSelection(); resetDuel(); drawArena(); renderItemFilters(); renderHeroDbFilters(); renderItemDatabase(); renderHeroDatabase(); renderRanked();
+renderFilters(); renderGrid(); renderSelection(); resetDuel(); drawArena(); renderItemFilters(); renderHeroDbFilters(); renderItemDatabase(); renderHeroDatabase(); renderRanked(); switchView("ranked");
 $("data-updated").textContent = "DATA UPDATED · " + new Date(data.generatedAt).toLocaleDateString();
