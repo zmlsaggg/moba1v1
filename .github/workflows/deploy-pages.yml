@@ -1,4 +1,4 @@
-name: Deploy Hero Versus to GitHub Pages
+name: Deploy MOBA 1v1 to GitHub Pages
 
 on:
   push:
