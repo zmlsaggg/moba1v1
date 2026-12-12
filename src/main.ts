@@ -211,7 +211,9 @@ function renderBuilds() {
   if (!duel) return;
   for (const fighter of duel.fighters) {
     const slots = fighter.purchasedItems.slice(-6);
-    const html = slots.map(item => `<div class="item-slot" title="${escapeHtml(item.name)}">${item.icon ? `<img src="${escapeHtml(item.icon)}" alt="" loading="lazy"/>` : `<b>${escapeHtml(item.name.slice(0, 2).toUpperCase())}</b>`}<span>${escapeHtml(item.name)}</span></div>`).join("");
+    const purchased = slots.map(item => `<div class="item-slot" title="${escapeHtml(item.name)}">${item.icon ? `<img src="${escapeHtml(item.icon)}" alt="" loading="lazy"/>` : `<b>${escapeHtml(item.name.slice(0, 2).toUpperCase())}</b>`}<span>${escapeHtml(item.name)}</span></div>`).join("");
+    const cubeBuff = fighter.powerCubes ? `<div class="item-slot buff-slot" title="+400 max HP and +10% attack per Power Cube"><b>+${fighter.powerCubes}</b><span>POWER CUBE</span></div>` : "";
+    const html = purchased + cubeBuff;
     const gadgetCount = (fighter.hero.abilityDetails || []).filter(a => a.kind === "gadget").length;
     $(fighter.side + "-build").innerHTML = html || (fighter.hero.game === "brawl-stars" && gadgetCount ? `<span class="loadout-empty">${gadgetCount} gadgets available · trigger in match</span>` : `<span class="loadout-empty">No purchases yet</span>`);
   }
@@ -219,7 +221,7 @@ function renderBuilds() {
 
 function renderEvents() {
   if (!duel) return;
-  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}">${e.icon ? `<img class="event-icon" src="${escapeHtml(e.icon)}" alt="" loading="lazy"/>` : ""}<time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "purchase" ? "BUY" : e.kind === "gadget" ? "GADGET" : e.kind === "passive" ? "PASSIVE" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
+  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}">${e.icon ? `<img class="event-icon" src="${escapeHtml(e.icon)}" alt="" loading="lazy"/>` : ""}<time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "purchase" ? "BUY" : e.kind === "gadget" ? "GADGET" : e.kind === "passive" ? "PASSIVE" : e.kind === "buff" ? "PICKUP" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
 }
 
 function startDuel() {
