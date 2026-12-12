@@ -92,23 +92,24 @@ export class Duel{
  private resolveAbilityEffects(attacker:Fighter,target:Fighter,ability:HeroAbility){
   const text=(ability.name+" "+(ability.description||"")).toLowerCase();
   const apply=(id:StatusId,label:string,duration:number,potency=1)=>this.applyStatus(target,id,label,duration,potency,ability.name);
-  if(/freeze|frozen|frost|ice|chill/.test(text))apply("freeze","FROZEN",2.4);
-  else if(/stun|stunned|daze|knock.?down|knockback/.test(text))apply("stun","STUNNED",1.65);
-  else if(/burn|burning|ignite|fire damage|flame/.test(text))apply("burn","BURNING",4,Math.max(3,attacker.hero.stats.attack*.07));
-  else if(/poison|venom|toxin/.test(text))apply("poison","POISONED",4,Math.max(2,attacker.hero.stats.attack*.055));
-  else if(/shield|barrier|absorb|counterspell/.test(text)){this.applyStatus(attacker,"shield","SHIELDED",4,Math.max(1,attacker.hero.stats.health*.12),ability.name);}
+  if(/freeze|frozen|frost|ice|chill|冰冻|冻结/.test(text))apply("freeze","FROZEN",2.4);
+  else if(/stun|stunned|daze|knock.?down|knockback|眩晕|击飞|击退/.test(text))apply("stun","STUNNED",1.65);
+  else if(/burn|burning|ignite|fire damage|flame|灼烧|燃烧/.test(text))apply("burn","BURNING",4,Math.max(3,attacker.hero.stats.attack*.07));
+  else if(/poison|venom|toxin|中毒/.test(text))apply("poison","POISONED",4,Math.max(2,attacker.hero.stats.attack*.055));
+  else if(/shield|barrier|absorb|counterspell|护盾|护甲|免伤/.test(text)){this.applyStatus(attacker,"shield","SHIELDED",4,Math.max(1,attacker.hero.stats.health*.12),ability.name);}
   else if(/damage block|damage reduction/.test(text))apply("shield","SHIELDED",3,Math.max(1,attacker.hero.stats.health*.08));
-  else if(/silence|mute|unable to cast/.test(text))apply("silence","SILENCED",2.2);
-  else if(/root|snare|immobiliz|entangle/.test(text))apply("root","ROOTED",2);
-  else if(/slow|slows|movement speed reduction|cripple/.test(text))apply("slow","SLOWED",3);
-  else if(/heal|healing|restore health|regenerat/.test(text))apply("regen","REGENERATING",3,Math.max(3,attacker.hero.stats.health*.035));
+  else if(/silence|mute|unable to cast|沉默/.test(text))apply("silence","SILENCED",2.2);
+  else if(/root|snare|immobiliz|entangle|定身|禁锢/.test(text))apply("root","ROOTED",2);
+  else if(/slow|slows|movement speed reduction|cripple|减速/.test(text))apply("slow","SLOWED",3);
+  else if(/heal|healing|restore health|regenerat|治疗|回复生命|回血/.test(text))apply("regen","REGENERATING",3,Math.max(3,attacker.hero.stats.health*.035));
   else if(/armor reduction|expose|vulnerab|amplif.*damage/.test(text))apply("vulnerable","VULNERABLE",3);
   else this.addVisual(target,/projectile|missile|arrow|bolt/.test(text)?"impact":"arcane",ability.name);
   if(/dash|blink|teleport|leap|charge/.test(text)){attacker.x=clamp(attacker.x+(attacker.side==="left"?.055:-.055),.07,.93);this.addVisual(attacker,"lightning","DASH");}
  }
  private damage(attacker:Fighter,target:Fighter,base:number,kind:"hit"|"ability"){
   const raw=base*(1+attacker.powerCubes*.1)*(.88+Math.random()*.24),critical=kind==="hit"&&Math.random()<.14;
-  const amount=Math.max(1,raw*(critical?1.75:1)*100/(100+Math.max(0,target.hero.stats.armor)*.8));
+  const vulnerability=target.statuses.some(status=>status.id==="vulnerable")?1.3:1;
+  const amount=Math.max(1,raw*(critical?1.75:1)*vulnerability*100/(100+Math.max(0,target.hero.stats.armor)*.8));
   if(target.blockCooldown<=0&&Math.random()<.19){
    const blocked=Math.round(amount*.72),dealt=amount-blocked;target.lastBlocked=blocked;target.popupText="BLOCK";target.popupTime=.82;target.popupKind="block";
    target.blockCooldown=2.2;target.action="block";target.actionTime=.42;target.hp=Math.max(0,target.hp-dealt);
@@ -141,12 +142,12 @@ export class Duel{
   f.purchasedItems.push(item);f.lastPurchaseAt=this.elapsed;f.purchaseCount++;
   this.log(f.hero.name+" purchased "+item.name,f.side,"purchase",item.cost,item.icon,item.id);
  }
- private maybeGadget(f:Fighter){
+ private maybeGadget(f:Fighter,target:Fighter){
   if(f.hero.game!=="brawl-stars"||f.gadgetCount>=2||this.elapsed<15||this.elapsed-f.lastGadgetAt<20)return;
   const gadget=(f.hero.abilityDetails||[]).filter(a=>a.kind==="gadget");
   if(!gadget.length)return;
   const selected=gadget[f.gadgetCount%gadget.length];f.gadgetCount++;f.abilityIndex=f.gadgetCount;f.lastGadgetAt=this.elapsed;
-  f.action="cast";f.actionTime=.42;f.popupText=selected.name.toUpperCase().slice(0,16);f.popupTime=.85;f.popupKind="ability";
+  this.resolveAbilityEffects(f,target,selected);f.action="cast";f.actionTime=.42;f.popupText=selected.name.toUpperCase().slice(0,16);f.popupTime=.85;f.popupKind="ability";
   this.log(f.hero.name+" activates gadget: "+selected.name,f.side,"gadget",undefined,selected.icon);
  }
  private maybePowerCube(f:Fighter){
@@ -180,10 +181,11 @@ export class Duel{
    f.statuses=f.statuses.filter(status=>status.remaining>0&&status.potency>0);
    this.visualEffects=this.visualEffects.map(effect=>({...effect,remaining:effect.remaining-dt})).filter(effect=>effect.remaining>0);f.recoil=Math.max(0,f.recoil-dt*.12);f.popupTime=Math.max(0,f.popupTime-dt);f.actionTime=Math.max(0,f.actionTime-dt);
    if(f.actionTime===0&&["attack","cast","block","hit"].includes(f.action))f.action="idle";
-   this.maybePurchase(f);this.maybeGadget(f);this.maybePowerCube(f);
-   const disabled=f.statuses.some(status=>["stun","freeze","root"].includes(status.id));
+   this.maybePurchase(f);this.maybeGadget(f,target);this.maybePowerCube(f);
+   const disabled=f.statuses.some(status=>["stun","freeze"].includes(status.id));
+   const movementDisabled=disabled||f.statuses.some(status=>status.id==="root");
    let distance=metric(f.x,f.depth,target.x,target.depth),reach=f.hero.attackType==="melee"?.115:.245;
-   if(distance>reach&&!disabled){const slow=f.statuses.some(status=>status.id==="slow") ? 0.48 : 1;this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35)*slow);if(f.action==="idle")f.action="walk";}
+   if(distance>reach&&!movementDisabled){const slow=f.statuses.some(status=>status.id==="slow") ? 0.48 : 1;this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35)*slow);if(f.action==="idle")f.action="walk";}
    else if(distance<reach*.58){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,.07,.93);}
    distance=metric(f.x,f.depth,target.x,target.depth);
    if(!disabled&&f.attackCooldown<=0&&distance<=reach+.025&&target.hp>0){
