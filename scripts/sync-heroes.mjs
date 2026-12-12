@@ -149,7 +149,7 @@ async function syncMlbb() {
   const items=itemRows.map(item=>({
     id:"mlbb:"+(item.slug||item.id||item.name),game:"mlbb",name:item.name,kind:"item",category:item.category||"Equipment",
     cost:Number(item.price?.gold ?? item.price ?? item.cost ?? item.total_price)||0,
-    icon:item.icon||item.iconUrl||item.image||item.imageUrl||undefined,
+    icon:(item.icon||item.iconUrl||item.image||item.imageUrl)?((item.icon||item.iconUrl||item.image||item.imageUrl).startsWith("http")?(item.icon||item.iconUrl||item.image||item.imageUrl):base+(item.icon||item.iconUrl||item.image||item.imageUrl)):undefined,
     description:cleanText([item.summary,item.bonus,item.passive,item.active].filter(Boolean).join(" · ")),
     tags:[item.category].filter(Boolean),source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
   })).filter(item=>item.name);
@@ -225,7 +225,21 @@ async function syncHonorOfKings() {
   // Tencent hero detail pages are GBK encoded; text() now decodes their declared charset.
   const details=await mapLimit(rows,5,async h=>{
     const pageUrl="https://pvp.qq.com/web201605/herodetail/"+h.id_name+".shtml";
-    try{return {hero:h,skills:extractTencentSkills(await text(pageUrl))};}catch(error){console.warn("HoK hero detail unavailable:",h.id_name,error?.message||error);return {hero:h,skills:[]};}
+    let skills=[];
+    try{skills=extractTencentSkills(await text(pageUrl));}catch(error){console.warn("HoK official page parse failed:",h.id_name,error?.message||error);}
+    // Fallback mirror exposes a structured skill array scraped from the official Tencent page.
+    if(!skills.length){
+      try{
+        const mirror=await json("https://qing762.is-a.dev/api/wangzhe/heroes/"+encodeURIComponent(h.cname||""));
+        const detail=mirror.data||mirror;
+        skills=asArray(detail.skill||detail.skills).map((skill,index)=>({
+          id:"hok-skill-"+index,name:skill.skillName||skill.name||"",nativeName:skill.skillName||skill.name||"",
+          description:cleanText(skill.skillDesc||skill.description||""),cooldown:Number(skill.cooldown?.[0]||skill.cooldown)||undefined,
+          icon:skill.skillImg||skill.icon||undefined,kind:index===0?"passive":"active",source:"Tencent official page via qing762 mirror"
+        })).filter(skill=>skill.name);
+      }catch(error){console.warn("HoK JSON mirror unavailable:",h.cname,error?.message||error);}
+    }
+    return {hero:h,skills};
   });
   const itemUrl="https://pvp.qq.com/web201605/js/item.json";
   let itemRows=[];
@@ -266,7 +280,7 @@ async function syncHonorOfKings() {
   }).filter(item=>item.nativeName);
   if(!items.length) throw new Error("HoK item catalog returned no items; preserving previous item snapshot.");
   gameItems.push(...items);
-  sources.push({id:"hok-tencent",label:"Tencent official hero list + hero detail pages",status:"live · English names, original names and parsed skills",count:mapped.length,url});
+  sources.push({id:"hok-tencent",label:"Tencent official hero list + hero detail pages",status:"live · Tencent hero pages + structured community JSON fallback; native names preserved",count:mapped.length,url});
   itemSources.push({game:"hok",label:"Tencent official item catalog",count:items.length,url:itemUrl});
   console.log("Honor of Kings: "+mapped.length+" heroes, "+items.length+" items, "+mapped.reduce((n,h)=>n+h.abilityDetails.length,0)+" parsed skills");
 }
