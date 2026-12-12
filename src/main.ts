@@ -21,17 +21,53 @@ let gameFilter: GameId | "all" = "all";
 let duel: Duel | null = null;
 let lastFrame = 0;
 let animation = 0;
+let activeView: "arena" | "ranked" | "items" | "heroes" = "arena";
+let selectedItemId = "";
+let selectedDatabaseHeroId = heroes[0]?.id || "";
+let itemQuery = "";
+let itemGameFilter: GameId | "all" = "all";
+let databaseHeroQuery = "";
+let databaseHeroFilter: GameId | "all" = "all";
+let rankedQueue: "cross" | "discipline" = "cross";
+let rankedDiscipline: GameId = "dota2";
+let rankedChosenHeroId = "";
+let rankedOpponentId = "";
+let rankedSession: { queueKey:string; opponentRating:number; settled:boolean } | null = null;
+const rankStorageKey = "hero-versus-ranked-v1";
+interface RankedProfile { ratings: Record<string,number>; wins: Record<string,number>; losses: Record<string,number>; played: Record<string,number> }
+let rankProfile: RankedProfile = loadRankProfile();
+function loadRankProfile(): RankedProfile {
+  const empty: RankedProfile = { ratings:{}, wins:{}, losses:{}, played:{} };
+  try { const parsed = JSON.parse(localStorage.getItem(rankStorageKey)||"null"); return parsed ? { ratings:parsed.ratings||{},wins:parsed.wins||{},losses:parsed.losses||{},played:parsed.played||{} } : empty; } catch { return empty; }
+}
+function saveRankProfile() { try { localStorage.setItem(rankStorageKey,JSON.stringify(rankProfile)); } catch { /* browser storage may be disabled */ } }
+function queueKey() { return rankedQueue === "cross" ? "cross" : "discipline:"+rankedDiscipline; }
+function queueLabel(key:string) { return key === "cross" ? "Cross-Universe" : games.find(g=>g.id===key.replace("discipline:",""))?.label || "Discipline"; }
+function rankTier(rating:number) { return rating>=1800?"MASTER":rating>=1600?"DIAMOND":rating>=1400?"PLATINUM":rating>=1200?"GOLD":rating>=1000?"SILVER":"BRONZE"; }
+function queueRating(key=queueKey()) { return rankProfile.ratings[key] ?? 1000; }
+function pickRandom<T>(pool:T[]):T | undefined { return pool.length ? pool[Math.floor(Math.random()*pool.length)] : undefined; }
 
 const getHero = (id: string) => heroes.find(h => h.id === id) || heroes[0];
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]!));
 const gameClass = (game: string) => game.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const numberFormat = (value:number) => new Intl.NumberFormat("en-US").format(Math.round(value));
+function switchView(view: typeof activeView) {
+  activeView=view;
+  document.querySelectorAll<HTMLElement>(".tab-panel").forEach(panel=>panel.classList.toggle("active",panel.id==="tab-"+view));
+  document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+  if(view==="arena") { renderSelection(); }
+  if(view==="ranked") { renderRanked(); }
+  if(view==="items") { renderItemDatabase(); }
+  if(view==="heroes") { renderHeroDatabase(); }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 
 app.innerHTML = `
-  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">HV</span><span>HERO<span class="brand-accent">VERSUS</span><small>CROSS-UNIVERSE DUEL SIMULATOR</small></span></a><div class="top-meta"><span class="live-dot"></span> LIVE ROSTER<button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">HV</span><span>HERO<span class="brand-accent">VERSUS</span></span></a><div class="top-meta"><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
   <main>
     <section class="intro"><div><div class="eyebrow">CROSS-UNIVERSE FIGHTING LEAGUE</div><h1>CHOOSE.<br/><em>FIGHT. WIN.</em></h1><p>Two champions. One arena. One winner.</p></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span>NEUTRAL MID DUEL</span></div></section>
     <section class="draft-layout">
-      <aside class="picker-panel"><div class="section-head"><div><span class="eyebrow">01 / THE DRAFT</span><h2>CHOOSE YOUR FIGHTERS</h2></div><span class="count-pill" id="visible-count">0 HEROES</span></div>
+      <aside class="picker-panel"><div class="section-head"><div><h2>CHOOSE YOUR FIGHTERS</h2></div><span class="count-pill" id="visible-count">0 HEROES</span></div>
         <div class="side-tabs"><button class="side-tab active" data-side="left">BLUE SIDE <span>01</span></button><button class="side-tab" data-side="right">RED SIDE <span>02</span></button></div>
         <div class="search-wrap"><span>⌕</span><input id="hero-search" placeholder="Search heroes, roles, universe..." autocomplete="off"/><kbd>/</kbd></div>
         <div class="game-filters" id="game-filters"></div>
@@ -39,15 +75,41 @@ app.innerHTML = `
         <div class="import-row"><label for="hero-import">＋ IMPORT HERO JSON</label><input id="hero-import" type="file" accept=".json,application/json" hidden/><span>Bring in another universe</span></div>
       </aside>
       <section class="arena-panel">
-        <div class="arena-head"><div><span class="eyebrow">02 / THE SHOWDOWN</span><h2>THE MIDDLE LANE</h2></div><span class="arena-tag">ARENA // 01 <i></i></span></div>
-        <div class="arena-wrap"><canvas id="arena" width="1000" height="640" aria-label="Pixel-art mid lane arena with two standing fighters"></canvas><div class="arena-overlay"><span>NEUTRAL TERRITORY</span><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
+        <div class="arena-head"><div><h2>THE MIDDLE LANE</h2></div></div>
+        <div class="arena-wrap"><canvas id="arena" width="1000" height="640" aria-label="Pixel-art mid lane arena with two standing fighters"></canvas><div class="arena-overlay"><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
         <div class="versus-strip"><div class="versus-player blue"><div class="player-avatar" id="left-avatar"></div><div class="player-data"><small>BLUE SIDE · PLAYER 01</small><strong id="left-name">Select a hero</strong><span id="left-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="left-hp">—</b></div><div class="hp-track"><i id="left-hp-bar"></i></div></div></div><div class="versus-symbol">VS</div><div class="versus-player red"><div class="player-avatar" id="right-avatar"></div><div class="player-data"><small>RED SIDE · PLAYER 02</small><strong id="right-name">Select a hero</strong><span id="right-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="right-hp">—</b></div><div class="hp-track"><i id="right-hp-bar"></i></div></div></div></div>
         <div class="skill-hud"><div class="skill-side blue"><small>BLUE · REAL ABILITIES</small><div id="left-skills" class="skill-buttons"></div><div id="left-passives" class="passive-list"></div></div><div class="skill-side red"><small>RED · REAL ABILITIES</small><div id="right-skills" class="skill-buttons"></div><div id="right-passives" class="passive-list"></div></div></div><div class="loadout-hud"><div class="loadout-side blue"><small>BLUE · MATCH INVENTORY</small><div id="left-build" class="loadout-slots"></div></div><div class="loadout-side red"><small>RED · MATCH INVENTORY</small><div id="right-build" class="loadout-slots"></div></div></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
         <div class="battle-feed"><div class="feed-title"><span class="eyebrow">COMBAT LOG</span><span id="battle-status">READY TO FIGHT</span></div><div id="battle-events" class="event-list"><span class="empty-feed">The arena is quiet. Pick your fighters.</span></div></div>
       </section>
     </section>
-    <section class="stat-section"><div class="section-head"><div><span class="eyebrow">03 / MATCHUP INTEL</span><h2>THE NUMBERS</h2></div><span class="muted">CROSS-GAME COMBAT PROFILE</span></div><div class="compare-grid" id="compare-grid"></div></section>
-    <footer><span>HERO VERSUS <b>© 2026</b></span><span>FAN-MADE CROSSOVER EXPERIMENT · NOT AFFILIATED WITH GAME PUBLISHERS</span><span id="data-updated">DATA SNAPSHOT</span></footer>
+    <section class="stat-section"><div class="section-head"><div><h2>THE NUMBERS</h2></div><span class="muted">CROSS-GAME COMBAT PROFILE</span></div><div class="compare-grid" id="compare-grid"></div></section>
+    </section>
+    <section id="tab-ranked" class="tab-panel">
+      <div class="page-heading"><div><span class="eyebrow">COMPETITIVE 1V1</span><h1>RANKED <em>ARENA</em></h1><p>Pick one hero. Your opponent is selected immediately.</p></div><div class="rank-device">LOCAL PROFILE · THIS BROWSER</div></div>
+      <div class="ranked-layout">
+        <section class="ranked-main">
+          <div class="queue-switch"><button id="queue-cross" class="queue-card active"><span>01</span><b>CROSS-UNIVERSE</b><small>Any hero · any universe</small><i>Separate cross-universe ladder</i></button><button id="queue-discipline" class="queue-card"><span>02</span><b>DISCIPLINE LADDER</b><small>One game universe only</small><i>Independent rating per game</i></button></div>
+          <div class="discipline-row" id="discipline-row"><label for="ranked-discipline">DISCIPLINE</label><select id="ranked-discipline"><option value="dota2">Dota 2</option><option value="lol">League of Legends</option><option value="mlbb">Mobile Legends: Bang Bang</option><option value="hok">Honor of Kings</option><option value="brawl-stars">Brawl Stars</option></select></div>
+          <div class="rank-hero-pick"><div class="section-head"><div><span class="eyebrow">YOUR PICK</span><h2>CHOOSE YOUR HERO</h2></div><span class="count-pill" id="ranked-hero-count">— HEROES</span></div>
+            <div class="search-wrap"><span>⌕</span><input id="ranked-search" placeholder="Search heroes..." autocomplete="off"/></div><div class="ranked-hero-grid" id="ranked-hero-grid"></div>
+          </div>
+          <div id="ranked-match-preview" class="ranked-match-preview"><span>OPPONENT PICK</span><b>Choose your hero to reveal the opponent.</b></div>
+          <button id="ranked-fight" class="btn-start ranked-fight" disabled>▶ START RANKED MATCH</button>
+        </section>
+        <aside class="ranked-sidebar"><div id="ranked-current" class="rank-current"></div><div class="rank-boards" id="rank-boards"></div><p class="rank-note">Rating is saved in this browser for this prototype. Cross-universe and each discipline have separate ladders. Online accounts and a global leaderboard require a shared backend and are not represented as active here.</p></aside>
+      </div>
+    </section>
+    <section id="tab-items" class="tab-panel">
+      <div class="page-heading"><div><span class="eyebrow">EQUIPMENT ARCHIVE</span><h1>ITEM <em>DATABASE</em></h1><p>Browse equipment, gadgets and upgrades from every supported universe.</p></div><strong class="database-count" id="item-total">— ITEMS</strong></div>
+      <div class="database-toolbar"><div class="search-wrap"><span>⌕</span><input id="item-search" placeholder="Search items, effects, stats..." autocomplete="off"/></div><div class="database-filters" id="item-filters"></div></div>
+      <div class="database-layout"><div id="item-grid" class="database-grid"></div><aside id="item-detail" class="database-detail"><div class="detail-empty">Select an item to inspect its stats.</div></aside></div>
+    </section>
+    <section id="tab-heroes" class="tab-panel">
+      <div class="page-heading"><div><span class="eyebrow">CHARACTER ARCHIVE</span><h1>HERO <em>DATABASE</em></h1><p>Stories, combat profiles and abilities across all universes.</p></div><strong class="database-count" id="database-hero-total">— HEROES</strong></div>
+      <div class="database-toolbar"><div class="search-wrap"><span>⌕</span><input id="database-hero-search" placeholder="Search heroes, lore, roles..." autocomplete="off"/></div><div class="database-filters" id="hero-db-filters"></div></div>
+      <div class="database-layout"><div id="hero-db-grid" class="database-grid hero-database-grid"></div><aside id="hero-db-detail" class="database-detail"><div class="detail-empty">Select a hero to read their story and choose them.</div></aside></div>
+    </section>
+    <footer><span>HERO VERSUS <b>© 2026</b></span><span id="data-updated">DATA SNAPSHOT</span></footer>
   </main>
   <dialog id="sources-dialog"><div class="dialog-head"><div><span class="eyebrow">ROSTER PIPELINE</span><h2>DATA SOURCES</h2></div><button id="dialog-close">✕</button></div><div id="source-list"></div><p class="dialog-note">Rosters and portraits sync from the listed public sources. Character artwork and trademarks belong to their respective publishers.</p><a class="source-link" href="https://github.com/zmlsaggg/mobaherocomp" target="_blank" rel="noreferrer">VIEW SOURCE CODE ↗</a></dialog>
 `;
