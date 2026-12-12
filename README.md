@@ -13,9 +13,11 @@ Pick two characters from different MOBA universes and let them fight on a shared
 - The arena uses real character artwork instead of the generic pixel-person fallback: Dota 2 uses Valve looping hero-render WEBM; League uses Riot Data Dragon loading artwork; MLBB uses MLBBDex skin illustrations/artwork; Honor of Kings uses Tencent hero skin artwork; Brawl Stars uses Brawlify's documented full-body model PNGs. Images keep their source proportions and receive lightweight movement/attack/cast/hit/guard effects in the arena. If a render URL fails, the picker portrait is used as a fallback.
 - 2D lane navigation with shared obstacle/collision geometry, so bots route around rocks, crates, and pillars instead of walking through them.
 - Start, pause, reset, health bars, verified hero skill names/icons/cooldowns, passives, item purchase events, Brawl Stars gadget activations, inventory slots, typed combat feed and winner detection.
+- Ability-description-driven combat statuses (stun, freeze, burn, poison, shield, silence, slow, root, regeneration and vulnerability) with duration, stacking, damage/healing ticks, gameplay restrictions and visible on-character indicators.
+- Source-backed hero art is loaded only for the two selected fighters; a service worker caches successfully loaded image assets for repeat visits. Large Dota render videos remain selected-only and are not precached.
 - Searchable item archive with icon, description, item effects/stat lines and source attribution.
 - Hero encyclopedia with artwork, lore/bio, stats and verified abilities; heroes can be picked from the encyclopedia.
-- Separate ELO-like ratings and records for the Cross-Universe queue and each discipline queue. The prototype stores ratings in this browser; it is not an online/global leaderboard.
+- Separate ELO-like ratings and records for the Cross-Universe queue and each discipline queue. The prototype stores ratings in this browser; it is not an online/global leaderboard. Ranked Solo is the default landing page; Arena Lab is the third navigation tab.
 - Cross-game stat comparison using a shared prototype combat model.
 - Import additional heroes through a JSON file (`{ "heroes": [...] }` or a single hero object).
 - Scheduled roster refresh through GitHub Actions.
@@ -67,4 +69,4 @@ npm run build
 
 ## Important
 
-This is an experimental fan-made simulator, not an official balance comparison. Purchase/gadget notifications are simulated match presentation events, not live game telemetry or real purchases. Game stats differ in meaning and scale; the current conversion and combat logic are deliberately simple MVP rules, not a claim that one game's heroes are objectively stronger. Publisher artwork, names, and trademarks remain the property of their respective owners. Hero Versus is not affiliated with Riot Games, Valve, Supercell, Moonton, or Tencent.
+This is an experimental fan-made simulator, not an official balance comparison. Purchase/gadget notifications are simulated match presentation events, not live game telemetry or real purchases. Game stats differ in meaning and scale; the current conversion and combat logic are deliberately simple MVP rules, not a claim that one game's heroes are objectively stronger. Publisher artwork, names, and trademarks remain the property of their respective owners. MOBA 1v1 is not affiliated with Riot Games, Valve, Supercell, Moonton, or Tencent.
