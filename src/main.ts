@@ -119,6 +119,32 @@ const canvas = document.querySelector<HTMLCanvasElement>("#arena")!;
 const ctx = canvas.getContext("2d")!;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const dotaRenderCache = new Map<string, { video: HTMLVideoElement; frame: HTMLCanvasElement; frameCtx: CanvasRenderingContext2D; failed: boolean }>();
+const battleArtCache = new Map<string, { image: HTMLImageElement; failed: boolean }>();
+function ensureBattleArt(hero:Hero) {
+  if (hero.game==="dota2" && hero.battleVideo) { ensureDotaRender(hero); return; }
+  if (!hero.battleImage) return;
+  if (battleArtCache.has(hero.id)) return;
+  const image=new Image();
+  const state={image,failed:false};
+  battleArtCache.set(hero.id,state);
+  image.onload=()=>drawArena();
+  image.onerror=()=>{
+    if(hero.image && hero.image!==hero.battleImage){image.onerror=()=>{state.failed=true;drawArena();};image.src=hero.image;}
+    else {state.failed=true;drawArena();}
+  };
+  image.src=hero.battleImage;
+}
+function syncSelectedBattleArts(selected:Hero[]) {
+  const keep=new Set(selected.map(hero=>hero.id));
+  for(const [id,state] of battleArtCache){if(!keep.has(id)){state.image.src="";battleArtCache.delete(id);}}
+  for(const [id,state] of dotaRenderCache){if(!keep.has(id)){state.video.pause();state.video.removeAttribute("src");state.video.load();dotaRenderCache.delete(id);}}
+  for(const hero of selected) ensureBattleArt(hero);
+}
+function getBattleArt(hero:Hero):HTMLImageElement|null {
+  const state=battleArtCache.get(hero.id);
+  return state&&!state.failed&&state.image.complete&&state.image.naturalWidth>0?state.image:null;
+}
+
 let arenaIdleAnimation = 0;
 function ensureDotaRender(hero: Hero) {
   if (hero.game !== "dota2" || !hero.battleVideo) return;
@@ -143,14 +169,7 @@ function ensureDotaRender(hero: Hero) {
   video.preload = "auto";
   video.load();
 }
-function syncSelectedDotaRenders(selected: Hero[]) {
-  const keep = new Set(selected.filter(h => h.game === "dota2" && h.battleVideo).map(h => h.id));
-  for (const [id, state] of dotaRenderCache) {
-    if (!keep.has(id)) { state.video.pause(); state.video.removeAttribute("src"); state.video.load(); dotaRenderCache.delete(id); }
-  }
-  for (const hero of selected) ensureDotaRender(hero);
-  if (!keep.size) stopArenaIdleAnimation();
-}
+
 function drawDotaPixelFrame(hero: Hero): HTMLCanvasElement | null {
   const state = dotaRenderCache.get(hero.id);
   if (!state || state.failed || state.video.readyState < 2 || !state.video.videoWidth || !state.video.videoHeight) return null;
@@ -208,7 +227,7 @@ function renderGrid() {
 
 function renderSelection() {
   const a = getHero(leftId), b = getHero(rightId);
-  syncSelectedDotaRenders([a,b].filter(Boolean));
+  syncSelectedBattleArts([a,b].filter(Boolean));
   for (const [side, h] of [["left",a],["right",b]] as const) {
     const avatar = $(side + "-avatar");
     avatar.innerHTML = h?.image ? `<img src="${escapeHtml(h.image)}" alt="" onerror="this.remove()"/>` : `<span class="avatar-fallback">${escapeHtml((h?.name||"?").slice(0,2).toUpperCase())}</span>`;
@@ -340,9 +359,23 @@ function drawFighter(f: Fighter, idx: number) {
   ctx.fillStyle="rgba(5,9,12,.52)";ctx.beginPath();ctx.ellipse(0,5,isTank?39:31,9,0,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle=blue?"rgba(96,190,239,.65)":"rgba(236,120,128,.65)";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,7,33,8,0,0,Math.PI*2);ctx.stroke();
   const dotaFrame = f.hero.game === "dota2" ? drawDotaPixelFrame(f.hero) : null;
+  const battleArt = dotaFrame ? null : getBattleArt(f.hero);
   if (dotaFrame) {
     // The Valve looping hero render is reduced to a 56×84 pixel buffer and enlarged without smoothing.
     ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(dotaFrame, -54, -160, 108, 160); ctx.restore();
+  } else if (battleArt) {
+    const ratio=battleArt.naturalWidth/Math.max(1,battleArt.naturalHeight);
+    const maxHeight=game==="brawl-stars"?188:184, maxWidth=game==="mlbb"?148:142;
+    let drawHeight=maxHeight,drawWidth=drawHeight*ratio;
+    if(drawWidth>maxWidth){drawWidth=maxWidth;drawHeight=drawWidth/Math.max(.1,ratio);}
+    ctx.save();
+    ctx.translate(facing*swing*5,-swing*2);
+    ctx.rotate(f.action==="attack"?facing*swing*.035:walk?Math.sin(walkPhase)*.012:0);
+    ctx.scale(facing,1);
+    ctx.imageSmoothingEnabled=true;
+    ctx.globalAlpha=f.flash>0?.78:1;
+    ctx.drawImage(battleArt,-drawWidth/2,-drawHeight-2,drawWidth,drawHeight);
+    ctx.restore();
   } else {
   const legSwing=walk?Math.round(Math.sin(walkPhase)*2):0;
   const bodyWidth=isTank?8:isAssassin?5:6,torsoX=-Math.floor(bodyWidth/2);
