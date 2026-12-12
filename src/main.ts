@@ -78,7 +78,7 @@ function renderFilters() {
 }
 
 function renderGrid() {
-  const filtered = heroes.filter(h => (gameFilter === "all" || h.game === gameFilter) && (h.name + " " + h.title + " " + h.roles.join(" ") + " " + h.gameLabel).toLowerCase().includes(query.toLowerCase()));
+  const filtered = heroes.filter(h => (gameFilter === "all" || h.game === gameFilter) && (h.name + " " + (h.nativeName || "") + " " + h.title + " " + h.roles.join(" ") + " " + h.gameLabel).toLowerCase().includes(query.toLowerCase()));
   $("visible-count").textContent = `${filtered.length} HEROES`;
   grid.innerHTML = filtered.map(h => {
     const chosen = h.id === leftId ? "chosen-left" : h.id === rightId ? "chosen-right" : "";
