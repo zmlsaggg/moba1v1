@@ -442,13 +442,13 @@ async function syncSmite2() {
   const smiteRanged=new Set("agni anhur anubis aphrodite apollo artemis artio baronsamedi cernunnos charon chiron chronos cupid danzaburou discordia eset houyi ishtar izanami janus jingwei kukulkan merlin morganlefay neith nuwa nut poseidon bari ra rama scylla sol ullr vulcan xbalanque yemoja zeus".split(" "));
   const godRows=Object.values(godCatalog||{});
   const godPageData=await mapLimit(godRows,8,async god=>{
-    const slug=String(god.god||"").toLowerCase().replace(/_/g,"-").replace(/\\s+/g,"-");
+    const slug=String(god.god||"").toLowerCase().replace(/_/g,"-").replace(/\s+/g,"-");
     const html=await text("https://smite2randomizer.com/gods/"+slug).catch(()=> "");
     let image="";
-    for(const tag of html.matchAll(/<img\\b[^>]*>/gi)){
-      const attrs=tag[0],alt=attrs.match(/\\balt=["']([^"']+)["']/i)?.[1]||"";
+    for(const tag of html.matchAll(/<img\b[^>]*>/gi)){
+      const attrs=tag[0],alt=attrs.match(/\balt=["']([^"']+)["']/i)?.[1]||"";
       if(alt.toLowerCase().includes(String(god.god||"").replace(/_/g," ").toLowerCase())){
-        image=attrs.match(/\\bsrc=["']([^"']+)["']/i)?.[1]||"";if(image)break;
+        image=attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1]||"";if(image)break;
       }
     }
     if(!image)image=html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1]||"";
