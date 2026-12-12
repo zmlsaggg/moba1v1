@@ -101,7 +101,7 @@ export class Duel{
   else if(/silence|mute|unable to cast|沉默/.test(text))apply("silence","SILENCED",2.2);
   else if(/root|snare|immobiliz|entangle|定身|禁锢/.test(text))apply("root","ROOTED",2);
   else if(/slow|slows|movement speed reduction|cripple|减速/.test(text))apply("slow","SLOWED",3);
-  else if(/heal|healing|restore health|regenerat|治疗|回复生命|回血/.test(text))apply("regen","REGENERATING",3,Math.max(3,attacker.hero.stats.health*.035));
+  else if(/heal|healing|restore health|regenerat|治疗|回复生命|回血/.test(text))this.applyStatus(attacker,"regen","REGENERATING",3,Math.max(3,attacker.hero.stats.health*.035),ability.name);
   else if(/armor reduction|expose|vulnerab|amplif.*damage/.test(text))apply("vulnerable","VULNERABLE",3);
   else this.addVisual(target,/projectile|missile|arrow|bolt/.test(text)?"impact":"arcane",ability.name);
   if(/dash|blink|teleport|leap|charge/.test(text)){attacker.x=clamp(attacker.x+(attacker.side==="left"?.055:-.055),.07,.93);this.addVisual(attacker,"lightning","DASH");}
@@ -186,7 +186,7 @@ export class Duel{
    const movementDisabled=disabled||f.statuses.some(status=>status.id==="root");
    let distance=metric(f.x,f.depth,target.x,target.depth),reach=f.hero.attackType==="melee"?.115:.245;
    if(distance>reach&&!movementDisabled){const slow=f.statuses.some(status=>status.id==="slow") ? 0.48 : 1;this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35)*slow);if(f.action==="idle")f.action="walk";}
-   else if(distance<reach*.58){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,.07,.93);}
+   else if(distance<reach*.58&&!movementDisabled){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,.07,.93);}
    distance=metric(f.x,f.depth,target.x,target.depth);
    if(!disabled&&f.attackCooldown<=0&&distance<=reach+.025&&target.hp>0){
     f.action="attack";f.actionTime=.28;this.damage(f,target,f.hero.stats.attack*(.72+Math.random()*.2),"hit");f.attackCooldown=clamp(f.hero.stats.attackRate,.62,1.8);
