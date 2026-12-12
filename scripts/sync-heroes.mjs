@@ -115,7 +115,7 @@ async function syncDota() {
   heroes.push(...mapped);
   const items = Object.entries(itemConstants || {}).map(([key,item]) => ({
     id:`dota2:${key}`,game:"dota2",name:item.dname||item.name||key.replace(/^item_/,"").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()),
-    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,stats:asArray(item.attrib).map(value=>cleanText(typeof value==="string"?value:[value?.header||value?.name,value?.value||value?.footer].filter(Boolean).join(" "))).filter(Boolean),
+    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,stats:asArray(item.attrib).map(value=>cleanText(typeof value==="string"?value:[value?.header||value?.name,value?.value||value?.footer].filter(Boolean).join(" "))).filter(value=>value&&!/^[+-]?\d+(?:\.\d+)?$/.test(value)),
     icon:`https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${key.replace(/^item_/,"")}.png`,
     description:cleanText(item.desc||item.notes||""),tags:[item.qual,item.dmg_type].filter(Boolean),source:"OpenDota item constants"
   }));
@@ -206,7 +206,7 @@ async function syncMlbb() {
       title:d.title||h.title||h.name,image:portrait,battleImage:absoluteAsset(base,artwork)||portrait,roles:d.roles||h.roles||[],attackType:/ranged|hybrid/i.test(d.attackType||"")?"ranged":"melee",
       stats:{health:450+durability*80,attack:35+offense*10,armor:15+durability*3,speed:Number(d.stats?.movement_spd)||260,range:180,attackRate:1.65},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
-      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:base+"/en/heroes/"+h.slug,description:(d.specialties||h.specialties||[]).join(" · "),lore:lore||d.lore||d.story||d.bio||"",loreSource:lore?"MLBBDex Lore (Mobile Legends Wiki, CC BY-SA)":undefined
+      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:base+"/en/heroes/"+h.slug,description:(d.specialties||h.specialties||[]).join(" · "),lore:cleanText(lore||d.lore||d.story||d.bio||""),loreSource:(lore||d.lore||d.story||d.bio)?"MLBBDex Lore (Mobile Legends Wiki, CC BY-SA)":undefined
     };
   });
   heroes.push(...mapped);
