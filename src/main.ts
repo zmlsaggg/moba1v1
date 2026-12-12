@@ -53,7 +53,7 @@ function loadRankProfile(): RankedProfile {
     }
     const parsed=JSON.parse(raw);
     const safe=(source:Record<string,unknown>,fallback:number,min:number,max:number)=>Object.fromEntries(Object.entries(source||{}).filter(([,v])=>Number.isFinite(Number(v))).map(([k,v])=>[k,Math.max(min,Math.min(max,Math.round(Number(v))))]));
-    return {ratings:safe(parsed.ratings,1000,100,3000),wins:safe(parsed.wins,0,0,1000000),losses:safe(parsed.losses,0,0,1000000),played:safe(parsed.played,0,0,1000000)};
+    return {ratings:safe(parsed.ratings,1000,0,10000),wins:safe(parsed.wins,0,0,1000000),losses:safe(parsed.losses,0,0,1000000),played:safe(parsed.played,0,0,1000000)};
   } catch { return empty; }
 }
 function saveRankProfile() {
@@ -76,13 +76,13 @@ function rankTier(rating:number,game?:GameId) {
     mlbb:[{name:"Warrior",at:0},{name:"Elite",at:800},{name:"Master",at:950},{name:"Grandmaster",at:1100},{name:"Epic",at:1250},{name:"Legend",at:1400},{name:"Mythic",at:1550},{name:"Mythical Honor",at:1700},{name:"Mythical Glory",at:1850},{name:"Mythical Immortal",at:2000}],
     hok:[{name:"Bronze",at:0},{name:"Silver",at:850},{name:"Gold",at:1000},{name:"Platinum",at:1150},{name:"Diamond",at:1300},{name:"Master",at:1450},{name:"Grandmaster",at:1600},{name:"King",at:1750},{name:"Mythic",at:1900}],
     "brawl-stars":[{name:"Bronze",at:0},{name:"Silver",at:900},{name:"Gold",at:1100},{name:"Diamond",at:1300},{name:"Mythic",at:1500},{name:"Legendary",at:1700},{name:"Masters",at:1900}],
-    smite2:[{name:"Clay",at:0},{name:"Amber",at:800},{name:"Bronze",at:1000},{name:"Silver",at:1200},{name:"Gold",at:1400},{name:"Platinum",at:1600},{name:"Diamond",at:1800},{name:"Obsidian",at:2000},{name:"Master",at:2200},{name:"Demigod",at:2400},{name:"Deity",at:2600}],
+    smite2:[{name:"Clay",at:0},{name:"Amber",at:200},{name:"Bronze",at:800},{name:"Silver",at:1400},{name:"Gold",at:2000},{name:"Platinum",at:2600},{name:"Diamond",at:3200},{name:"Obsidian",at:3800},{name:"Master",at:4400},{name:"Demigod",at:5000},{name:"Deity",at:5500}],
     aov:[{name:"Bronze",at:0},{name:"Silver",at:800},{name:"Gold",at:1000},{name:"Platinum",at:1200},{name:"Diamond",at:1400},{name:"Veteran",at:1600},{name:"Master",at:1800},{name:"Conqueror",at:2000},{name:"Legendary",at:2200},{name:"Eternal Legend",at:2400}]
   };
   if(game){const ladder=ladders[game];if(ladder)return [...ladder].reverse().find(rank=>rating>=rank.at)?.name||ladder[0].name;}
   return rating>=1900?"GRANDMASTER":rating>=1700?"MASTER":rating>=1500?"DIAMOND":rating>=1300?"PLATINUM":rating>=1100?"GOLD":rating>=900?"SILVER":"BRONZE";
 }
-function queueRating(key=queueKey()) { return rankProfile.ratings[key] ?? 1000; }
+function queueRating(key=queueKey()) { return rankProfile.ratings[key] ?? (key==="discipline:smite2"?0:1000); }
 function pickRandom<T>(pool:T[]):T | undefined { return pool.length ? pool[Math.floor(Math.random()*pool.length)] : undefined; }
 
 const getHero = (id: string) => heroes.find(h => h.id === id) || heroes[0];
@@ -299,7 +299,7 @@ function renderRanked() {
   ($("ranked-discipline") as HTMLSelectElement).value=rankedDiscipline;
   $("ranked-current").innerHTML=`<div class="rank-current-head"><span>${escapeHtml(queueLabel(key))} LADDER</span><b>${rating} MMR</b></div><div class="rank-emblem">${rankTier(rating,queueGame(key))}</div><div class="rank-progress"><i style="width:${Math.max(0,Math.min(100,(rating%200)/2))}%"></i></div><div class="rank-record"><span>${wins} WINS</span><span>${losses} LOSSES</span><span>${played} MATCHES</span></div>`;
   const keys=["cross",...games.filter(g=>g.id!=="all"&&g.id!=="custom").map(g=>"discipline:"+g.id)];
-  $("rank-boards").innerHTML=`<div class="rank-board-title">YOUR LADDERS</div>`+keys.map(itemKey=>`<div class="rank-board-row ${itemKey===key?"current":""}"><span>${escapeHtml(queueLabel(itemKey))}</span><b>${rankProfile.ratings[itemKey]??1000}</b><small>${rankTier(rankProfile.ratings[itemKey]??1000,queueGame(itemKey))}</small></div>`).join("");
+  $("rank-boards").innerHTML=`<div class="rank-board-title">YOUR LADDERS</div>`+keys.map(itemKey=>`<div class="rank-board-row ${itemKey===key?"current":""}"><span>${escapeHtml(queueLabel(itemKey))}</span><b>${queueRating(itemKey)}</b><small>${rankTier(queueRating(itemKey),queueGame(itemKey))}</small></div>`).join("");
   renderRankedHeroGrid();
   renderRankedPreview();
 }
@@ -362,7 +362,7 @@ function pickRankedHero(heroId:string) {
     }
     const opponent=pickRandom(pool)!;
     rankedOpponentId=opponent.id;rightId=opponent.id;activeSide="left";
-    const key=queueKey(),current=queueRating(key),opponentRating=Math.max(600,Math.min(3000,current+Math.round(Math.random()*200-100)));
+    const key=queueKey(),current=queueRating(key),opponentRating=Math.max(key==="discipline:smite2"?0:100,Math.min(10000,current+Math.round(Math.random()*200-100)));
     resetDuel();rankedSession={queueKey:key,opponentRating,settled:false};
     renderGrid();renderSelection();renderRanked();
     $("ranked-match-preview").classList.remove("opponent-rolling");
@@ -385,7 +385,7 @@ function settleRankedMatch() {
   if(!rankedSession||rankedSession.settled||!duel?.finished||!duel.winner)return;
   rankedSession.settled=true;
   const key=rankedSession.queueKey,before=queueRating(key),expected=1/(1+Math.pow(10,(rankedSession.opponentRating-before)/400));
-  const won=duel.winner.side==="left",delta=Math.round(32*((won?1:0)-expected)),after=Math.max(100,before+delta);
+  const won=duel.winner.side==="left",delta=Math.round(32*((won?1:0)-expected)),after=Math.max(key==="discipline:smite2"?0:100,Math.min(10000,before+delta));
   rankProfile.ratings[key]=after;rankProfile.played[key]=(rankProfile.played[key]||0)+1;
   if(won)rankProfile.wins[key]=(rankProfile.wins[key]||0)+1;else rankProfile.losses[key]=(rankProfile.losses[key]||0)+1;
   saveRankProfile();
