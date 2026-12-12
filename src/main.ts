@@ -316,9 +316,9 @@ function renderRankedMapStage(title:string,detail:string,rolling=false){
   const map=ARENA_MAPS.find(item=>item.id===rankedMapId)||DEFAULT_ARENA_MAP;
   $("ranked-map-stage").classList.toggle("rolling",rolling);
   if(rolling){
-    const labels=[...ARENA_MAPS,...ARENA_MAPS,...ARENA_MAPS].map(item=>"<b>"+escapeHtml(item.name)+"</b>").join("");
+    const labels=[...ARENA_MAPS,...ARENA_MAPS,...ARENA_MAPS].map(item=>"<div class='map-reel-card'><i class='map-thumb "+item.biome+"'></i><b>"+escapeHtml(item.name)+"</b></div>").join("");
     $("ranked-map-stage").innerHTML="<span>"+escapeHtml(title)+"</span><div class='map-reel-window'><div class='map-reel-track'>"+labels+"</div></div><small>"+escapeHtml(detail)+"</small>";
-  }else $("ranked-map-stage").innerHTML="<span>"+escapeHtml(title)+"</span><b>"+escapeHtml(map.name)+"</b><small>"+escapeHtml(map.subtitle)+" · "+map.size.toUpperCase()+" ARENA</small>";
+  }else $("ranked-map-stage").innerHTML="<span>"+escapeHtml(title)+"</span><div class='map-stage-result'><i class='map-thumb "+map.biome+"'></i><b>"+escapeHtml(map.name)+"</b></div><small>"+escapeHtml(map.subtitle)+" · "+map.size.toUpperCase()+" ARENA</small>";
 }
 async function findRankedGame(){
   if(["searching","map","opponent"].includes(rankedPhase))return;
