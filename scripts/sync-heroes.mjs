@@ -115,7 +115,7 @@ async function syncDota() {
   heroes.push(...mapped);
   const items = Object.entries(itemConstants || {}).map(([key,item]) => ({
     id:`dota2:${key}`,game:"dota2",name:item.dname||item.name||key.replace(/^item_/,"").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()),
-    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,stats:asArray(item.attrib).map(value=>cleanText(typeof value==="string"?value:[value?.header||value?.name,value?.value||value?.footer].filter(Boolean).join(" "))).filter(Boolean),
+    kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,stats:asArray(item.attrib).map(value=>cleanText(typeof value==="string"?value:[value?.header||value?.name,value?.value||value?.footer].filter(Boolean).join(" "))).filter(value=>value&&!/^[+-]?\d+(?:\.\d+)?$/.test(value)),
     icon:`https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${key.replace(/^item_/,"")}.png`,
     description:cleanText(item.desc||item.notes||""),tags:[item.qual,item.dmg_type].filter(Boolean),source:"OpenDota item constants"
   }));
@@ -206,7 +206,7 @@ async function syncMlbb() {
       title:d.title||h.title||h.name,image:portrait,battleImage:absoluteAsset(base,artwork)||portrait,roles:d.roles||h.roles||[],attackType:/ranged|hybrid/i.test(d.attackType||"")?"ranged":"melee",
       stats:{health:450+durability*80,attack:35+offense*10,armor:15+durability*3,speed:Number(d.stats?.movement_spd)||260,range:180,attackRate:1.65},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
-      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:base+"/en/heroes/"+h.slug,description:(d.specialties||h.specialties||[]).join(" · "),lore:lore||d.lore||d.story||d.bio||"",loreSource:lore?"MLBBDex Lore (Mobile Legends Wiki, CC BY-SA)":undefined
+      source:"MLBBDex / Mobile Legends Wiki",sourceUrl:base+"/en/heroes/"+h.slug,description:(d.specialties||h.specialties||[]).join(" · "),lore:cleanText(lore||d.lore||d.story||d.bio||""),loreSource:(lore||d.lore||d.story||d.bio)?"MLBBDex Lore (Mobile Legends Wiki, CC BY-SA)":undefined
     };
   });
   heroes.push(...mapped);
@@ -369,15 +369,32 @@ async function syncBrawlStars() {
 
 async function main() {
   const old=JSON.parse(await readFile(OUTPUT,"utf8").catch(()=>"{\"heroes\":[],\"sources\":[]}"));
-  previousHeroLore=new Map((old.heroes||[]).filter(hero=>hero.lore).map(hero=>[hero.id,hero.lore]));
+  previousHeroLore=new Map((old.heroes||[]).filter(hero=>hero.lore).map(hero=>[hero.id,cleanText(hero.lore)]));
   const oldItems=JSON.parse(await readFile(ITEMS_OUTPUT,"utf8").catch(()=>"{\"items\":[],\"sources\":[]}"));
   hokSkillTranslations=JSON.parse(await readFile(new URL("../data/hok-skill-translation-cache.json",import.meta.url),"utf8").catch(()=>"{}"));
   const results=await Promise.allSettled([syncDota(),syncLeague(),syncMlbb(),syncHonorOfKings(),syncBrawlStars()]);
   const failedGames=new Set(results.map((result,index)=>result.status==="rejected"?["dota2","lol","mlbb","hok","brawl-stars"][index]:null).filter(Boolean));
   for(const failure of results.filter(r=>r.status==="rejected"))console.warn("Source unavailable; preserving previous data:",failure.reason?.message||failure.reason);
-  const syncedGames=new Set(heroes.map(h=>h.game));
+  const oldHeroesById=new Map((old.heroes||[]).map(hero=>[hero.id,hero]));
+  const refreshedHeroes=heroes.map(hero=>{
+    const previous=oldHeroesById.get(hero.id);
+    if(!previous)return hero;
+    return {
+      ...previous,
+      ...hero,
+      battleImage:hero.battleImage||previous.battleImage,
+      battleVideo:hero.battleVideo||previous.battleVideo,
+      description:hero.description||previous.description,
+      lore:hero.lore||previous.lore||"",
+      nativeLore:hero.nativeLore||previous.nativeLore,
+      loreSource:hero.loreSource||previous.loreSource,
+      abilities:hero.abilities?.length?hero.abilities:(previous.abilities||[]),
+      abilityDetails:hero.abilityDetails?.length?hero.abilityDetails:(previous.abilityDetails||[])
+    };
+  });
+  const syncedGames=new Set(refreshedHeroes.map(h=>h.game));
   const preservedHeroes=(old.heroes||[]).filter(h=>!syncedGames.has(h.game));
-  const heroPayload={generatedAt:new Date().toISOString(),sources:[...sources,...(old.sources||[]).filter(s=>!sources.some(n=>n.id===s.id))],heroes:[...heroes,...preservedHeroes]};
+  const heroPayload={generatedAt:new Date().toISOString(),sources:[...sources,...(old.sources||[]).filter(s=>!sources.some(n=>n.id===s.id))],heroes:[...refreshedHeroes,...preservedHeroes]};
   const failedItemGames=new Set([...failedGames,...itemSyncFailures]);
   const preservedItems=(oldItems.items||[]).filter(item=>failedItemGames.has(item.game));
   const itemPayload={generatedAt:new Date().toISOString(),sources:[...itemSources,...(oldItems.sources||[]).filter(s=>failedItemGames.has(s.game))],items:[...new Map([...gameItems,...preservedItems].map(item=>[item.id,item])).values()]};
