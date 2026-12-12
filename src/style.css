@@ -228,3 +228,7 @@
   .hero-stat-grid{grid-template-columns:repeat(2,1fr)}
   .hero-detail-actions{grid-template-columns:1fr}
 }
+
+.native-lore{margin:10px 0;border:1px solid #35454a;background:#111a1e;padding:8px 10px}
+.native-lore summary{cursor:pointer;color:#a6b1a7;font:8px "DM Mono";letter-spacing:1px}
+.native-lore p{margin:9px 0 2px;color:#82948e;font-size:10px;line-height:1.6;max-height:180px;overflow:auto}
