@@ -3,6 +3,7 @@ export type GameId = "dota2" | "lol" | "brawl-stars" | "mlbb" | "hok" | "custom"
 export interface Hero {
   id: string;
   name: string;
+  nativeName?: string;
   game: GameId;
   gameLabel: string;
   title: string;
