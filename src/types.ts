@@ -1,4 +1,4 @@
-export type GameId = "dota2" | "lol" | "brawl-stars" | "mlbb" | "hok" | "custom";
+export type GameId = "dota2" | "lol" | "brawl-stars" | "mlbb" | "hok" | "smite2" | "aov" | "custom";
 
 export type AbilityKind = "active" | "passive" | "gadget" | "star-power" | "hypercharge" | "gear";
 
