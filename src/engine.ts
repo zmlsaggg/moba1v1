@@ -32,7 +32,7 @@ function chooseDetour(f:Fighter,target:Fighter,o:ArenaObstacle):NavTarget{
  const best=valid[0]||corners.sort((a,b)=>metric(f.x,f.depth,a.x,a.depth)-metric(f.x,f.depth,b.x,b.depth))[0];
  return{x:clamp(best.x,.07,.93),depth:clamp(best.depth,.14,.88),obstacleId:o.id};
 }
-const activeAbilities=(hero:Hero)=> (hero.abilityDetails||[]).filter(a=>a.kind==="active"||a.kind==="gadget"||a.kind==="hypercharge");
+const activeAbilities=(hero:Hero)=> (hero.abilityDetails||[]).filter(a=>a.kind==="active"||a.kind==="hypercharge");
 const passiveAbilities=(hero:Hero)=>(hero.abilityDetails||[]).filter(a=>a.kind==="passive"||a.kind==="star-power"||a.kind==="gear");
 function itemScore(item:GameItem,hero:Hero){
  const name=item.name.toLowerCase(),roles=hero.roles.join(" ").toLowerCase();
