@@ -450,7 +450,7 @@ async function syncSmite2() {
     const roles=[meta.role||"God",meta.pantheon||"Mythology",...(damageTypes.includes("magical")?["Magical"]:["Physical"])];
     return {
       id:"smite2:"+String(g.god||"").toLowerCase().replace(/[^a-z0-9]+/g,"-"),
-      name:g.god,game:"smite2",gameLabel:"SMITE 2",title:g.title||roles[0],
+      name:g.god,game:"smite2",gameLabel:"SMITE 2",title:meta.pantheon||"SMITE 2",image:meta.image,battleImage:meta.image,
       roles,attackType:ranged?"ranged":"melee",
       stats:{health:health,attack:attack,armor:physical+magical,speed:speed,range:ranged?500:175,attackRate:attackRate||1.6},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
