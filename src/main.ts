@@ -220,6 +220,7 @@ function renderGrid() {
   }).join("") || '<div class="no-results">No heroes found in this filter.</div>';
   grid.querySelectorAll<HTMLButtonElement>("[data-hero]").forEach(b => b.addEventListener("click", () => {
     const id = b.dataset.hero!;
+    rankedSession=null;rankedChosenHeroId="";rankedOpponentId="";
     if ((activeSide === "left" && id === rightId) || (activeSide === "right" && id === leftId)) return;
     if (activeSide === "left") { leftId = id; setActiveSide("right"); }
     else { rightId = id; setActiveSide("left"); }
@@ -352,11 +353,12 @@ function renderHeroDetail() {
   const abilities=hero.abilityDetails||[];
   $("hero-db-detail").innerHTML=`<div class="hero-detail-art">${art?`<img src="${escapeHtml(art)}" alt=""/>`:""}</div><span class="eyebrow">${escapeHtml(hero.gameLabel)} · ${escapeHtml(hero.roles.join(" / "))}</span><h2>${escapeHtml(hero.name)}</h2><p class="hero-detail-title">${escapeHtml(hero.title)}</p><h3>LORE / BIO</h3><p class="hero-lore">${escapeHtml(lore)}</p>${hero.loreSource?`<small class="detail-source">LORE · ${escapeHtml(hero.loreSource)}</small>`:""}<div class="hero-stat-grid">${Object.entries(hero.stats).map(([label,value])=>`<div><small>${escapeHtml(label)}</small><b>${numberFormat(value)}</b></div>`).join("")}</div><h3>ABILITIES</h3><div class="hero-ability-list">${abilities.map(ability=>`<div class="hero-ability-row">${ability.icon?`<img src="${escapeHtml(ability.icon)}" alt=""/>`:""}<span><b>${escapeHtml(ability.name)}</b><small>${escapeHtml(ability.kind)} · ${escapeHtml(ability.description||"")}</small></span></div>`).join("")||`<p>No verified ability data.</p>`}</div><small class="detail-source">DATA · ${escapeHtml(hero.source)}</small><div class="hero-detail-actions"><button id="hero-db-pick">PICK IN ARENA</button><button id="hero-db-ranked">USE IN RANKED</button></div>`;
   $("hero-db-pick").addEventListener("click",()=>pickHeroForArena(hero.id));
-  $("hero-db-ranked").addEventListener("click",()=>{switchView("ranked");if(rankedQueue==="discipline"&&rankedDiscipline!==hero.game&&hero.game!=="custom")rankedDiscipline=hero.game;pickRankedHero(hero.id);});
+  $("hero-db-ranked").addEventListener("click",()=>{if(hero.game==="custom")rankedQueue="cross";else if(rankedQueue==="discipline")rankedDiscipline=hero.game;switchView("ranked");pickRankedHero(hero.id);});
 }
 
 function pickHeroForArena(heroId:string) {
-  if(heroId===rightId&&activeSide==="left"||heroId===leftId&&activeSide==="right"){const temp=leftId;leftId=rightId;rightId=temp;}
+  if(heroId===rightId&&activeSide==="left"){const temp=leftId;leftId=rightId;rightId=temp;activeSide="right";setActiveSide("right");}
+  else if(heroId===leftId&&activeSide==="right"){const temp=leftId;leftId=rightId;rightId=temp;activeSide="left";setActiveSide("left");}
   else if(activeSide==="left"){leftId=heroId;activeSide="right";setActiveSide("right");}else{rightId=heroId;activeSide="left";setActiveSide("left");}
   rankedSession=null;rankedChosenHeroId="";rankedOpponentId="";
   resetDuel();renderGrid();renderSelection();switchView("arena");
