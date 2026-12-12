@@ -63,7 +63,7 @@ function switchView(view: typeof activeView) {
 }
 
 app.innerHTML = `
-  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">HV</span><span>HERO<span class="brand-accent">VERSUS</span></span></a><div class="top-meta"><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">1V1</span><span>MOBA<span class="brand-accent">ARENA</span></span></a><div class="top-meta"><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
   <main>
     <nav class="primary-tabs" aria-label="Main sections"><button class="primary-tab active" data-view="ranked">RANKED SOLO</button><button class="primary-tab" data-view="items">ITEM DATABASE</button><button class="primary-tab" data-view="arena">ARENA LAB</button><button class="primary-tab" data-view="heroes">HERO DATABASE</button></nav>
     <section id="tab-arena" class="tab-panel active">
@@ -124,7 +124,7 @@ const dotaRenderCache = new Map<string, { video: HTMLVideoElement; frame: HTMLCa
 const battleArtCache = new Map<string, { image: HTMLImageElement; failed: boolean }>();
 function ensureBattleArt(hero:Hero) {
   if (hero.game==="dota2" && hero.battleVideo) { ensureDotaRender(hero); return; }
-  if (!hero.battleImage) return;
+  if (!hero.battleImage && !hero.image) return;
   if (battleArtCache.has(hero.id)) return;
   const image=new Image();
   const state={image,failed:false};
@@ -134,7 +134,7 @@ function ensureBattleArt(hero:Hero) {
     if(hero.image && hero.image!==hero.battleImage){image.onerror=()=>{state.failed=true;drawArena();};image.src=hero.image;}
     else {state.failed=true;drawArena();}
   };
-  image.src=hero.battleImage;
+  image.src=hero.battleImage || hero.image || "";
 }
 function syncSelectedBattleArts(selected:Hero[]) {
   const keep=new Set(selected.map(hero=>hero.id));
@@ -492,42 +492,7 @@ function drawFighter(f: Fighter, idx: number) {
     ctx.drawImage(battleArt,-drawWidth/2,-drawHeight-2,drawWidth,drawHeight);
     ctx.restore();
   } else {
-  const legSwing=walk?Math.round(Math.sin(walkPhase)*2):0;
-  const bodyWidth=isTank?8:isAssassin?5:6,torsoX=-Math.floor(bodyWidth/2);
-  // Back silhouette, cape and shoulder shape.
-  if(isMage||isTank||hash%3===0){p(torsoX-1,-18,bodyWidth+2,11,dark);p(torsoX-2,-15,2,8,armor);p(torsoX+bodyWidth,-15,2,8,armor);}
-  // Legs and boots use alternating walk frames.
-  p(torsoX,-8,2,6,dark);p(torsoX+bodyWidth-2,-8,2,6,dark);
-  p(torsoX+legSwing,-3,3,2,"#22232b");p(torsoX+bodyWidth-3-legSwing,-3,3,2,"#22232b");
-  p(torsoX+1,-9,2,5,trim);p(torsoX+bodyWidth-3,-9,2,5,trim);
-  // Torso, shoulder armor, belt and sash.
-  p(torsoX-1,-19,bodyWidth+2,10,dark);p(torsoX,-19,bodyWidth,9,armor);p(torsoX+1,-18,Math.max(2,bodyWidth-2),5,trim);
-  p(torsoX-2,-19,2,3,trim);p(torsoX+bodyWidth,-19,2,3,trim);p(torsoX,-10,bodyWidth,1,"#e3cf9d");
-  // Head, face, hair, helmet and role silhouette.
-  p(-3,-27,6,6,skin);p(-4,-28,8,2,hair);p(-4,-26,2,3,hair);p(2,-26,2,2,hair);p(facing>0?1:-2,-25,1,1,"#201d22");
-  if(isTank){p(-5,-21,2,5,dark);p(3,-21,2,5,dark);p(-4,-30,8,2,trim);}
-  if(isMage){p(-4,-30,8,2,trim);p(-1,-33,2,3,armor);}
-  if(game==="brawl-stars"){p(-5,-28,10,3,trim);p(-3,-31,6,3,hair);}
-  if(hash%5===0){p(-5,-26,2,6,trim);p(3,-26,2,6,trim);}
-  // Articulated arms with wind-up and recovery frames.
-  const armSwing=f.action==="attack"?Math.round(swing*3):f.action==="cast"?2:walk?Math.round(Math.sin(walkPhase)*1):0;
-  p(torsoX-3,-18+armSwing,2,7,skin);p(torsoX+bodyWidth+1,-18-armSwing,2,7,skin);
-  p(torsoX-3,-13+armSwing,2,2,trim);p(torsoX+bodyWidth+1,-13-armSwing,2,2,trim);
-  // Weapon silhouettes are chosen from the hero name, role and attack type.
-  const name=f.hero.name.toLowerCase();
-  if(/earthshaker|hammer/.test(name)){
-    p(facing>0?bodyWidth+2:-bodyWidth-4,-23+armSwing,1,14,"#7e593d");p(facing>0?bodyWidth:-bodyWidth-6,-27+armSwing,5,5,"#b6a58a");p(facing>0?bodyWidth+1:-bodyWidth-5,-28+armSwing,3,1,"#ded2b7");
-  }else if(/anti-mage/.test(name)){
-    p(facing>0?bodyWidth+1:-bodyWidth-4,-22+armSwing,1,13,"#b7d8f6");p(facing>0?bodyWidth+4:-bodyWidth-7,-20-armSwing,1,12,"#b7d8f6");
-  }else if(isMage){
-    p(facing>0?bodyWidth+2:-bodyWidth-3,-30+armSwing,1,23,"#8a6847");p(facing>0?bodyWidth:-bodyWidth-5,-32+armSwing,5,3,trim);
-  }else if(isRanged){
-    p(facing>0?bodyWidth+2:-bodyWidth-5,-23+armSwing,1,13,trim);p(facing>0?bodyWidth+3:-bodyWidth-4,-28+armSwing,1,22,"#d1c5a5");p(facing>0?bodyWidth+1:-bodyWidth-6,-27+armSwing,4,2,trim);
-  }else if(isAssassin){
-    p(facing>0?bodyWidth+1:-bodyWidth-4,-23+armSwing,1,12,"#c9d8e0");p(facing>0?bodyWidth+4:-bodyWidth-7,-20-armSwing,1,11,"#c9d8e0");
-  }else{
-    p(facing>0?bodyWidth+2:-bodyWidth-4,-22+armSwing,2,12,"#8a6847");p(facing>0?bodyWidth:-bodyWidth-6,-27+armSwing,5,5,"#c8d3d5");
-  }
+    // Do not fabricate generic pixel fighters; render the source-backed hero artwork when it loads.
   }
   const statusColors:Record<string,string>={stun:"#ffe17b",freeze:"#8deaff",burn:"#ff7548",poison:"#8bd66d",shield:"#7ddcff",silence:"#c7a2ff",slow:"#b6a0e8",root:"#9cbd68",regen:"#82f0ad",vulnerable:"#ff9a9a"};
   f.statuses.forEach((status,index)=>{
