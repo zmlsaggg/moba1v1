@@ -9,12 +9,13 @@ const itemSources = [];
 const gameItems = [];
 const itemSyncFailures = new Set();
 let hokSkillTranslations = {};
+let previousHeroLore = new Map();
 
 async function json(url) {
   let lastError;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.2 (+https://github.com/zmlsaggg/mobaherocomp)" } });
+      const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.2 (+https://github.com/zmlsaggg/mobaherocomp)" }, signal: AbortSignal.timeout(10000) });
       if (!response.ok) {
         const error = new Error(`${response.status} ${response.statusText} from ${url}`);
         if (response.status < 500 && response.status !== 429) throw error;
@@ -30,7 +31,7 @@ async function json(url) {
 }
 
 async function text(url) {
-  const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.2", "accept-language": "zh-CN,zh;q=0.9,en;q=0.7" } });
+  const response = await fetch(url, { headers: { "user-agent": "HeroVersusRosterSync/0.2", "accept-language": "zh-CN,zh;q=0.9,en;q=0.7" }, signal: AbortSignal.timeout(10000) });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${url}`);
   const buffer = new Uint8Array(await response.arrayBuffer());
   const declared = response.headers.get("content-type")?.match(/charset=([\w-]+)/i)?.[1];
@@ -183,10 +184,10 @@ async function syncMlbb() {
     tags:[item.category].filter(Boolean),source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
   })).filter(item=>item.name);
   if (!items.length) { itemSyncFailures.add("mlbb"); console.warn("MLBB item catalog empty; preserving previous catalog."); }
-  const details=await mapLimit(rows,6,async h=>{
-    let detail=null,lore="";
+  const details=await mapLimit(rows,10,async h=>{
+    let detail=null,lore=previousHeroLore.get("mlbb:"+h.slug)||"";
     try { detail=await json(base+"/api/v1/heroes/"+h.slug); } catch {}
-    try { lore=extractMlbbLore(await text(base+"/en/heroes/"+h.slug)); } catch {}
+    if(!lore) try { lore=extractMlbbLore(await text(base+"/en/heroes/"+h.slug)); } catch {}
     return {row:h,detail,lore};
   });
   const mapped=details.filter(Boolean).map(({row:h,detail,lore})=>{
@@ -267,7 +268,7 @@ async function syncHonorOfKings() {
     console.warn("HoK bulk skills feed unavailable; falling back to Tencent pages:",error?.message||error);
   }
 
-  const details=await mapLimit(rows,5,async h=>{
+  const details=await mapLimit(rows,12,async h=>{
     const officialUrl="https://pvp.qq.com/web201605/herodetail/"+h.id_name+".shtml";
     const source=bulkHeroes[h.cname]||Object.values(bulkHeroes).find(record=>record?.name===h.cname);
     let skillRows=asArray(source?.skill||source?.skills);
@@ -281,9 +282,11 @@ async function syncHonorOfKings() {
       kind:index===0?"passive":"active",
       source:"Tencent official data via qing762 bulk mirror"
     })).filter(skill=>skill.name);
-    let officialHtml="",lore="";
-    try { officialHtml=await text(officialUrl); lore=extractTencentLore(officialHtml); }
-    catch(error) { console.warn("HoK Tencent detail page unavailable:",h.id_name,error?.message||error); }
+    let officialHtml="",lore=previousHeroLore.get("hok:"+Number(h.ename))||"";
+    if(!lore) {
+      try { officialHtml=await text(officialUrl); lore=extractTencentLore(officialHtml); }
+      catch(error) { console.warn("HoK Tencent detail page unavailable:",h.id_name,error?.message||error); }
+    }
     if(!skills.length&&officialHtml) skills=extractTencentSkills(officialHtml);
     return {hero:h,skills,officialUrl,lore};
   });
@@ -363,6 +366,7 @@ async function syncBrawlStars() {
 
 async function main() {
   const old=JSON.parse(await readFile(OUTPUT,"utf8").catch(()=>"{\"heroes\":[],\"sources\":[]}"));
+  previousHeroLore=new Map((old.heroes||[]).filter(hero=>hero.lore).map(hero=>[hero.id,hero.lore]));
   const oldItems=JSON.parse(await readFile(ITEMS_OUTPUT,"utf8").catch(()=>"{\"items\":[],\"sources\":[]}"));
   hokSkillTranslations=JSON.parse(await readFile(new URL("../data/hok-skill-translation-cache.json",import.meta.url),"utf8").catch(()=>"{}"));
   const results=await Promise.allSettled([syncDota(),syncLeague(),syncMlbb(),syncHonorOfKings(),syncBrawlStars()]);
