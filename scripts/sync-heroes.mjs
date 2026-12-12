@@ -432,6 +432,14 @@ async function syncSmite2() {
     achilles:"T AchillesS2 Default.png",agni:"T AgniS2 Default.png",amaterasu:"T AmaterasuS2 Default.png",aphrodite:"T AphroditeS2 Default.png",artemis:"T ArtemisS2 Default.png",awilix:"T AwilixS2 Default.png",baronsamedi:"T BaronSamediS2 Default.png",cabrakan:"T CabrakanS2 Default.png",cerberus:"T CerberusS2 Default.png",danzaburou:"T DanzaburouS2 Default.png",geb:"T GebS2 Default.png",guanyu:"T GuanYuS2 Default.png",hercules:"T HerculesS2 Default.png",huamulan:"T HuaMulanS2 Default.png",izanami:"T IzanamiS2 Default.png",kali:"T KaliS2 Default.png",khepri:"T KhepriS2 Default.png",medusa:"T MedusaS2 Default.png",merlin:"T MerlinS2 Default.png",nemesis:"T NemesisS2 Default.png",nuwa:"T NuWaS2 Default.png",pele:"T PeleS2 Default.png",poseidon:"T PoseidonS2 Default.png",rama:"T RamaS2 Default.png",ra:"T RaS2 Default.png",sobek:"T SobekS2 Default.png",susano:"T SusanoS2 Default.png",thor:"T ThorS2 Default.png",ullr:"T UllrS2 Default.png",yemoja:"T YemojaS2 Default.png",
     anhur:"SkinArt AnhurS2 Default.jpg",anubis:"SkinArt AnubisS2 Default.jpg",ares:"SkinArt AresS2 Default.jpg",athena:"SkinArt AthenaS2 Default.jpg",bacchus:"SkinArt BacchusS2 Default.jpg",bellona:"SkinArt BellonaS2 Default.jpg",cernunnos:"SkinArt CernunnosS2 Default.jpg",chaac:"SkinArt ChaacS2 Default.jpg",cupid:"SkinArt CupidS2 Default.png",fenrir:"SkinArt FenrirS2 Default.jpg",hades:"SkinArt HadesS2 Default.jpg",hunbatz:"SkinArt HunBatzS2 Default.png",jingwei:"SkinArt Jing WeiS2 Default.jpg",kukulkan:"SkinArt KukulkanS2 Default.jpg",loki:"SkinArt LokiS2 Default.jpg",neith:"SkinArt NeithS2 Default.jpg",odin:"SkinArt OdinS2 Default.jpg",sol:"SkinArt SolS2 Default.jpg",thanatos:"SkinArt ThanatosS2 Default.jpg",themorrigan:"SkinArt The MorriganS2 Default.jpg",vulcan:"SkinArt VulcanS2 Default.png",ymir:"SkinArt YmirS2 Default.jpg",zeus:"SkinArt ZeusS2 Default.jpg"
   };
+  const smiteRoles={
+    achilles:"Warrior",amaterasu:"Warrior",bellona:"Warrior",chaac:"Warrior",gilgamesh:"Warrior",guanyu:"Warrior",hercules:"Warrior",mulan:"Warrior",mordred:"Warrior",odin:"Warrior",osiris:"Warrior",sunwukong:"Warrior",
+    ares:"Guardian",artio:"Guardian",athena:"Guardian",atlas:"Guardian",bacchus:"Guardian",cabrakan:"Guardian",cerberus:"Guardian",charon:"Guardian",ganesha:"Guardian",geb:"Guardian",jormungandr:"Guardian",khepri:"Guardian",sobek:"Guardian",sylvanus:"Guardian",yemoja:"Guardian",ymir:"Guardian",
+    aladdin:"Assassin",awilix:"Assassin",daji:"Assassin",fenrir:"Assassin",kali:"Assassin",loki:"Assassin",mercury:"Assassin",nezha:"Assassin",nemesis:"Assassin",pele:"Assassin",ratatoskr:"Assassin",susano:"Assassin",thanatos:"Assassin",thor:"Assassin",tsukuyomi:"Assassin",
+    anhur:"Hunter",apollo:"Hunter",artemis:"Hunter",cernunnos:"Hunter",chiron:"Hunter",cupid:"Hunter",danzaburou:"Hunter",houyi:"Hunter",ishtar:"Hunter",izanami:"Hunter",jingwei:"Hunter",medusa:"Hunter",neith:"Hunter",nut:"Hunter",rama:"Hunter",ullr:"Hunter",xbalanque:"Hunter",bari:"Hunter",
+    agni:"Mage",anubis:"Mage",aphrodite:"Mage",baronsamedi:"Mage",discordia:"Mage",eset:"Mage",hades:"Mage",hecate:"Mage",janus:"Mage",kukulkan:"Mage",merlin:"Mage",morganlefay:"Mage",nuwa:"Mage",poseidon:"Mage",ra:"Mage",scylla:"Mage",sol:"Mage",vulcan:"Mage",zeus:"Mage"
+  };
+  const smiteRanged=new Set("agni anhur anubis aphrodite apollo artemis artio baronsamedi cernunnos charon chiron chronos cupid danzaburou discordia eset houyi ishtar izanami janus jingwei kukulkan merlin morganlefay neith nuwa nut poseidon bari ra rama scylla sol ullr vulcan xbalanque yemoja zeus".split(" "));
   const godRows=Object.values(godCatalog||{});
   const atLevelOne=value=>{
     const keys=value?.keys||[];
@@ -451,9 +459,9 @@ async function syncSmite2() {
     const health=atLevelOne(stats.MaxHealth)||650,attack=atLevelOne(stats.InhandPower)||55;
     const physical=atLevelOne(stats.PhysicalProtection)||20,magical=atLevelOne(stats.MagicalProtection)||20;
     const speed=atLevelOne(stats.MovementSpeed)||350,attackRate=atLevelOne(stats.BaseAttackSpeed)||1;
-    const ranged=/ranged/i.test(meta.attackType||"");
+    const ranged=meta.attackType? /ranged/i.test(meta.attackType):smiteRanged.has(godKey);
     const damageTypes=Object.values(g.abilities||{}).map(a=>a.damageType).filter(Boolean);
-    const roles=[meta.role||"God",meta.pantheon||"Mythology",...(damageTypes.includes("magical")?["Magical"]:["Physical"])];
+    const roles=[meta.role||smiteRoles[godKey]||"God",meta.pantheon||"Mythology",...(damageTypes.includes("magical")?["Magical"]:["Physical"])];
     return {
       id:"smite2:"+String(g.god||"").toLowerCase().replace(/[^a-z0-9]+/g,"-"),
       name:g.god,game:"smite2",gameLabel:"SMITE 2",title:meta.pantheon||"SMITE 2",image:portrait,battleImage:portrait,
