@@ -76,7 +76,7 @@ function rankTier(rating:number,game?:GameId) {
     mlbb:[{name:"Warrior",at:0},{name:"Elite",at:800},{name:"Master",at:950},{name:"Grandmaster",at:1100},{name:"Epic",at:1250},{name:"Legend",at:1400},{name:"Mythic",at:1550},{name:"Mythical Honor",at:1700},{name:"Mythical Glory",at:1850},{name:"Mythical Immortal",at:2000}],
     hok:[{name:"Bronze",at:0},{name:"Silver",at:850},{name:"Gold",at:1000},{name:"Platinum",at:1150},{name:"Diamond",at:1300},{name:"Master",at:1450},{name:"Grandmaster",at:1600},{name:"King",at:1750},{name:"Mythic",at:1900}],
     "brawl-stars":[{name:"Bronze",at:0},{name:"Silver",at:900},{name:"Gold",at:1100},{name:"Diamond",at:1300},{name:"Mythic",at:1500},{name:"Legendary",at:1700},{name:"Masters",at:1900}],
-    smite2:[{name:"Clay",at:0},{name:"Amber",at:200},{name:"Bronze",at:800},{name:"Silver",at:1400},{name:"Gold",at:2000},{name:"Platinum",at:2600},{name:"Diamond",at:3200},{name:"Obsidian",at:3800},{name:"Master",at:4400},{name:"Demigod",at:5000},{name:"Deity",at:5500}],
+    smite2:[{name:"Clay",at:0},{name:"Amber",at:200},{name:"Bronze",at:900},{name:"Silver",at:1400},{name:"Gold",at:2000},{name:"Platinum",at:2600},{name:"Diamond",at:3200},{name:"Obsidian",at:3800},{name:"Master",at:4400},{name:"Demigod",at:5000},{name:"Deity",at:5500}],
     aov:[{name:"Bronze",at:0},{name:"Silver",at:800},{name:"Gold",at:1000},{name:"Platinum",at:1200},{name:"Diamond",at:1400},{name:"Veteran",at:1600},{name:"Master",at:1800},{name:"Conqueror",at:2000},{name:"Legendary",at:2200},{name:"Eternal Legend",at:2400}]
   };
   if(game){const ladder=ladders[game];if(ladder)return [...ladder].reverse().find(rank=>rating>=rank.at)?.name||ladder[0].name;}
