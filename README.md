@@ -21,7 +21,7 @@ Pick two characters from different MOBA universes and let them fight on a shared
 | Dota 2 | [OpenDota](https://api.opendota.com/api/heroStats) | Hero roster, base attributes, roles, attack type, movement and range |
 | League of Legends | [Riot Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) | Champion roster, portrait, role tags, base stats and ability names |
 | MLBB | [MLBBDex API](https://mlbbdex.com/en/api-doc) | Hero catalogue, roles, lanes, stats, skills and portrait artwork (community wiki; CC BY-SA attribution retained) |
-| Honor of Kings | [qing762 HoK API](https://github.com/qing762/honor-of-kings-api) + official Tencent hero pages | Hero metadata, skill names and official-page artwork where the page exposes an Open Graph image |
+| Honor of Kings | [Tencent official hero catalogue](https://pvp.qq.com/web201605/js/herolist.json) + official game.gtimg.cn portrait CDN | Hero metadata, skill names and official-page artwork where the page exposes an Open Graph image |
 | Brawl Stars | [BrawlAPI](https://brawlapi.com/) + [Brawlify CDN](https://github.com/Brawlify/CDN) | Brawlers, classes, rarity, descriptions, abilities and borderless PNG portraits |
 
 Run `npm run sync:heroes` to refresh supported rosters. The workflow also runs weekly. Source names, links, generated timestamps and hero portrait URLs are stored with the dataset. Brawl Stars combat attributes are provisional class-based estimates because the public roster feed does not expose a directly comparable MOBA stat sheet. HoK ratings are mapped into the prototype's shared scale; they are not official base stats.
