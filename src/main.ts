@@ -59,11 +59,22 @@ function getHeroPortrait(hero: Hero): HTMLImageElement | null {
   if (!source) return null;
   let image = portraitCache.get(source);
   if (!image) {
-    image = new Image();
-    image.decoding = "async";
-    image.onload = () => drawArena();
-    image.src = source;
-    portraitCache.set(source, image);
+    const created = new Image();
+    created.decoding = "async";
+    created.onload = () => drawArena();
+    created.onerror = () => {
+      // If the high-resolution arena asset is missing, fall back to the known picker portrait.
+      if (hero.image && hero.image !== source) {
+        created.onerror = () => { portraitCache.delete(source); drawArena(); };
+        created.src = hero.image;
+      } else {
+        portraitCache.delete(source);
+        drawArena();
+      }
+    };
+    created.src = source;
+    portraitCache.set(source, created);
+    image = created;
   }
   return image.complete && image.naturalWidth > 0 ? image : null;
 }
