@@ -113,11 +113,13 @@ async function syncHonorOfKings() {
   const mapped = rows.map(h => {
     const id = Number(h.ename);
     const image = h.iconUrl || (id ? `https://game.gtimg.cn/images/yxzj/img201606/heroimg/${id}/${id}.jpg` : undefined);
-    const roles = [h.hero_type, h.new_type].filter(Boolean).map(String);
+    const roleNames = { "1":"Fighter", "2":"Mage", "3":"Tank", "4":"Assassin", "5":"Marksman", "6":"Support" };
+    const roles = [h.hero_type, h.new_type].filter(Boolean).map(value => roleNames[String(value)] || String(value));
+    const attackType = roles.some(role => ["Mage", "Marksman", "Support"].includes(role)) ? "ranged" : "melee";
     return {
       id: `hok:${id || encodeURIComponent(h.cname)}`, name: h.cname || String(h.ename),
       game: "hok", gameLabel: "Honor of Kings", title: h.title || h.cname,
-      image, roles, attackType: "melee",
+      image, roles, attackType,
       stats: { health: 700, attack: 58, armor: 28, speed: 330, range: 170, attackRate: 1.65 },
       abilities: [], source: "Tencent / Honor of Kings official hero catalogue", sourceUrl: url,
       description: h.skin_name || ""
