@@ -1,6 +1,6 @@
 import type { GameItem, Hero, HeroAbility } from "./types";
 
-export type CombatKind = "hit" | "ability" | "critical" | "block" | "system" | "purchase" | "gadget" | "passive";
+export type CombatKind = "hit" | "ability" | "critical" | "block" | "system" | "purchase" | "gadget" | "passive" | "buff";
 export interface ArenaObstacle { id:string; x1:number; x2:number; d1:number; d2:number; kind:"crate"|"rock"|"pillar"; }
 export const ARENA_OBSTACLES:ArenaObstacle[]=[
   {id:"west-ruin",x1:.405,x2:.455,d1:.38,d2:.57,kind:"rock"},
@@ -14,7 +14,7 @@ export interface Fighter {
   attackCooldown:number;abilityCooldown:number;abilityIndex:number;blockCooldown:number;flash:number;recoil:number;
   action:"idle"|"walk"|"attack"|"cast"|"block"|"hit"|"victory";actionTime:number;
   lastDamage:number;lastBlocked:number;popupText:string;popupTime:number;popupKind:"hit"|"critical"|"block"|"ability"|"none";
-  purchasedItems:GameItem[];lastPurchaseAt:number;purchaseCount:number;lastGadgetAt:number;gadgetCount:number;
+  purchasedItems:GameItem[];lastPurchaseAt:number;purchaseCount:number;lastGadgetAt:number;gadgetCount:number;powerCubes:number;lastPowerCubeAt:number;
 }
 export interface BattleEvent{time:number;text:string;side:"left"|"right"|"system";kind:CombatKind;amount?:number;icon?:string;itemId?:string}
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
@@ -62,7 +62,7 @@ export class Duel{
  constructor(left:Hero,right:Hero,items:GameItem[]=[]){
   this.items=items;
   this.fighters=[
-   {hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.19,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:2.4,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0},
+   {hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.19,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:2.4,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1},
    {hero:right,hp:right.stats.health,maxHp:right.stats.health,x:.81,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:4.2,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0}
   ];
   this.log("THE BELL RINGS — FIGHT!","system","system");
@@ -74,7 +74,7 @@ export class Duel{
   this.events.unshift({time:this.elapsed,text,side,kind,amount,icon,itemId});this.events=this.events.slice(0,24);
  }
  private damage(attacker:Fighter,target:Fighter,base:number,kind:"hit"|"ability"){
-  const raw=base*(.88+Math.random()*.24),critical=kind==="hit"&&Math.random()<.14;
+  const raw=base*(1+attacker.powerCubes*.1)*(.88+Math.random()*.24),critical=kind==="hit"&&Math.random()<.14;
   const amount=Math.max(1,raw*(critical?1.75:1)*100/(100+Math.max(0,target.hero.stats.armor)*.8));
   if(target.blockCooldown<=0&&Math.random()<.19){
    const blocked=Math.round(amount*.72),dealt=amount-blocked;target.lastBlocked=blocked;target.popupText="BLOCK";target.popupTime=.82;target.popupKind="block";
@@ -113,6 +113,13 @@ export class Duel{
   f.action="cast";f.actionTime=.42;f.popupText=selected.name.toUpperCase().slice(0,16);f.popupTime=.85;f.popupKind="ability";
   this.log(f.hero.name+" activates gadget: "+selected.name,f.side,"gadget",undefined,selected.icon);
  }
+ private maybePowerCube(f:Fighter){
+  if(f.hero.game!=="brawl-stars"||f.powerCubes>=5||this.elapsed<12||this.elapsed-f.lastPowerCubeAt<17)return;
+  f.powerCubes++;f.lastPowerCubeAt=this.elapsed;
+  f.maxHp+=400;f.hp+=400;
+  f.popupText="POWER CUBE +1";f.popupTime=1.05;f.popupKind="ability";
+  this.log(f.hero.name+" picked up a Power Cube · +400 max HP · +10% attack (stack "+f.powerCubes+")",f.side,"buff",f.powerCubes);
+ }
  private castAbility(f:Fighter,target:Fighter){
   const abilities=activeAbilities(f.hero);
   if(!abilities.length||f.abilityCooldown>0||target.hp<=0)return;
@@ -129,7 +136,7 @@ export class Duel{
    const f=this.fighters[i],target=this.fighters[1-i];
    f.attackCooldown-=dt;f.abilityCooldown-=dt;f.blockCooldown-=dt;f.flash=Math.max(0,f.flash-dt);f.recoil=Math.max(0,f.recoil-dt*.12);f.popupTime=Math.max(0,f.popupTime-dt);f.actionTime=Math.max(0,f.actionTime-dt);
    if(f.actionTime===0&&["attack","cast","block","hit"].includes(f.action))f.action="idle";
-   this.maybePurchase(f);this.maybeGadget(f);
+   this.maybePurchase(f);this.maybeGadget(f);this.maybePowerCube(f);
    let distance=metric(f.x,f.depth,target.x,target.depth),reach=f.hero.attackType==="melee"?.115:.245;
    if(distance>reach){this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35));if(f.action==="idle")f.action="walk";}
    else if(distance<reach*.58){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,.07,.93);}
