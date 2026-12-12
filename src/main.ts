@@ -250,6 +250,116 @@ function renderCompare() {
   }).join("") + '<p class="normalization-note">Cross-game stats are a prototype conversion, not an official balance model. The same normalized rules are applied to both fighters.</p>';
 }
 
+function renderRanked() {
+  const key=queueKey(),rating=queueRating(key),wins=rankProfile.wins[key]||0,losses=rankProfile.losses[key]||0,played=rankProfile.played[key]||0;
+  $("queue-cross").classList.toggle("active",rankedQueue==="cross");
+  $("queue-discipline").classList.toggle("active",rankedQueue==="discipline");
+  $("discipline-row").classList.toggle("visible",rankedQueue==="discipline");
+  ($("ranked-discipline") as HTMLSelectElement).value=rankedDiscipline;
+  $("ranked-current").innerHTML=`<div class="rank-current-head"><span>${escapeHtml(queueLabel(key))} LADDER</span><b>${rating} MMR</b></div><div class="rank-emblem">${rankTier(rating)}</div><div class="rank-progress"><i style="width:${Math.max(0,Math.min(100,(rating%200)/2))}%"></i></div><div class="rank-record"><span>${wins} WINS</span><span>${losses} LOSSES</span><span>${played} MATCHES</span></div>`;
+  const keys=["cross","discipline:dota2","discipline:lol","discipline:mlbb","discipline:hok","discipline:brawl-stars"];
+  $("rank-boards").innerHTML=`<div class="rank-board-title">YOUR LADDERS</div>`+keys.map(itemKey=>`<div class="rank-board-row ${itemKey===key?"current":""}"><span>${escapeHtml(queueLabel(itemKey))}</span><b>${rankProfile.ratings[itemKey]??1000}</b><small>${rankTier(rankProfile.ratings[itemKey]??1000)}</small></div>`).join("");
+  renderRankedHeroGrid();
+  renderRankedPreview();
+}
+
+function renderRankedHeroGrid() {
+  const q=(($("ranked-search") as HTMLInputElement)?.value||"").toLowerCase();
+  const pool=heroes.filter(hero=>(rankedQueue==="cross"||hero.game===rankedDiscipline)&&(`${hero.name} ${hero.title} ${hero.gameLabel} ${hero.roles.join(" ")}`).toLowerCase().includes(q));
+  $("ranked-hero-count").textContent=pool.length+" HEROES";
+  $("ranked-hero-grid").innerHTML=pool.map(hero=>`<button class="ranked-hero-card ${rankedChosenHeroId===hero.id?"selected":""}" data-ranked-hero="${escapeHtml(hero.id)}"><span class="ranked-card-art">${hero.image?`<img src="${escapeHtml(hero.image)}" alt="" loading="lazy"/>`:""}<i>${escapeHtml(hero.gameLabel)}</i></span><b>${escapeHtml(hero.name)}</b><small>${escapeHtml(hero.roles.slice(0,2).join(" · ")||hero.title)}</small></button>`).join("")||`<div class="no-results">No heroes in this queue.</div>`;
+  $("ranked-hero-grid").querySelectorAll<HTMLButtonElement>("[data-ranked-hero]").forEach(button=>button.addEventListener("click",()=>pickRankedHero(button.dataset.rankedHero!)));
+}
+
+function pickRankedHero(heroId:string) {
+  const player=heroes.find(hero=>hero.id===heroId);
+  if(!player)return;
+  const pool=heroes.filter(hero=>hero.id!==heroId&&(rankedQueue==="cross"||hero.game===rankedDiscipline));
+  const opponent=pickRandom(pool);
+  if(!opponent){$("ranked-match-preview").innerHTML=`<span>NO OPPONENTS</span><b>There are no eligible opponents in this queue.</b>`;return;}
+  rankedChosenHeroId=player.id;rankedOpponentId=opponent.id;
+  leftId=player.id;rightId=opponent.id;activeSide="left";
+  const key=queueKey(),current=queueRating(key),opponentRating=Math.max(600,Math.min(2400,current+Math.round(Math.random()*200-100)));
+  resetDuel();
+  rankedSession={queueKey:key,opponentRating,settled:false};
+  renderGrid();renderSelection();renderRanked();
+  $("ranked-fight").removeAttribute("disabled");
+}
+
+function renderRankedPreview() {
+  const player=heroes.find(hero=>hero.id===rankedChosenHeroId),opponent=heroes.find(hero=>hero.id===rankedOpponentId);
+  if(!player||!opponent){$("ranked-match-preview").innerHTML=`<span>OPPONENT PICK</span><b>Choose your hero to reveal the opponent.</b>`;$("ranked-fight").setAttribute("disabled","true");return;}
+  $("ranked-match-preview").innerHTML=`<div class="ranked-preview-player blue"><small>YOUR PICK</small>${player.image?`<img src="${escapeHtml(player.image)}" alt=""/>`:""}<b>${escapeHtml(player.name)}</b><span>${escapeHtml(player.gameLabel)}</span></div><strong>VS</strong><div class="ranked-preview-player red"><small>RANDOM OPPONENT</small>${opponent.image?`<img src="${escapeHtml(opponent.image)}" alt=""/>`:""}<b>${escapeHtml(opponent.name)}</b><span>${escapeHtml(opponent.gameLabel)}</span></div>`;
+  $("ranked-fight").removeAttribute("disabled");
+}
+
+function settleRankedMatch() {
+  if(!rankedSession||rankedSession.settled||!duel?.finished||!duel.winner)return;
+  rankedSession.settled=true;
+  const key=rankedSession.queueKey,before=queueRating(key),expected=1/(1+Math.pow(10,(rankedSession.opponentRating-before)/400));
+  const won=duel.winner.side==="left",delta=Math.round(32*((won?1:0)-expected)),after=Math.max(100,before+delta);
+  rankProfile.ratings[key]=after;rankProfile.played[key]=(rankProfile.played[key]||0)+1;
+  if(won)rankProfile.wins[key]=(rankProfile.wins[key]||0)+1;else rankProfile.losses[key]=(rankProfile.losses[key]||0)+1;
+  saveRankProfile();
+  $("battle-status").textContent=`RANKED ${won?"VICTORY":"DEFEAT"} · ${delta>=0?"+":""}${delta} MMR`;
+  $("arena-result").innerHTML+=`<small class="rank-result">${won?"+" : ""}${delta} MMR · ${rankTier(after)} · ${after} TOTAL</small>`;
+  renderRanked();
+}
+
+function renderItemFilters() {
+  const options=[{id:"all",label:"All"} ,...games.filter(game=>game.id!=="all").map(game=>({id:game.id,label:game.label}))];
+  $("item-filters").innerHTML=options.map(option=>`<button class="database-filter ${itemGameFilter===option.id?"selected":""}" data-item-game="${option.id}">${escapeHtml(option.label)}</button>`).join("");
+  $("item-filters").querySelectorAll<HTMLButtonElement>("[data-item-game]").forEach(button=>button.addEventListener("click",()=>{itemGameFilter=button.dataset.itemGame as GameId|"all";renderItemFilters();renderItemDatabase();}));
+}
+
+function renderItemDatabase() {
+  const filtered=gameItems.filter(item=>(itemGameFilter==="all"||item.game===itemGameFilter)&&(`${item.name} ${item.nativeName||""} ${item.description||""} ${(item.stats||[]).join(" ")} ${(item.tags||[]).join(" ")}`).toLowerCase().includes(itemQuery.toLowerCase()));
+  $("item-total").textContent=gameItems.length+" ITEMS";
+  $("item-grid").innerHTML=filtered.map(item=>`<button class="database-card ${selectedItemId===item.id?"selected":""}" data-item-id="${escapeHtml(item.id)}"><span class="database-card-icon">${item.icon?`<img src="${escapeHtml(item.icon)}" alt="" loading="lazy"/>`:`<b>${escapeHtml(item.name.slice(0,2).toUpperCase())}</b>`}</span><span class="database-card-copy"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.game)} · ${escapeHtml(item.category||item.kind)}</small></span><i>${item.cost?numberFormat(item.cost):item.kind.toUpperCase()}</i></button>`).join("")||`<div class="no-results">No items match this search.</div>`;
+  $("item-grid").querySelectorAll<HTMLButtonElement>("[data-item-id]").forEach(button=>button.addEventListener("click",()=>{selectedItemId=button.dataset.itemId!;renderItemDatabase();renderItemDetail();}));
+  if(!selectedItemId||!filtered.some(item=>item.id===selectedItemId))selectedItemId=filtered[0]?.id||"";
+  renderItemDetail();
+}
+
+function renderItemDetail() {
+  const item=gameItems.find(entry=>entry.id===selectedItemId);
+  if(!item){$("item-detail").innerHTML=`<div class="detail-empty">Select an item to inspect its stats.</div>`;return;}
+  const stats=item.stats?.length?item.stats:(item.description?[item.description]:[]);
+  $("item-detail").innerHTML=`<div class="detail-art item-detail-art">${item.icon?`<img src="${escapeHtml(item.icon)}" alt=""/>`:""}</div><span class="eyebrow">${escapeHtml(item.game)} · ${escapeHtml(item.category||item.kind)}</span><h2>${escapeHtml(item.name)}</h2>${item.nativeName?`<small class="native-name">${escapeHtml(item.nativeName)}</small>`:""}<div class="detail-cost">${item.cost?numberFormat(item.cost)+" GOLD":"NO SHOP PRICE"}</div><h3>STATS & EFFECTS</h3><div class="detail-stat-list">${stats.map(stat=>`<div>${escapeHtml(stat)}</div>`).join("")||`<div>No stat lines in the source feed.</div>`}</div><p>${escapeHtml(item.description||"No additional description supplied.")}</p><small class="detail-source">SOURCE · ${escapeHtml(item.source||"Unknown")}</small>`;
+}
+
+function renderHeroDbFilters() {
+  const options=[{id:"all",label:"All universes"},...games.filter(game=>game.id!=="all").map(game=>({id:game.id,label:game.label}))];
+  $("hero-db-filters").innerHTML=options.map(option=>`<button class="database-filter ${databaseHeroFilter===option.id?"selected":""}" data-hero-game="${option.id}">${escapeHtml(option.label)}</button>`).join("");
+  $("hero-db-filters").querySelectorAll<HTMLButtonElement>("[data-hero-game]").forEach(button=>button.addEventListener("click",()=>{databaseHeroFilter=button.dataset.heroGame as GameId|"all";renderHeroDbFilters();renderHeroDatabase();}));
+}
+
+function renderHeroDatabase() {
+  const filtered=heroes.filter(hero=>(databaseHeroFilter==="all"||hero.game===databaseHeroFilter)&&(`${hero.name} ${hero.nativeName||""} ${hero.title} ${hero.gameLabel} ${hero.roles.join(" ")} ${hero.lore||""} ${hero.description||""}`).toLowerCase().includes(databaseHeroQuery.toLowerCase()));
+  $("database-hero-total").textContent=heroes.length+" HEROES";
+  $("hero-db-grid").innerHTML=filtered.map(hero=>`<button class="database-card hero-database-card ${selectedDatabaseHeroId===hero.id?"selected":""}" data-db-hero="${escapeHtml(hero.id)}"><span class="database-card-icon">${hero.image?`<img src="${escapeHtml(hero.image)}" alt="" loading="lazy"/>`:""}</span><span class="database-card-copy"><b>${escapeHtml(hero.name)}</b><small>${escapeHtml(hero.gameLabel)} · ${escapeHtml(hero.roles.slice(0,2).join(" / ")||hero.title)}</small></span><i>OPEN</i></button>`).join("")||`<div class="no-results">No heroes match this search.</div>`;
+  $("hero-db-grid").querySelectorAll<HTMLButtonElement>("[data-db-hero]").forEach(button=>button.addEventListener("click",()=>{selectedDatabaseHeroId=button.dataset.dbHero!;renderHeroDatabase();renderHeroDetail();}));
+  if(!filtered.some(hero=>hero.id===selectedDatabaseHeroId))selectedDatabaseHeroId=filtered[0]?.id||"";
+  renderHeroDetail();
+}
+
+function renderHeroDetail() {
+  const hero=heroes.find(entry=>entry.id===selectedDatabaseHeroId);
+  if(!hero){$("hero-db-detail").innerHTML=`<div class="detail-empty">Select a hero to read their story and choose them.</div>`;return;}
+  const art=hero.battleImage||hero.image,lore=hero.lore||hero.description||"No lore or biography is available from the current source.";
+  const abilities=hero.abilityDetails||[];
+  $("hero-db-detail").innerHTML=`<div class="hero-detail-art">${art?`<img src="${escapeHtml(art)}" alt=""/>`:""}</div><span class="eyebrow">${escapeHtml(hero.gameLabel)} · ${escapeHtml(hero.roles.join(" / "))}</span><h2>${escapeHtml(hero.name)}</h2><p class="hero-detail-title">${escapeHtml(hero.title)}</p><h3>LORE / BIO</h3><p class="hero-lore">${escapeHtml(lore)}</p>${hero.loreSource?`<small class="detail-source">LORE · ${escapeHtml(hero.loreSource)}</small>`:""}<div class="hero-stat-grid">${Object.entries(hero.stats).map(([label,value])=>`<div><small>${escapeHtml(label)}</small><b>${numberFormat(value)}</b></div>`).join("")}</div><h3>ABILITIES</h3><div class="hero-ability-list">${abilities.map(ability=>`<div class="hero-ability-row">${ability.icon?`<img src="${escapeHtml(ability.icon)}" alt=""/>`:""}<span><b>${escapeHtml(ability.name)}</b><small>${escapeHtml(ability.kind)} · ${escapeHtml(ability.description||"")}</small></span></div>`).join("")||`<p>No verified ability data.</p>`}</div><small class="detail-source">DATA · ${escapeHtml(hero.source)}</small><div class="hero-detail-actions"><button id="hero-db-pick">PICK IN ARENA</button><button id="hero-db-ranked">USE IN RANKED</button></div>`;
+  $("hero-db-pick").addEventListener("click",()=>pickHeroForArena(hero.id));
+  $("hero-db-ranked").addEventListener("click",()=>{switchView("ranked");if(rankedQueue==="discipline"&&rankedDiscipline!==hero.game&&hero.game!=="custom")rankedDiscipline=hero.game;pickRankedHero(hero.id);});
+}
+
+function pickHeroForArena(heroId:string) {
+  if(heroId===rightId&&activeSide==="left"||heroId===leftId&&activeSide==="right"){const temp=leftId;leftId=rightId;rightId=temp;}
+  else if(activeSide==="left")leftId=heroId;else rightId=heroId;
+  rankedSession=null;rankedChosenHeroId="";rankedOpponentId="";
+  resetDuel();renderGrid();renderSelection();switchView("arena");
+}
+
 function resetDuel() {
   if (animation) cancelAnimationFrame(animation);
   stopArenaIdleAnimation();
