@@ -35,6 +35,7 @@ export interface Hero {
   title: string;
   image?: string;
   battleImage?: string;
+  battleVideo?: string;
   roles: string[];
   attackType: "melee" | "ranged";
   stats: {
