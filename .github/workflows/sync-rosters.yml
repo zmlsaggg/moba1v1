@@ -1,6 +1,12 @@
 name: Sync hero rosters
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-heroes.mjs"
+      - "package.json"
+      - ".github/workflows/sync-rosters.yml"
   schedule:
     - cron: "23 5 * * 1"
 permissions:
@@ -13,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
+      - run: npm install
       - run: npm run sync:heroes
       - name: Commit refreshed rosters
         run: |
