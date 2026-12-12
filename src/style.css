@@ -269,3 +269,25 @@
  .map-select-wrap select{max-width:130px}
  .arena-head{align-items:flex-start}
 }
+
+.map-stage-result{display:flex;align-items:center;gap:12px;min-width:0}
+.map-stage-result>b{font:800 22px "Barlow Condensed";color:#f4f0e5}
+.map-thumb{display:block;flex:0 0 58px;width:58px;height:34px;border:1px solid #ffffff55;box-shadow:0 4px 12px #0006;position:relative;overflow:hidden;background:#31443e}
+.map-thumb:before,.map-thumb:after{content:"";position:absolute;inset:auto}
+.map-thumb.forest{background:linear-gradient(160deg,#8cae82 0 25%,#365b43 26% 62%,#7d8b63 63%)}
+.map-thumb.forest:before{width:80px;height:22px;left:-8px;top:3px;background:linear-gradient(130deg,transparent 0 25%,#254535 26% 48%,transparent 49%);border-radius:50%}
+.map-thumb.ice{background:linear-gradient(160deg,#d9f4f4,#7aa8bd 52%,#355d78)}
+.map-thumb.ice:before{left:0;top:0;width:100%;height:100%;background:linear-gradient(135deg,transparent 0 28%,#f2ffff 29% 42%,transparent 43%),linear-gradient(45deg,transparent 0 54%,#e6fbff 55% 68%,transparent 69%)}
+.map-thumb.volcano{background:linear-gradient(160deg,#4a1f27,#f0783c 52%,#201a20)}
+.map-thumb.volcano:before{left:17px;top:-2px;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:29px solid #241e24}
+.map-thumb.desert{background:linear-gradient(160deg,#e7bd7e,#c17b4e 58%,#7b513d)}
+.map-thumb.desert:before{left:-10px;bottom:-18px;width:90px;height:30px;border-radius:50%;background:#f0d39a}
+.map-thumb.ocean{background:linear-gradient(160deg,#5fd0c5,#1e657b 55%,#14364c)}
+.map-thumb.ocean:before{left:0;top:10px;width:100%;height:2px;background:#a5fff0;box-shadow:0 7px 0 #8be6dc,0 14px 0 #56b5b2}
+.map-thumb.night{background:linear-gradient(160deg,#161a3e,#48467d 55%,#131a2d)}
+.map-thumb.night:before{left:4px;bottom:0;width:7px;height:20px;background:#222b53;box-shadow:10px -8px 0 #252e5b,22px -2px 0 #303666,34px -12px 0 #252e5b,44px -5px 0 #303666}
+.map-reel-track{align-items:stretch}
+.map-reel-card{height:46px;min-height:46px;display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:12px;width:100%;padding:0 12px;border-bottom:1px solid #ffffff12}
+.map-reel-card>b{font:800 19px "Barlow Condensed";letter-spacing:.7px;color:#f4e8c9;text-transform:uppercase;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-reel-card .map-thumb{height:32px}
+.opponent-reel-fallback{grid-row:span 2;width:68px;height:76px;display:grid;place-items:center;background:linear-gradient(145deg,#283f4b,#131c2a);border:1px solid #718c90;color:#e9dfc7;font:800 26px "Barlow Condensed";font-style:normal}
