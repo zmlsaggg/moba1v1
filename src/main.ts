@@ -36,14 +36,32 @@ let rankedSession: { queueKey:string; opponentRating:number; settled:boolean } |
 let rankedPhase:"idle"|"searching"|"map"|"pick"|"opponent"="idle";
 let selectedMapId=DEFAULT_ARENA_MAP.id;
 let rankedMapId=DEFAULT_ARENA_MAP.id;
-const rankStorageKey = "moba1v1-ranked-v2";
+const rankStorageKey = "hero-versus-ranked-v1";
+const rankIntegrityKey = rankStorageKey+":integrity";
 interface RankedProfile { ratings: Record<string,number>; wins: Record<string,number>; losses: Record<string,number>; played: Record<string,number> }
 let rankProfile: RankedProfile = loadRankProfile();
 function loadRankProfile(): RankedProfile {
   const empty: RankedProfile = { ratings:{}, wins:{}, losses:{}, played:{} };
-  try { const parsed = JSON.parse(localStorage.getItem(rankStorageKey)||"null"); return parsed ? { ratings:parsed.ratings||{},wins:parsed.wins||{},losses:parsed.losses||{},played:parsed.played||{} } : empty; } catch { return empty; }
+  try {
+    const raw=localStorage.getItem(rankStorageKey);
+    if(!raw)return empty;
+    const checksum=localStorage.getItem(rankIntegrityKey);
+    if(checksum&&checksum!==hashText("moba1v1:"+raw).toString(16)){
+      localStorage.removeItem(rankStorageKey);localStorage.removeItem(rankIntegrityKey);
+      return empty;
+    }
+    const parsed=JSON.parse(raw);
+    const safe=(source:Record<string,unknown>,fallback:number,min:number,max:number)=>Object.fromEntries(Object.entries(source||{}).filter(([,v])=>Number.isFinite(Number(v))).map(([k,v])=>[k,Math.max(min,Math.min(max,Math.round(Number(v))))]));
+    return {ratings:safe(parsed.ratings,1000,100,3000),wins:safe(parsed.wins,0,0,1000000),losses:safe(parsed.losses,0,0,1000000),played:safe(parsed.played,0,0,1000000)};
+  } catch { return empty; }
 }
-function saveRankProfile() { try { localStorage.setItem(rankStorageKey,JSON.stringify(rankProfile)); } catch { /* browser storage may be disabled */ } }
+function saveRankProfile() {
+  try {
+    const raw=JSON.stringify(rankProfile);
+    localStorage.setItem(rankStorageKey,raw);
+    localStorage.setItem(rankIntegrityKey,hashText("moba1v1:"+raw).toString(16));
+  } catch { /* browser storage may be disabled */ }
+}
 function queueKey() { return rankedQueue === "cross" ? "cross" : "discipline:"+rankedDiscipline; }
 function queueLabel(key:string) { return key === "cross" ? "Cross-Universe" : games.find(g=>g.id===key.replace("discipline:",""))?.label || "Discipline"; }
 function queueGame(key:string):GameId|undefined{return key==="cross"?undefined:key.replace("discipline:","") as GameId;}
@@ -669,7 +687,7 @@ $("queue-discipline").addEventListener("click",()=>{rankedQueue="discipline";ran
 $("ranked-discipline").addEventListener("change",event=>{rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";$("ranked-hero-grid").hidden=true;renderRanked();});
 $("ranked-search").addEventListener("input",()=>renderRankedHeroGrid());
 $("find-ranked-game").addEventListener("click",()=>void findRankedGame());
-$("ranked-fight").addEventListener("click",()=>{if(!rankedSession||!rankedChosenHeroId||!rankedOpponentId)return;selectedMapId=rankedMapId;($("arena-map-select") as HTMLSelectElement).value=selectedMapId;switchView("arena");resetDuel();startDuel();});
+$("ranked-fight").addEventListener("click",()=>{if(!rankedSession||!rankedChosenHeroId||!rankedOpponentId)return;selectedMapId=rankedMapId;rankedPhase="idle";($("arena-map-select") as HTMLSelectElement).value=selectedMapId;switchView("arena");resetDuel();startDuel();});
 $("item-search").addEventListener("input",event=>{itemQuery=(event.target as HTMLInputElement).value;renderItemDatabase();});
 $("database-hero-search").addEventListener("input",event=>{databaseHeroQuery=(event.target as HTMLInputElement).value;renderHeroDatabase();});
 $("hero-search").addEventListener("input", e => { query = (e.target as HTMLInputElement).value; renderGrid(); });
