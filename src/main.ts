@@ -326,7 +326,7 @@ $("hero-import").addEventListener("change", async e => {
     const incoming: Hero[] = Array.isArray(parsed) ? parsed : Array.isArray(parsed.heroes) ? parsed.heroes : [parsed];
     const valid = incoming.filter(h => h && typeof h.id==="string" && typeof h.name==="string" && h.stats && Number(h.stats.health)>0 && Number(h.stats.attack)>0);
     if (!valid.length) throw new Error("No valid heroes found. Expected a hero object or { heroes: [...] }.");
-    for(const h of valid){h.game ??= "custom";h.gameLabel ??= "Custom";h.title ??= h.name;h.roles ??= ["Custom"];h.attackType ??= "melee";h.abilities ??= ["Signature ability"];h.source ??= "User import";h.sourceUrl ??= "local JSON";h.stats.armor ??= 0;h.stats.speed ??= 300;h.stats.range ??= 150;h.stats.attackRate ??= 1.5;}
+    for(const h of valid){h.game ??= "custom";h.gameLabel ??= "Custom";h.title ??= h.name;h.roles ??= ["Custom"];h.attackType ??= "melee";h.abilities ??= [];h.source ??= "User import";h.sourceUrl ??= "local JSON";h.stats.armor ??= 0;h.stats.speed ??= 300;h.stats.range ??= 150;h.stats.attackRate ??= 1.5;}
     heroes = [...heroes.filter(h=>!valid.some(n=>n.id===h.id)),...valid];
     gameFilter = "all"; renderFilters(); renderGrid(); renderSelection();
     alert(`Imported ${valid.length} hero(es).`);
