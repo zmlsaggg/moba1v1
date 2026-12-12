@@ -66,9 +66,9 @@ async function syncDota() {
     const abilityDetails = [...new Set(keys)].slice(0, 6).map(key => {
       const meta = abilityConstants[key] || {};
       const name = meta.dname || meta.name || key.replace(/^[a-z0-9]+_/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      return { id:key, name, kind:"active", icon: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${key}.png`, description:cleanText(meta.desc || meta.dname || ""), cooldown:Number(String(meta.cd || "").split(" ")[0]) || undefined, source:"OpenDota constants" };
+      return { id:key, name, kind:(/PASSIVE/i.test(String(meta.behavior||""))||/passive/i.test(cleanText(meta.desc||""))?"passive":"active"), icon: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${key}.png`, description:cleanText(meta.desc || meta.dname || ""), cooldown:Number(String(meta.cd || "").split(" ")[0]) || undefined, source:"OpenDota constants" };
     });
-    const passives = abilityDetails.filter(a => /passive/i.test(a.description)).map(a => ({...a,kind:"passive"}));
+    const passives = abilityDetails.filter(a => a.kind === "passive");
     return {
       id: `dota2:${short}`, name: h.localized_name || h.name,
       game:"dota2",gameLabel:"Dota 2",title:h.localized_name||h.name,
@@ -76,7 +76,7 @@ async function syncDota() {
       battleImage:undefined,
       roles:h.roles||[],attackType:String(h.attack_type).toLowerCase()==="ranged"?"ranged":"melee",
       stats:{health,attack:avgAttack,armor:((Number(h.base_armor)||0)+(Number(h.base_agi)||0)/6)*6,speed:Number(h.move_speed)||300,range:Number(h.attack_range)||150,attackRate:Number(h.attack_rate)||1.7},
-      abilities:abilityDetails.map(a=>a.name),abilityDetails,
+      abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
       source:"OpenDota",sourceUrl:url
     };
   });
@@ -84,7 +84,7 @@ async function syncDota() {
   const items = Object.entries(itemConstants || {}).map(([key,item]) => ({
     id:`dota2:${key}`,game:"dota2",name:item.dname||item.name||key.replace(/^item_/,"").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()),
     kind:"item",category:item.qual||"Equipment",cost:Number(item.cost)||0,
-    icon:item.img? `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/items/${item.img.split("/").pop().replace(".png","")}_lg.png`: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${key}.png`,
+    icon:`https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${key.replace(/^item_/,"")}.png`,
     description:cleanText(item.desc||item.notes||""),tags:[item.qual,item.dmg_type].filter(Boolean),source:"OpenDota item constants"
   }));
   const feedItems = itemFeed?.result?.data?.itemabilities || itemFeed?.data?.itemabilities || [];
@@ -160,7 +160,7 @@ async function syncMlbb() {
   const itemRows=Array.isArray(itemPayload.data)?itemPayload.data:Object.values(itemPayload.data||{});
   const items=itemRows.map(item=>({
     id:`mlbb:${item.id||item.slug||item.name}`,game:"mlbb",name:item.name,kind:"item",category:item.category||item.type||"Equipment",
-    cost:Number(item.price||item.cost||item.price?.gold)||0,
+    cost:Number(item.price?.gold ?? item.price ?? item.cost ?? item.total_price)||0,
     icon:item.image?(item.image.startsWith("http")?item.image:base+item.image):item.icon?(item.icon.startsWith("http")?item.icon:base+item.icon):undefined,
     description:cleanText(item.passive||item.description||item.stats||""),tags:[item.category,item.type].filter(Boolean),
     source:"MLBBDex / Mobile Legends Wiki (CC BY-SA attribution)"
