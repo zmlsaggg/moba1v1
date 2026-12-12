@@ -67,6 +67,7 @@ function queueKey() { return rankedQueue === "cross" ? "cross" : "discipline:"+r
 function queueLabel(key:string) { return key === "cross" ? "Cross-Universe" : games.find(g=>g.id===key.replace("discipline:",""))?.label || "Discipline"; }
 function queueGame(key:string):GameId|undefined{return key==="cross"?undefined:key.replace("discipline:","") as GameId;}
 function currentMap(){return ARENA_MAPS.find(map=>map.id===selectedMapId)||DEFAULT_ARENA_MAP;}
+function currentMapBounds():[number,number]{const size=currentMap().size;return size==="compact"?[.2,.8]:size==="wide"?[.05,.95]:[.1,.9];}
 const wait=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
 function rankTier(rating:number,game?:GameId) {
   const ladders:Partial<Record<GameId,{name:string;at:number}[]>>={
@@ -451,7 +452,7 @@ function pickHeroForArena(heroId:string) {
 function resetDuel() {
   if (animation) cancelAnimationFrame(animation);
   stopArenaIdleAnimation();
-  duel = new Duel(getHero(leftId), getHero(rightId), gameItems, currentMap().obstacles);
+  duel = new Duel(getHero(leftId), getHero(rightId), gameItems, currentMap().obstacles, currentMapBounds());
   $("arena-result").classList.remove("show");
   $("arena-clock").textContent = "00:00";
   $("battle-status").textContent = "READY TO FIGHT";
