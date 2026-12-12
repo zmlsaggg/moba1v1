@@ -369,15 +369,32 @@ async function syncBrawlStars() {
 
 async function main() {
   const old=JSON.parse(await readFile(OUTPUT,"utf8").catch(()=>"{\"heroes\":[],\"sources\":[]}"));
-  previousHeroLore=new Map((old.heroes||[]).filter(hero=>hero.lore).map(hero=>[hero.id,hero.lore]));
+  previousHeroLore=new Map((old.heroes||[]).filter(hero=>hero.lore).map(hero=>[hero.id,cleanText(hero.lore)]));
   const oldItems=JSON.parse(await readFile(ITEMS_OUTPUT,"utf8").catch(()=>"{\"items\":[],\"sources\":[]}"));
   hokSkillTranslations=JSON.parse(await readFile(new URL("../data/hok-skill-translation-cache.json",import.meta.url),"utf8").catch(()=>"{}"));
   const results=await Promise.allSettled([syncDota(),syncLeague(),syncMlbb(),syncHonorOfKings(),syncBrawlStars()]);
   const failedGames=new Set(results.map((result,index)=>result.status==="rejected"?["dota2","lol","mlbb","hok","brawl-stars"][index]:null).filter(Boolean));
   for(const failure of results.filter(r=>r.status==="rejected"))console.warn("Source unavailable; preserving previous data:",failure.reason?.message||failure.reason);
-  const syncedGames=new Set(heroes.map(h=>h.game));
+  const oldHeroesById=new Map((old.heroes||[]).map(hero=>[hero.id,hero]));
+  const refreshedHeroes=heroes.map(hero=>{
+    const previous=oldHeroesById.get(hero.id);
+    if(!previous)return hero;
+    return {
+      ...previous,
+      ...hero,
+      battleImage:hero.battleImage||previous.battleImage,
+      battleVideo:hero.battleVideo||previous.battleVideo,
+      description:hero.description||previous.description,
+      lore:hero.lore||previous.lore||"",
+      nativeLore:hero.nativeLore||previous.nativeLore,
+      loreSource:hero.loreSource||previous.loreSource,
+      abilities:hero.abilities?.length?hero.abilities:(previous.abilities||[]),
+      abilityDetails:hero.abilityDetails?.length?hero.abilityDetails:(previous.abilityDetails||[])
+    };
+  });
+  const syncedGames=new Set(refreshedHeroes.map(h=>h.game));
   const preservedHeroes=(old.heroes||[]).filter(h=>!syncedGames.has(h.game));
-  const heroPayload={generatedAt:new Date().toISOString(),sources:[...sources,...(old.sources||[]).filter(s=>!sources.some(n=>n.id===s.id))],heroes:[...heroes,...preservedHeroes]};
+  const heroPayload={generatedAt:new Date().toISOString(),sources:[...sources,...(old.sources||[]).filter(s=>!sources.some(n=>n.id===s.id))],heroes:[...refreshedHeroes,...preservedHeroes]};
   const failedItemGames=new Set([...failedGames,...itemSyncFailures]);
   const preservedItems=(oldItems.items||[]).filter(item=>failedItemGames.has(item.game));
   const itemPayload={generatedAt:new Date().toISOString(),sources:[...itemSources,...(oldItems.sources||[]).filter(s=>failedItemGames.has(s.game))],items:[...new Map([...gameItems,...preservedItems].map(item=>[item.id,item])).values()]};
