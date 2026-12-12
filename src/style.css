@@ -50,3 +50,32 @@
 @keyframes hv-pulse{from{filter:brightness(1)}to{filter:brightness(1.65)}}
 @media(max-width:650px){.player-avatar{width:38px;height:44px}.skill-hud{gap:7px}.skill-chip{padding:5px;gap:4px}.skill-chip span{font-size:8px}.skill-chip b{flex-basis:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.skill-chip.casting{animation:none}}
+/* Stable picker thumbnail frames: fixed dimensions, no percentage-height collapse. */
+.hero-grid{grid-auto-rows:minmax(150px,auto)}
+.card-image{position:relative!important;display:block!important;width:100%!important;height:112px!important;min-height:112px!important;aspect-ratio:auto!important;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#31474e,#111a1e)!important}
+.card-image img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:5px!important;transform:none!important;filter:none!important;z-index:1;display:block!important}
+.hero-card:hover .card-image img{transform:none!important;filter:brightness(1.08)!important}
+.player-avatar{position:relative;width:54px;height:58px;overflow:hidden;flex-shrink:0}
+.player-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;object-position:center!important;padding:2px!important}
+.avatar-fallback{font:800 16px "Barlow Condensed";color:var(--gold)}
+.skill-hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #2d3a3d}
+.skill-chip{height:42px}
+.skill-chip img{width:26px;height:26px;object-fit:contain;flex:0 0 26px}
+.no-skill-data{font:9px "DM Mono";color:#778984;padding:10px;border:1px dashed #344348}
+.passive-list{display:flex;flex-wrap:wrap;gap:4px;padding-top:6px}
+.passive-list span{font:8px "DM Mono";color:#8f9c95;background:#202d31;border:1px solid #354449;padding:4px 6px}
+.loadout-hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #2d3a3d}
+.loadout-side{min-width:0}.loadout-side>small{display:block;font:8px "DM Mono";letter-spacing:1px;color:#8a9b91;margin-bottom:6px}
+.loadout-slots{display:flex;gap:5px;flex-wrap:wrap;min-height:36px}
+.item-slot{position:relative;display:flex;align-items:center;gap:5px;border:1px solid #40504d;background:#10191d;padding:4px 6px;max-width:100%;min-width:0}
+.item-slot img{width:24px;height:24px;object-fit:contain;flex:0 0 24px}
+.item-slot b{width:24px;height:24px;display:grid;place-items:center;background:#39433c;color:#e5d5a5;font:9px "DM Mono";flex:0 0 24px}
+.item-slot span{font-size:8px;color:#bec8bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:95px}
+.loadout-empty{font:8px "DM Mono";color:#687a75;padding:5px 0}
+.event{align-items:center;min-height:30px}
+.event-icon{width:22px;height:22px;object-fit:contain;flex:0 0 22px}
+.event.purchase{border-color:#d6bd80;background:#28251c}.event.purchase b{color:#f2d794}
+.event.gadget{border-color:#b995ee;background:#211e2c}.event.gadget b{color:#d8b8ff}
+.event.passive{border-color:#688f75}.event.passive b{color:#9bcaa7}
+.arena-wrap canvas{image-rendering:pixelated}
+@media(max-width:650px){.hero-grid{grid-auto-rows:minmax(132px,auto)}.card-image{height:100px!important;min-height:100px!important}.loadout-hud{gap:7px}.item-slot span{max-width:65px}.skill-chip{height:38px}}
