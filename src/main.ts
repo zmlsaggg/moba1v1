@@ -56,6 +56,64 @@ const grid = document.querySelector<HTMLDivElement>("#hero-grid")!;
 const canvas = document.querySelector<HTMLCanvasElement>("#arena")!;
 const ctx = canvas.getContext("2d")!;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const dotaRenderCache = new Map<string, { video: HTMLVideoElement; frame: HTMLCanvasElement; frameCtx: CanvasRenderingContext2D; failed: boolean }>();
+let arenaIdleAnimation = 0;
+function ensureDotaRender(hero: Hero) {
+  if (hero.game !== "dota2" || !hero.battleVideo) return;
+  if (dotaRenderCache.has(hero.id)) return;
+  const video = document.createElement("video");
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = "none";
+  video.crossOrigin = "anonymous";
+  const frame = document.createElement("canvas");
+  frame.width = 56; frame.height = 84;
+  const frameCtx = frame.getContext("2d");
+  if (!frameCtx) return;
+  const state = { video, frame, frameCtx, failed: false };
+  dotaRenderCache.set(hero.id, state);
+  video.addEventListener("loadeddata", () => {
+    if (state.failed) return;
+    video.play().then(() => { startArenaIdleAnimation(); drawArena(); }).catch(() => { state.failed = true; drawArena(); });
+  }, { once: true });
+  video.addEventListener("error", () => { state.failed = true; drawArena(); }, { once: true });
+  video.src = hero.battleVideo;
+  video.preload = "auto";
+  video.load();
+}
+function syncSelectedDotaRenders(selected: Hero[]) {
+  const keep = new Set(selected.filter(h => h.game === "dota2" && h.battleVideo).map(h => h.id));
+  for (const [id, state] of dotaRenderCache) {
+    if (!keep.has(id)) { state.video.pause(); state.video.removeAttribute("src"); state.video.load(); dotaRenderCache.delete(id); }
+  }
+  for (const hero of selected) ensureDotaRender(hero);
+}
+function drawDotaPixelFrame(hero: Hero): HTMLCanvasElement | null {
+  const state = dotaRenderCache.get(hero.id);
+  if (!state || state.failed || state.video.readyState < 2 || !state.video.videoWidth || !state.video.videoHeight) return null;
+  const video = state.video, targetAspect = state.frame.width / state.frame.height;
+  let sx = 0, sy = 0, sw = video.videoWidth, sh = video.videoHeight;
+  const aspect = sw / sh;
+  if (aspect > targetAspect) { sw = sh * targetAspect; sx = (video.videoWidth - sw) / 2; }
+  else { sh = sw / targetAspect; sy = (video.videoHeight - sh) / 2; }
+  state.frameCtx.clearRect(0, 0, state.frame.width, state.frame.height);
+  state.frameCtx.imageSmoothingEnabled = true;
+  state.frameCtx.drawImage(video, sx, sy, sw, sh, 0, 0, state.frame.width, state.frame.height);
+  return state.frame;
+}
+function idleArenaFrame() {
+  drawArena();
+  if (duel?.running) { arenaIdleAnimation = 0; return; }
+  arenaIdleAnimation = requestAnimationFrame(idleArenaFrame);
+}
+function startArenaIdleAnimation() {
+  if (!duel?.running && !arenaIdleAnimation) arenaIdleAnimation = requestAnimationFrame(idleArenaFrame);
+}
+function stopArenaIdleAnimation() {
+  if (arenaIdleAnimation) cancelAnimationFrame(arenaIdleAnimation);
+  arenaIdleAnimation = 0;
+}
 
 function setActiveSide(side: "left" | "right") {
   activeSide = side;
@@ -86,6 +144,7 @@ function renderGrid() {
 
 function renderSelection() {
   const a = getHero(leftId), b = getHero(rightId);
+  syncSelectedDotaRenders([a,b].filter(Boolean));
   for (const [side, h] of [["left",a],["right",b]] as const) {
     const avatar = $(side + "-avatar");
     avatar.innerHTML = h?.image ? `<img src="${escapeHtml(h.image)}" alt="" onerror="this.remove()"/>` : `<span class="avatar-fallback">${escapeHtml((h?.name||"?").slice(0,2).toUpperCase())}</span>`;
@@ -95,6 +154,7 @@ function renderSelection() {
   $("hero-count").textContent = String(heroes.length).padStart(3,"0");
   renderCompare();
   drawArena();
+  startArenaIdleAnimation();
 }
 
 function renderCompare() {
@@ -109,6 +169,7 @@ function renderCompare() {
 
 function resetDuel() {
   if (animation) cancelAnimationFrame(animation);
+  stopArenaIdleAnimation();
   duel = new Duel(getHero(leftId), getHero(rightId), gameItems);
   $("arena-result").classList.remove("show");
   $("arena-clock").textContent = "00:00";
@@ -166,7 +227,7 @@ function startDuel() {
   $("start-btn").textContent = duel!.running ? "Ⅱ PAUSE DUEL" : "▶ RESUME DUEL";
   $("battle-status").textContent = duel!.running ? "FIGHT IN PROGRESS" : "PAUSED";
   if (duel!.running) { lastFrame = performance.now(); animation = requestAnimationFrame(tick); }
-  else if (animation) cancelAnimationFrame(animation);
+  else { if (animation) cancelAnimationFrame(animation); startArenaIdleAnimation(); }
 }
 
 function tick(now: number) {
@@ -180,6 +241,7 @@ function tick(now: number) {
     $("start-btn").textContent = "↻ FIGHT AGAIN";
     $("arena-result").innerHTML = `<span>VICTOR</span><strong>${escapeHtml(duel.winner?.hero.name || "—")}</strong><small>CLAIMED THE MID</small>`;
     $("arena-result").classList.add("show");
+    startArenaIdleAnimation();
     return;
   }
   animation = requestAnimationFrame(tick);
@@ -211,6 +273,11 @@ function drawFighter(f: Fighter, idx: number) {
   // Pixel contact shadow and side-colored ground marker.
   ctx.fillStyle="rgba(5,9,12,.52)";ctx.beginPath();ctx.ellipse(0,5,isTank?39:31,9,0,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle=blue?"rgba(96,190,239,.65)":"rgba(236,120,128,.65)";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,7,33,8,0,0,Math.PI*2);ctx.stroke();
+  const dotaFrame = f.hero.game === "dota2" ? drawDotaPixelFrame(f.hero) : null;
+  if (dotaFrame) {
+    // The Valve looping hero render is reduced to a 56×84 pixel buffer and enlarged without smoothing.
+    ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(dotaFrame, -54, -160, 108, 160); ctx.restore();
+  } else {
   const legSwing=walk?Math.round(Math.sin(walkPhase)*2):0;
   const bodyWidth=isTank?8:isAssassin?5:6,torsoX=-Math.floor(bodyWidth/2);
   // Back silhouette, cape and shoulder shape.
@@ -246,6 +313,7 @@ function drawFighter(f: Fighter, idx: number) {
     p(facing>0?bodyWidth+1:-bodyWidth-4,-23+armSwing,1,12,"#c9d8e0");p(facing>0?bodyWidth+4:-bodyWidth-7,-20-armSwing,1,11,"#c9d8e0");
   }else{
     p(facing>0?bodyWidth+2:-bodyWidth-4,-22+armSwing,2,12,"#8a6847");p(facing>0?bodyWidth:-bodyWidth-6,-27+armSwing,5,5,"#c8d3d5");
+  }
   }
   // Action frames: attack slash, casting particles, guard shield and hit flash.
   if(f.action==="attack"){ctx.save();ctx.translate(facing*24,-73);ctx.rotate(facing*(.3+swing*.7));ctx.strokeStyle="#fff0b6";ctx.lineWidth=5;ctx.globalAlpha=.9*swing;ctx.beginPath();ctx.arc(0,0,31,-1.2,.95);ctx.stroke();ctx.restore();}
