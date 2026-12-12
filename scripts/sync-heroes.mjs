@@ -103,8 +103,8 @@ async function syncLeague() {
   const [payload, itemPayload] = await Promise.all([json(base+"champion.json"),json(base+"item.json")]);
   const rows = Object.values(payload.data);
   const details = await mapLimit(rows,12,async h=>{
-    const d=await json(base+`champion/${h.id}.json`);
-    return d.data?.[h.id] || h;
+    try { const d=await json(base+`champion/${h.id}.json`); return d.data?.[h.id] || h; }
+    catch { return h; }
   });
   const mapped = details.filter(Boolean).map(h=>{
     const abilityDetails=[
@@ -136,9 +136,9 @@ async function syncMlbb() {
   const base="https://mlbbdex.com";
   const url=base+"/api/v1/heroes";
   const payload=await json(url),rows=payload.data||[];
-  const details=await mapLimit(rows,10,async h=>({row:h,detail:await json(`${base}/api/v1/heroes/${h.slug}`)}));
+  const details=await mapLimit(rows,10,async h=>{try{return {row:h,detail:await json(`${base}/api/v1/heroes/${h.slug}`)};}catch{return {row:h,detail:null};}});
   const mapped=details.filter(Boolean).map(({row:h,detail})=>{
-    const d=detail.data||detail;
+    const d=detail?.data||detail||h;
     const ratings=h.ratings||d.ratings||{};
     const durability=Number(ratings.durability)||5,offense=Number(ratings.offense)||5;
     const portrait=d.images?.portrait? (d.images.portrait.startsWith("http")?d.images.portrait:base+d.images.portrait):`${base}/visuels/heros/${h.slug}/portrait.webp`;
