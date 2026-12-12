@@ -65,7 +65,9 @@ function switchView(view: typeof activeView) {
 app.innerHTML = `
   <header class="topbar"><a class="brand" href="#"><span class="brand-mark">HV</span><span>HERO<span class="brand-accent">VERSUS</span></span></a><div class="top-meta"><button class="text-btn" id="sources-open">SOURCES & DATA ↗</button></div></header>
   <main>
-    <section class="intro"><div><div class="eyebrow">CROSS-UNIVERSE FIGHTING LEAGUE</div><h1>CHOOSE.<br/><em>FIGHT. WIN.</em></h1><p>Two champions. One arena. One winner.</p></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span>NEUTRAL MID DUEL</span></div></section>
+    <nav class="primary-tabs" aria-label="Main sections"><button class="primary-tab active" data-view="arena">ARENA</button><button class="primary-tab" data-view="ranked">PLAY RANKED</button><button class="primary-tab" data-view="items">ITEM DATABASE</button><button class="primary-tab" data-view="heroes">HERO DATABASE</button></nav>
+    <section id="tab-arena" class="tab-panel active">
+    <section class="intro"><div><h1>CHOOSE.<br/><em>FIGHT. WIN.</em></h1></div><div class="intro-stat"><strong id="hero-count">—</strong><span>HEROES IN DATABASE</span><div class="stat-line"></div><strong>1v1</strong><span>NEUTRAL MID DUEL</span></div></section>
     <section class="draft-layout">
       <aside class="picker-panel"><div class="section-head"><div><h2>CHOOSE YOUR FIGHTERS</h2></div><span class="count-pill" id="visible-count">0 HEROES</span></div>
         <div class="side-tabs"><button class="side-tab active" data-side="left">BLUE SIDE <span>01</span></button><button class="side-tab" data-side="right">RED SIDE <span>02</span></button></div>
