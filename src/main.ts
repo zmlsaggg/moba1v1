@@ -139,7 +139,7 @@ function resetDuel() {
   $("arena-clock").textContent = "00:00";
   $("battle-status").textContent = "READY TO FIGHT";
   $("start-btn").textContent = "▶ START DUEL";
-  renderEvents(); updateHealth(); renderSkills(); drawArena();
+  renderEvents(); updateHealth(); renderSkills(); renderBuilds(); drawArena();
 }
 
 function updateHealth() {
@@ -155,19 +155,33 @@ function updateHealth() {
 function renderSkills() {
   if (!duel) return;
   for (const fighter of duel.fighters) {
-    const node = $(fighter.side + "-skills");
-    const abilities = fighter.hero.abilities.filter(Boolean).slice(0, 4);
-    const labels = abilities.length ? abilities : ["Signature ability"];
-    node.innerHTML = labels.map((ability, index) => {
-      const active = fighter.action === "cast" && fighter.actionTime > .2 && index === 0;
-      const cooldown = Math.max(0, Math.min(100, (1 - fighter.abilityCooldown / 9) * 100));
-      return `<div class="skill-chip ${active ? "casting" : ""}" title="${escapeHtml(ability)}"><b>${["Q", "W", "E", "R"][index]}</b><span>${escapeHtml(ability)}</span><i style="--cooldown:${cooldown}%"></i></div>`;
-    }).join("");
+    const side = fighter.side;
+    const active = (fighter.hero.abilityDetails || []).filter(a => a.kind === "active" || a.kind === "gadget" || a.kind === "hypercharge");
+    const passives = (fighter.hero.abilityDetails || []).filter(a => a.kind === "passive" || a.kind === "star-power" || a.kind === "gear");
+    const currentIndex = active.length ? (fighter.abilityIndex - 1 + active.length) % active.length : -1;
+    $(side + "-skills").innerHTML = active.length ? active.slice(0, 4).map((ability, index) => {
+      const cooldown = index === currentIndex && fighter.abilityCooldown > 0 ? Math.max(0, Math.min(100, fighter.abilityCooldown / Math.max(3, ability.cooldown || 7) * 100)) : 0;
+      const casting = fighter.action === "cast" && fighter.actionTime > .15 && currentIndex === index;
+      const icon = ability.icon ? `<img src="${escapeHtml(ability.icon)}" alt="" loading="lazy"/>` : `<b>${["Q", "W", "E", "R"][index]}</b>`;
+      return `<div class="skill-chip ${casting ? "casting" : ""}" title="${escapeHtml(ability.description || ability.name)}">${icon}<span>${escapeHtml(ability.name)}</span><i style="--cooldown:${cooldown}%"></i></div>`;
+    }).join("") : `<div class="no-skill-data">NO VERIFIED ACTIVE SKILL DATA</div>`;
+    $(side + "-passives").innerHTML = passives.slice(0, 3).map(ability => `<span title="${escapeHtml(ability.description || ability.name)}">${escapeHtml(ability.kind === "star-power" ? "STAR" : ability.kind.toUpperCase())}: ${escapeHtml(ability.name)}</span>`).join("");
   }
 }
+
+function renderBuilds() {
+  if (!duel) return;
+  for (const fighter of duel.fighters) {
+    const slots = fighter.purchasedItems.slice(-6);
+    const html = slots.map(item => `<div class="item-slot" title="${escapeHtml(item.name)}">${item.icon ? `<img src="${escapeHtml(item.icon)}" alt="" loading="lazy"/>` : `<b>${escapeHtml(item.name.slice(0, 2).toUpperCase())}</b>`}<span>${escapeHtml(item.name)}</span></div>`).join("");
+    const gadgetCount = (fighter.hero.abilityDetails || []).filter(a => a.kind === "gadget").length;
+    $(fighter.side + "-build").innerHTML = html || (fighter.hero.game === "brawl-stars" && gadgetCount ? `<span class="loadout-empty">${gadgetCount} gadgets available · trigger in match</span>` : `<span class="loadout-empty">No purchases yet</span>`);
+  }
+}
+
 function renderEvents() {
   if (!duel) return;
-  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}"><time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
+  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}">${e.icon ? `<img class="event-icon" src="${escapeHtml(e.icon)}" alt="" loading="lazy"/>` : ""}<time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "purchase" ? "BUY" : e.kind === "gadget" ? "GADGET" : e.kind === "passive" ? "PASSIVE" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
 }
 
 function startDuel() {
@@ -185,7 +199,7 @@ function tick(now: number) {
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
   duel.step(dt);
-  updateHealth(); renderEvents(); renderSkills(); drawArena();
+  updateHealth(); renderEvents(); renderSkills(); renderBuilds(); drawArena();
   if (duel.finished) {
     $("battle-status").textContent = "DUEL COMPLETE";
     $("start-btn").textContent = "↻ FIGHT AGAIN";
