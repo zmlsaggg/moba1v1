@@ -11,7 +11,7 @@ export const ARENA_OBSTACLES:ArenaObstacle[]=[
 export interface NavTarget{x:number;depth:number;obstacleId:string}
 export type StatusId = "stun"|"freeze"|"burn"|"poison"|"shield"|"silence"|"slow"|"root"|"regen"|"vulnerable";
 export interface CombatStatus { id:StatusId; label:string; remaining:number; duration:number; potency:number; stacks:number; source:string; tickTimer:number; }
-export type VisualEffectKind = "fire"|"ice"|"poison"|"lightning"|"shield"|"arcane"|"root"|"heal"|"impact";
+export type VisualEffectKind = "fire"|"ice"|"poison"|"lightning"|"shield"|"arcane"|"root"|"heal"|"impact"|"projectile"|"explosion"|"wave"|"beam"|"summon"|"trap";
 export interface CombatVisualEffect { id:number; kind:VisualEffectKind; x:number; depth:number; remaining:number; duration:number; side:"left"|"right"; label:string; }
 export interface Fighter {
   hero:Hero;hp:number;maxHp:number;x:number;depth:number;navTarget?:NavTarget;side:"left"|"right";
@@ -96,6 +96,14 @@ export class Duel{
  private resolveAbilityEffects(attacker:Fighter,target:Fighter,ability:HeroAbility){
   const text=(ability.name+" "+(ability.description||"")).toLowerCase();
   const apply=(id:StatusId,label:string,duration:number,potency=1)=>this.applyStatus(target,id,label,duration,potency,ability.name);
+  const visual:VisualEffectKind=/projectile|missile|arrow|bolt|throws?|fires? a|launch/.test(text)?"projectile":
+    /explod|detonat|burst|blasts?|area damage/.test(text)?"explosion":
+    /shockwave|wave|slam|quake|ground|pulse/.test(text)?"wave":
+    /beam|laser|ray|channel|continuous stream/.test(text)?"beam":
+    /summon|summons|clone|spirit|pet|companion/.test(text)?"summon":
+    /trap|mine|place.*device|sets? a snare/.test(text)?"trap":
+    /dash|blink|teleport|leap|charge/.test(text)?"lightning":"arcane";
+  this.addVisual(target,visual,ability.name);
   if(/freeze|frozen|frost|ice|chill|冰冻|冻结/.test(text))apply("freeze","FROZEN",2.4);
   else if(/stun|stunned|daze|knock.?down|knockback|眩晕|击飞|击退/.test(text))apply("stun","STUNNED",1.65);
   else if(/burn|burning|ignite|fire damage|flame|灼烧|燃烧/.test(text))apply("burn","BURNING",4,Math.max(3,attacker.hero.stats.attack*.07));
