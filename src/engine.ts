@@ -42,13 +42,13 @@ function segmentHitsRect(ax:number,ay:number,bx:number,by:number,r:ArenaObstacle
  const clip=(p:number,q:number)=>{if(Math.abs(p)<1e-9)return q>=0;const t=q/p;if(p<0){if(t>t1)return false;if(t>t0)t0=t;}else{if(t<t0)return false;if(t<t1)t1=t;}return true;};
  return clip(-dx,ax-minX)&&clip(dx,maxX-ax)&&clip(-dy,ay-minY)&&clip(dy,maxY-ay);
 }
-function pointBlocked(x:number,depth:number,pad:number){return ARENA_OBSTACLES.some(o=>x>=o.x1-pad&&x<=o.x2+pad&&depth>=o.d1-pad&&depth<=o.d2+pad);}
-function chooseDetour(f:Fighter,target:Fighter,o:ArenaObstacle):NavTarget{
+function pointBlocked(x:number,depth:number,pad:number,obstacles:ArenaObstacle[]=ARENA_OBSTACLES){return obstacles.some(o=>x>=o.x1-pad&&x<=o.x2+pad&&depth>=o.d1-pad&&depth<=o.d2+pad);}
+function chooseDetour(f:Fighter,target:Fighter,o:ArenaObstacle,obstacles:ArenaObstacle[]=ARENA_OBSTACLES,bounds:[number,number]=[.07,.93]):NavTarget{
  const pad=.048,corners=[{x:o.x1-pad,depth:o.d1-pad},{x:o.x1-pad,depth:o.d2+pad},{x:o.x2+pad,depth:o.d1-pad},{x:o.x2+pad,depth:o.d2+pad}];
- const valid=corners.filter(p=>p.x>.06&&p.x<.94&&p.depth>.12&&p.depth<.9&&!pointBlocked(p.x,p.depth,.012));
+ const valid=corners.filter(p=>p.x>bounds[0]&&p.x<bounds[1]&&p.depth>.12&&p.depth<.9&&!pointBlocked(p.x,p.depth,.012,obstacles));
  valid.sort((a,b)=>metric(f.x,f.depth,a.x,a.depth)+metric(a.x,a.depth,target.x,target.depth)-metric(f.x,f.depth,b.x,b.depth)-metric(b.x,b.depth,target.x,target.depth));
  const best=valid[0]||corners.sort((a,b)=>metric(f.x,f.depth,a.x,a.depth)-metric(f.x,f.depth,b.x,b.depth))[0];
- return{x:clamp(best.x,.07,.93),depth:clamp(best.depth,.14,.88),obstacleId:o.id};
+ return{x:clamp(best.x,bounds[0],bounds[1]),depth:clamp(best.depth,.14,.88),obstacleId:o.id};
 }
 const activeAbilities=(hero:Hero)=> (hero.abilityDetails||[]).filter(a=>a.kind==="active"||a.kind==="hypercharge");
 const passiveAbilities=(hero:Hero)=>(hero.abilityDetails||[]).filter(a=>a.kind==="passive"||a.kind==="star-power"||a.kind==="gear");
@@ -78,11 +78,12 @@ export class Duel{
  fighters:[Fighter,Fighter];events:BattleEvent[]=[];visualEffects:CombatVisualEffect[]=[];elapsed=0;running=false;finished=false;winner:Fighter|null=null; private visualId=0;
  private readonly items:GameItem[];
  readonly obstacles:ArenaObstacle[];
- constructor(left:Hero,right:Hero,items:GameItem[]=[],obstacles:ArenaObstacle[]=ARENA_OBSTACLES){
-  this.items=items;this.obstacles=obstacles;
+ readonly bounds:[number,number];
+ constructor(left:Hero,right:Hero,items:GameItem[]=[],obstacles:ArenaObstacle[]=ARENA_OBSTACLES,bounds:[number,number]=[.07,.93]){
+  this.items=items;this.obstacles=obstacles;this.bounds=bounds;
   this.fighters=[
-   {hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.19,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:2.4,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]},
-   {hero:right,hp:right.stats.health,maxHp:right.stats.health,x:.81,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:4.2,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]}
+   {hero:left,hp:left.stats.health,maxHp:left.stats.health,x:bounds[0]+(bounds[1]-bounds[0])*.15,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:2.4,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]},
+   {hero:right,hp:right.stats.health,maxHp:right.stats.health,x:bounds[1]-(bounds[1]-bounds[0])*.15,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:4.2,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]}
   ];
   this.log("THE BELL RINGS — FIGHT!","system","system");
   for(const f of this.fighters){
@@ -131,7 +132,7 @@ export class Duel{
   else if(/heal|healing|restore health|regenerat|治疗|回复生命|回血/.test(text))this.applyStatus(attacker,"regen","REGENERATING",3,Math.max(3,attacker.hero.stats.health*.035),ability.name);
   else if(/armor reduction|expose|vulnerab|amplif.*damage/.test(text))apply("vulnerable","VULNERABLE",3);
   else this.addVisual(target,/projectile|missile|arrow|bolt/.test(text)?"impact":"arcane",ability.name);
-  if(/dash|blink|teleport|leap|charge/.test(text)){attacker.x=clamp(attacker.x+(attacker.side==="left"?.055:-.055),.07,.93);this.addVisual(attacker,"lightning","DASH");}
+  if(/dash|blink|teleport|leap|charge/.test(text)){attacker.x=clamp(attacker.x+(attacker.side==="left"?.055:-.055),this.bounds[0],this.bounds[1]);this.addVisual(attacker,"lightning","DASH");}
  }
  private damage(attacker:Fighter,target:Fighter,base:number,kind:"hit"|"ability"){
   const raw=base*(1+attacker.powerCubes*.1)*(.88+Math.random()*.24),critical=kind==="hit"&&Math.random()<.14;
@@ -154,12 +155,12 @@ export class Duel{
  private move(f:Fighter,target:Fighter,dt:number,speed:number){
   let goalX=target.x,goalDepth=target.depth;
   const blocking=this.obstacles.find(o=>segmentHitsRect(f.x,f.depth,target.x,target.depth,o,.035));
-  if(blocking){if(!f.navTarget||f.navTarget.obstacleId!==blocking.id)f.navTarget=chooseDetour(f,target,blocking);goalX=f.navTarget.x;goalDepth=f.navTarget.depth;
+  if(blocking){if(!f.navTarget||f.navTarget.obstacleId!==blocking.id)f.navTarget=chooseDetour(f,target,blocking,this.obstacles,this.bounds);goalX=f.navTarget.x;goalDepth=f.navTarget.depth;
    if(metric(f.x,f.depth,goalX,goalDepth)<.025){f.navTarget=undefined;goalX=target.x;goalDepth=target.depth;}
   }else f.navTarget=undefined;
   const dx=goalX-f.x,dy=(goalDepth-f.depth)*.68,distance=Math.hypot(dx,dy);if(distance<1e-5)return;
   const step=Math.min(distance,dt*.205*speed),nx=f.x+dx/distance*step,nd=f.depth+(dy/distance*step)/.68;
-  if(!pointBlocked(nx,nd,.025)){f.x=clamp(nx,.07,.93);f.depth=clamp(nd,.14,.88);}else f.navTarget=undefined;
+  if(!pointBlocked(nx,nd,.025,this.obstacles)){f.x=clamp(nx,this.bounds[0],this.bounds[1]);f.depth=clamp(nd,.14,.88);}else f.navTarget=undefined;
  }
  private maybePurchase(f:Fighter){
   if(f.hero.game==="brawl-stars"||f.purchaseCount>=3||this.elapsed<12||this.elapsed-f.lastPurchaseAt<16)return;
@@ -188,7 +189,7 @@ export class Duel{
   const abilities=activeAbilities(f.hero);
   if(!abilities.length||f.abilityCooldown>0||target.hp<=0||f.statuses.some(status=>status.id==="silence"||status.id==="stun"||status.id==="freeze"))return;
   const ability=abilities[f.abilityIndex%abilities.length];f.abilityIndex++;
-  const dx=target.x-f.x;f.x=clamp(f.x+Math.sign(dx)*.025,.07,.93);
+  const dx=target.x-f.x;f.x=clamp(f.x+Math.sign(dx)*.025,this.bounds[0],this.bounds[1]);
   f.action="cast";f.actionTime=.55;f.popupText=ability.name.toUpperCase().slice(0,16);f.popupTime=.72;f.popupKind="ability";
   const cooldown=Number(ability.cooldown)||7;f.abilityCooldown=Math.max(3,Math.min(24,cooldown));
   this.resolveAbilityEffects(f,target,ability);
@@ -213,7 +214,7 @@ export class Duel{
    const movementDisabled=disabled||f.statuses.some(status=>status.id==="root");
    let distance=metric(f.x,f.depth,target.x,target.depth),reach=f.hero.attackType==="melee"?.115:.245;
    if(distance>reach&&!movementDisabled){const slow=f.statuses.some(status=>status.id==="slow") ? 0.48 : 1;this.move(f,target,dt,clamp(f.hero.stats.speed/360,.55,1.35)*slow);if(f.action==="idle")f.action="walk";}
-   else if(distance<reach*.58&&!movementDisabled){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,.07,.93);}
+   else if(distance<reach*.58&&!movementDisabled){const away=target.x-f.x;f.x=clamp(f.x-Math.sign(away)*dt*.025,this.bounds[0],this.bounds[1]);}
    distance=metric(f.x,f.depth,target.x,target.depth);
    if(!disabled&&f.attackCooldown<=0&&distance<=reach+.025&&target.hp>0){
     f.action="attack";f.actionTime=.28;this.damage(f,target,f.hero.stats.attack*(.72+Math.random()*.2),"hit");f.attackCooldown=clamp(f.hero.stats.attackRate,.62,1.8);
