@@ -2,12 +2,26 @@ import type { GameItem, Hero, HeroAbility } from "./types";
 
 export type CombatKind = "hit" | "ability" | "critical" | "block" | "system" | "purchase" | "gadget" | "passive" | "buff" | "status";
 export interface ArenaObstacle { id:string; x1:number; x2:number; d1:number; d2:number; kind:"crate"|"rock"|"pillar"; }
-export const ARENA_OBSTACLES:ArenaObstacle[]=[
-  {id:"west-ruin",x1:.405,x2:.455,d1:.38,d2:.57,kind:"rock"},
-  {id:"east-crate",x1:.555,x2:.615,d1:.54,d2:.72,kind:"crate"},
-  {id:"north-pillar",x1:.265,x2:.305,d1:.27,d2:.43,kind:"pillar"},
-  {id:"south-crate",x1:.735,x2:.785,d1:.72,d2:.86,kind:"crate"}
+export interface ArenaMap { id:string; name:string; biome:"forest"|"ice"|"volcano"|"desert"|"ocean"|"night"; size:"compact"|"standard"|"wide"; subtitle:string; sky:[string,string,string]; ground:string; groundEdge:string; accent:string; obstacles:ArenaObstacle[]; }
+export const ARENA_MAPS:ArenaMap[]=[
+ {id:"verdant-crossroads",name:"Verdant Crossroads",biome:"forest",size:"standard",subtitle:"Ancient jungle ruins",sky:["#14242a","#29433b","#172329"],ground:"#697666",groundEdge:"#45564b",accent:"#83c9ad",obstacles:[
+  {id:"west-ruin",x1:.405,x2:.455,d1:.38,d2:.57,kind:"rock"},{id:"east-crate",x1:.555,x2:.615,d1:.54,d2:.72,kind:"crate"},{id:"north-pillar",x1:.265,x2:.305,d1:.27,d2:.43,kind:"pillar"},{id:"south-crate",x1:.735,x2:.785,d1:.72,d2:.86,kind:"crate"}]},
+ {id:"frostbound-pass",name:"Frostbound Pass",biome:"ice",size:"wide",subtitle:"Frozen mountain stronghold",sky:["#8bb6ca","#527f96","#213e53"],ground:"#9abac1",groundEdge:"#557987",accent:"#d4f7ff",obstacles:[
+  {id:"ice-spire-west",x1:.22,x2:.28,d1:.38,d2:.54,kind:"pillar"},{id:"ice-boulder",x1:.43,x2:.49,d1:.62,d2:.76,kind:"rock"},{id:"frozen-crate",x1:.68,x2:.75,d1:.3,d2:.46,kind:"crate"},{id:"ice-spire-east",x1:.82,x2:.87,d1:.66,d2:.82,kind:"pillar"}]},
+ {id:"glacier-sanctum",name:"Glacier Sanctum",biome:"ice",size:"compact",subtitle:"Blue ice cathedral",sky:["#557f9d","#244a6a","#10283e"],ground:"#80aab8",groundEdge:"#355d73",accent:"#b7f5ff",obstacles:[
+  {id:"sanctum-west",x1:.31,x2:.37,d1:.34,d2:.63,kind:"pillar"},{id:"sanctum-east",x1:.63,x2:.69,d1:.34,d2:.63,kind:"pillar"},{id:"ice-shard",x1:.47,x2:.53,d1:.72,d2:.84,kind:"rock"}]},
+ {id:"ashen-caldera",name:"Ashen Caldera",biome:"volcano",size:"wide",subtitle:"Volcanic battlefield",sky:["#351b20","#6c3025","#171519"],ground:"#4d4541",groundEdge:"#272427",accent:"#ff9a54",obstacles:[
+  {id:"lava-rock-west",x1:.18,x2:.26,d1:.58,d2:.73,kind:"rock"},{id:"obsidian-pillar",x1:.4,x2:.46,d1:.29,d2:.46,kind:"pillar"},{id:"lava-rock-east",x1:.64,x2:.72,d1:.62,d2:.78,kind:"rock"},{id:"ash-crate",x1:.79,x2:.84,d1:.34,d2:.48,kind:"crate"}]},
+ {id:"sunscorch-dunes",name:"Sunscorch Dunes",biome:"desert",size:"wide",subtitle:"Lost city in the sands",sky:["#e5a56a","#bd7048","#603c35"],ground:"#c49a63",groundEdge:"#79563e",accent:"#ffe0a0",obstacles:[
+  {id:"broken-obelisk",x1:.25,x2:.31,d1:.29,d2:.46,kind:"pillar"},{id:"buried-ruin",x1:.45,x2:.53,d1:.62,d2:.78,kind:"rock"},{id:"sandstone-crate",x1:.7,x2:.77,d1:.36,d2:.51,kind:"crate"}]},
+ {id:"sunken-temple",name:"Sunken Temple",biome:"ocean",size:"compact",subtitle:"Tidal ruins beneath the sea",sky:["#1a6074","#16485a","#102b3c"],ground:"#477f7c",groundEdge:"#28545a",accent:"#8af0dc",obstacles:[
+  {id:"coral-west",x1:.2,x2:.27,d1:.42,d2:.59,kind:"rock"},{id:"temple-pillar",x1:.47,x2:.53,d1:.28,d2:.48,kind:"pillar"},{id:"coral-east",x1:.72,x2:.79,d1:.58,d2:.74,kind:"rock"}]},
+ {id:"neon-afterdark",name:"Neon Afterdark",biome:"night",size:"standard",subtitle:"Rain-soaked city arena",sky:["#111a35","#25244b","#111624"],ground:"#343e58",groundEdge:"#20273e",accent:"#9c9bff",obstacles:[
+  {id:"neon-west",x1:.3,x2:.36,d1:.32,d2:.49,kind:"crate"},{id:"holo-pillar",x1:.57,x2:.63,d1:.59,d2:.77,kind:"pillar"},{id:"street-block",x1:.78,x2:.84,d1:.3,d2:.45,kind:"rock"}]}
 ];
+export const DEFAULT_ARENA_MAP=ARENA_MAPS[0];
+
+export const ARENA_OBSTACLES:ArenaObstacle[]=DEFAULT_ARENA_MAP.obstacles;
 export interface NavTarget{x:number;depth:number;obstacleId:string}
 export type StatusId = "stun"|"freeze"|"burn"|"poison"|"shield"|"silence"|"slow"|"root"|"regen"|"vulnerable";
 export interface CombatStatus { id:StatusId; label:string; remaining:number; duration:number; potency:number; stacks:number; source:string; tickTimer:number; }
@@ -63,8 +77,9 @@ function itemScore(item:GameItem,hero:Hero){
 export class Duel{
  fighters:[Fighter,Fighter];events:BattleEvent[]=[];visualEffects:CombatVisualEffect[]=[];elapsed=0;running=false;finished=false;winner:Fighter|null=null; private visualId=0;
  private readonly items:GameItem[];
- constructor(left:Hero,right:Hero,items:GameItem[]=[]){
-  this.items=items;
+ readonly obstacles:ArenaObstacle[];
+ constructor(left:Hero,right:Hero,items:GameItem[]=[],obstacles:ArenaObstacle[]=ARENA_OBSTACLES){
+  this.items=items;this.obstacles=obstacles;
   this.fighters=[
    {hero:left,hp:left.stats.health,maxHp:left.stats.health,x:.19,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:2.4,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]},
    {hero:right,hp:right.stats.health,maxHp:right.stats.health,x:.81,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:4.2,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]}
@@ -138,7 +153,7 @@ export class Duel{
  }
  private move(f:Fighter,target:Fighter,dt:number,speed:number){
   let goalX=target.x,goalDepth=target.depth;
-  const blocking=ARENA_OBSTACLES.find(o=>segmentHitsRect(f.x,f.depth,target.x,target.depth,o,.035));
+  const blocking=this.obstacles.find(o=>segmentHitsRect(f.x,f.depth,target.x,target.depth,o,.035));
   if(blocking){if(!f.navTarget||f.navTarget.obstacleId!==blocking.id)f.navTarget=chooseDetour(f,target,blocking);goalX=f.navTarget.x;goalDepth=f.navTarget.depth;
    if(metric(f.x,f.depth,goalX,goalDepth)<.025){f.navTarget=undefined;goalX=target.x;goalDepth=target.depth;}
   }else f.navTarget=undefined;
