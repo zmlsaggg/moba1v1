@@ -288,29 +288,72 @@ function renderRankedHeroGrid() {
   const q=(($("ranked-search") as HTMLInputElement)?.value||"").toLowerCase();
   const pool=heroes.filter(hero=>(rankedQueue==="cross"||hero.game===rankedDiscipline)&&(`${hero.name} ${hero.title} ${hero.gameLabel} ${hero.roles.join(" ")}`).toLowerCase().includes(q));
   $("ranked-hero-count").textContent=pool.length+" HEROES";
+  $("ranked-hero-grid").hidden=rankedPhase!=="pick";
   $("ranked-hero-grid").innerHTML=pool.map(hero=>`<button class="ranked-hero-card ${rankedChosenHeroId===hero.id?"selected":""}" data-ranked-hero="${escapeHtml(hero.id)}"><span class="ranked-card-art">${hero.image?`<img src="${escapeHtml(hero.image)}" alt="" loading="lazy"/>`:""}<i>${escapeHtml(hero.gameLabel)}</i></span><b>${escapeHtml(hero.name)}</b><small>${escapeHtml(hero.roles.slice(0,2).join(" · ")||hero.title)}</small></button>`).join("")||`<div class="no-results">No heroes in this queue.</div>`;
   $("ranked-hero-grid").querySelectorAll<HTMLButtonElement>("[data-ranked-hero]").forEach(button=>button.addEventListener("click",()=>pickRankedHero(button.dataset.rankedHero!)));
 }
 
+function renderRankedMapStage(title:string,detail:string,rolling=false){
+  const map=ARENA_MAPS.find(item=>item.id===rankedMapId)||DEFAULT_ARENA_MAP;
+  $("ranked-map-stage").classList.toggle("rolling",rolling);
+  if(rolling){
+    const labels=[...ARENA_MAPS,...ARENA_MAPS,...ARENA_MAPS].map(item=>"<b>"+escapeHtml(item.name)+"</b>").join("");
+    $("ranked-map-stage").innerHTML="<span>"+escapeHtml(title)+"</span><div class='map-reel-window'><div class='map-reel-track'>"+labels+"</div></div><small>"+escapeHtml(detail)+"</small>";
+  }else $("ranked-map-stage").innerHTML="<span>"+escapeHtml(title)+"</span><b>"+escapeHtml(map.name)+"</b><small>"+escapeHtml(map.subtitle)+" · "+map.size.toUpperCase()+" ARENA</small>";
+}
+async function findRankedGame(){
+  if(["searching","map","opponent"].includes(rankedPhase))return;
+  rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="searching";
+  $("find-ranked-game").setAttribute("disabled","true");$("find-ranked-game").textContent="SEARCHING…";
+  $("ranked-hero-grid").hidden=true;$("ranked-match-preview").innerHTML="";
+  renderRankedMapStage("SEARCHING FOR MATCH","Finding a suitable opponent…");
+  await wait(1250);
+  rankedMapId=pickRandom(ARENA_MAPS)?.id||DEFAULT_ARENA_MAP.id;
+  rankedPhase="map";renderRankedMapStage("ROLLING MAP","Arena selection",true);
+  const track=$("ranked-map-stage").querySelector<HTMLElement>(".map-reel-track");
+  if(track){const target=ARENA_MAPS.findIndex(map=>map.id===rankedMapId);track.style.transform="translateY(-"+((ARENA_MAPS.length+target)*46)+"px)";}
+  await wait(1550);
+  rankedPhase="pick";selectedMapId=rankedMapId;
+  renderRankedMapStage("MAP LOCKED","Choose your fighter");
+  $("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="↻ FIND ANOTHER GAME";
+  renderRankedHeroGrid();renderRankedPreview();
+}
 function pickRankedHero(heroId:string) {
+  if(rankedPhase!=="pick")return;
   const player=heroes.find(hero=>hero.id===heroId);
   if(!player)return;
   const pool=heroes.filter(hero=>hero.id!==heroId&&(rankedQueue==="cross"||hero.game===rankedDiscipline));
-  const opponent=pickRandom(pool);
-  if(!opponent){$("ranked-match-preview").innerHTML=`<span>NO OPPONENTS</span><b>There are no eligible opponents in this queue.</b>`;return;}
-  rankedChosenHeroId=player.id;rankedOpponentId=opponent.id;
-  leftId=player.id;rightId=opponent.id;activeSide="left";
-  const key=queueKey(),current=queueRating(key),opponentRating=Math.max(600,Math.min(2400,current+Math.round(Math.random()*200-100)));
-  resetDuel();
-  rankedSession={queueKey:key,opponentRating,settled:false};
-  renderGrid();renderSelection();renderRanked();
-  $("ranked-fight").removeAttribute("disabled");
+  if(!pool.length)return;
+  rankedChosenHeroId=player.id;rankedOpponentId="";
+  leftId=player.id;activeSide="left";rankedPhase="opponent";
+  renderRankedHeroGrid();renderRankedPreview();
+  void (async()=>{
+    const preview=$("ranked-match-preview");
+    preview.classList.add("opponent-rolling");
+    const start=Date.now();let index=0;
+    while(Date.now()-start<1250){
+      const candidate=pool[index++%pool.length];
+      preview.innerHTML="<span>OPPONENT PICK</span><div class='opponent-reel-card'><img src='"+escapeHtml(candidate.image||"")+"' alt=''/><b>"+escapeHtml(candidate.name)+"</b><small>"+escapeHtml(candidate.gameLabel)+"</small></div>";
+      await wait(95);
+    }
+    const opponent=pickRandom(pool)!;
+    rankedOpponentId=opponent.id;rightId=opponent.id;activeSide="left";
+    const key=queueKey(),current=queueRating(key),opponentRating=Math.max(600,Math.min(3000,current+Math.round(Math.random()*200-100)));
+    resetDuel();rankedSession={queueKey:key,opponentRating,settled:false};
+    renderGrid();renderSelection();renderRanked();
+    $("ranked-match-preview").classList.remove("opponent-rolling");
+    $("ranked-fight").removeAttribute("disabled");
+  })();
 }
-
 function renderRankedPreview() {
   const player=heroes.find(hero=>hero.id===rankedChosenHeroId),opponent=heroes.find(hero=>hero.id===rankedOpponentId);
-  if(!player||!opponent){$("ranked-match-preview").innerHTML=`<span>OPPONENT PICK</span><b>Choose your hero to reveal the opponent.</b>`;$("ranked-fight").setAttribute("disabled","true");return;}
-  $("ranked-match-preview").innerHTML=`<div class="ranked-preview-player blue"><small>YOUR PICK</small>${player.image?`<img src="${escapeHtml(player.image)}" alt=""/>`:""}<b>${escapeHtml(player.name)}</b><span>${escapeHtml(player.gameLabel)}</span></div><strong>VS</strong><div class="ranked-preview-player red"><small>RANDOM OPPONENT</small>${opponent.image?`<img src="${escapeHtml(opponent.image)}" alt=""/>`:""}<b>${escapeHtml(opponent.name)}</b><span>${escapeHtml(opponent.gameLabel)}</span></div>`;
+  if(!player||!opponent){
+    $("ranked-match-preview").innerHTML=rankedPhase==="opponent"
+      ? "<span>OPPONENT PICK</span><div class='opponent-reel-card'><b>?</b><small>Rolling opponent…</small></div>"
+      : "<span>OPPONENT PICK</span><b>Find a game, then choose your hero.</b>";
+    $("ranked-fight").setAttribute("disabled","true");return;
+  }
+  $("ranked-match-preview").innerHTML="<div class='ranked-preview-player blue'><small>YOUR PICK</small>"+(player.image?"<img src='"+escapeHtml(player.image)+"' alt=''/>":"")+"<b>"+escapeHtml(player.name)+"</b><span>"+escapeHtml(player.gameLabel)+"</span></div><strong>VS</strong><div class='ranked-preview-player red'><small>RANDOM OPPONENT</small>"+(opponent.image?"<img src='"+escapeHtml(opponent.image)+"' alt=''/>":"")+"<b>"+escapeHtml(opponent.name)+"</b><span>"+escapeHtml(opponent.gameLabel)+"</span></div>";
   $("ranked-fight").removeAttribute("disabled");
 }
 
@@ -611,11 +654,12 @@ function showSources() {
 }
 
 document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view as typeof activeView)));
-$("queue-cross").addEventListener("click",()=>{rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;renderRanked();});
-$("queue-discipline").addEventListener("click",()=>{rankedQueue="discipline";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;renderRanked();});
-$("ranked-discipline").addEventListener("change",event=>{rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;renderRanked();});
+$("queue-cross").addEventListener("click",()=>{rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";$("ranked-hero-grid").hidden=true;renderRanked();});
+$("queue-discipline").addEventListener("click",()=>{rankedQueue="discipline";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";$("ranked-hero-grid").hidden=true;renderRanked();});
+$("ranked-discipline").addEventListener("change",event=>{rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";$("ranked-hero-grid").hidden=true;renderRanked();});
 $("ranked-search").addEventListener("input",()=>renderRankedHeroGrid());
-$("ranked-fight").addEventListener("click",()=>{if(!rankedSession||!rankedChosenHeroId||!rankedOpponentId)return;switchView("arena");startDuel();});
+$("find-ranked-game").addEventListener("click",()=>void findRankedGame());
+$("ranked-fight").addEventListener("click",()=>{if(!rankedSession||!rankedChosenHeroId||!rankedOpponentId)return;selectedMapId=rankedMapId;($("arena-map-select") as HTMLSelectElement).value=selectedMapId;switchView("arena");resetDuel();startDuel();});
 $("item-search").addEventListener("input",event=>{itemQuery=(event.target as HTMLInputElement).value;renderItemDatabase();});
 $("database-hero-search").addEventListener("input",event=>{databaseHeroQuery=(event.target as HTMLInputElement).value;renderHeroDatabase();});
 $("hero-search").addEventListener("input", e => { query = (e.target as HTMLInputElement).value; renderGrid(); });
