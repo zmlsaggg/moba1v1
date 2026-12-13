@@ -1,6 +1,6 @@
 import dataset from "../data/heroes.json";
-import type { Hero, HeroDataset, GameItemDataset, GameId, GameItem } from "./types";
-import { ARENA_MAPS, DEFAULT_ARENA_MAP, ARENA_OBSTACLES, Duel, type Fighter } from "./engine";
+import type { Hero, HeroAbility, HeroDataset, GameItemDataset, GameId, GameItem } from "./types";
+import { ARENA_MAPS, DEFAULT_ARENA_MAP, ARENA_OBSTACLES, Duel, recommendStartingItems, type Fighter } from "./engine";
 import "./style.css";
 
 const data = dataset as HeroDataset;
@@ -14,7 +14,9 @@ function ensureGameItems(){
   gameItemsPromise=import("../data/game-items.json").then(module=>{
     itemData=module.default as GameItemDataset;gameItems.push(...(itemData.items||[]));gameItemsLoaded=true;
     if(document.getElementById("item-grid")){renderItemFilters();renderItemDatabase();}
-  }).catch(error=>{gameItemsLoaded=true;console.warn("Item catalog could not be loaded:",error);if(document.getElementById("item-grid"))renderItemDatabase();});
+    if(document.getElementById("ranked-shop"))renderRankedShop();
+    if(activeView==="arena")renderArenaShop();
+  }).catch(error=>{gameItemsLoaded=true;console.warn("Item catalog could not be loaded:",error);if(document.getElementById("item-grid"))renderItemDatabase();if(document.getElementById("ranked-shop"))renderRankedShop();if(activeView==="arena")renderArenaShop();});
   return gameItemsPromise;
 }
 const app = document.querySelector<HTMLDivElement>("#app")!;
@@ -29,6 +31,7 @@ let activeSide: "left" | "right" = "left";
 let query = "";
 let gameFilter: GameId | "all" = "all";
 let duel: Duel | null = null;
+let arenaMatchStarted=false;
 let lastFrame = 0;
 let animation = 0;
 let duelStartLoadPending=false;
@@ -38,6 +41,12 @@ let selectedDatabaseHeroId = heroes[0]?.id || "";
 let itemQuery = "";
 let itemVisibleLimit = 80;
 const ITEM_PAGE_SIZE = 80;
+const PREMATCH_ITEM_LIMIT=3;
+let rankedStartingBuild:GameItem[]=[];
+let arenaStartingBuilds:{left:GameItem[];right:GameItem[]}={left:[],right:[]};
+let rankedShopSearch="";
+let arenaShopSearch="";
+let arenaShopSide:"left"|"right"="left";
 let itemGameFilter: GameId | "all" = "all";
 let databaseHeroQuery = "";
 let databaseHeroFilter: GameId | "all" = "all";
@@ -115,25 +124,33 @@ const escapeHtml = (value: string | number | null | undefined) => String(value ?
 const gameClass = (game: string) => game.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const numberFormat = (value:number) => new Intl.NumberFormat("en-US").format(Math.round(value));
 const assetInitials = (label:string) => label.trim().split(/\s+/).slice(0,2).map(part=>part.slice(0,1)).join("").toUpperCase() || "?";
-function assetImageMarkup(url:string|undefined,label:string,className=""){
-  return url?`<img class="${className}" data-fallback-image src="${escapeHtml(url)}" alt="${escapeHtml(label)}" loading="lazy" decoding="async"/>`:"";
+function assetImageMarkup(url:string|undefined,label:string,className="",fallbackUrl?:string){
+  const fallback=fallbackUrl&&fallbackUrl!==url?` data-fallback-src="${escapeHtml(fallbackUrl)}"`:"";
+  return url?`<img class="${className}" data-fallback-image${fallback} src="${escapeHtml(url)}" alt="${escapeHtml(label)}" loading="lazy" decoding="async"/>`:"";
 }
 function assetFallbackMarkup(label:string,url?:string){
   return `<b class="asset-fallback ${url?"":"visible"}">${escapeHtml(assetInitials(label))}</b>`;
 }
+function abilityArtMarkup(ability:HeroAbility,hero:Hero,className:string,marker=""){
+  const portrait=hero.image||hero.battleImage,art=ability.icon||portrait;
+  return `<span class="${className} asset-frame">${assetImageMarkup(art,ability.name,"",ability.icon?portrait:undefined)}${assetFallbackMarkup(ability.name,art)}${marker?`<i class="skill-image-mark">${escapeHtml(marker)}</i>`:""}</span>`;
+}
 document.addEventListener("error",event=>{
   const image=event.target;
   if(image instanceof HTMLImageElement&&image.hasAttribute("data-fallback-image")){
+    const fallbackUrl=image.dataset.fallbackSrc;
+    if(fallbackUrl){image.dataset.fallbackSrc="";image.src=fallbackUrl;return;}
     const fallback=image.parentElement?.querySelector<HTMLElement>(".asset-fallback");
     image.remove();fallback?.classList.add("visible");
   }
 },true);
-function switchView(view: typeof activeView) {
+function switchView(view: typeof activeView,userInitiated=false) {
+  if(view==="arena"&&rankedSession?.settled&&!userInitiated){switchView("ranked");return;}
   if(view==="arena"&&rankedSession&&(!rankedSession.active||rankedSession.settled)){rankedSession=null;rankedPhase="idle";resetDuel();}
   activeView=view;
   document.querySelectorAll<HTMLElement>(".tab-panel").forEach(panel=>panel.classList.toggle("active",panel.id==="tab-"+view));
   document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
-  if(view==="arena") { renderSelection(); }
+  if(view==="arena") { renderSelection();void ensureGameItems();renderArenaShop(); }
   if(view==="ranked") { renderRanked(); }
   if(view==="items") { void ensureGameItems();renderItemDatabase(); }
   if(view==="heroes") { renderHeroDatabase(); }
@@ -158,7 +175,7 @@ app.innerHTML = `
         <div class="arena-head"><div><h2>THE MIDDLE LANE</h2></div><label class="map-select-wrap"><span>MAP</span><select id="arena-map-select"></select></label></div>
         <div class="arena-wrap"><canvas id="arena" width="1000" height="640" aria-label="Multi-biome 2D combat arena with two fighters"></canvas><div class="arena-overlay"><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
         <div class="versus-strip"><div class="versus-player blue"><div class="player-avatar" id="left-avatar"></div><div class="player-data"><small>BLUE SIDE · PLAYER 01</small><strong id="left-name">Select a hero</strong><span id="left-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="left-hp">—</b></div><div class="hp-track"><i id="left-hp-bar"></i></div></div></div><div class="versus-symbol">VS</div><div class="versus-player red"><div class="player-avatar" id="right-avatar"></div><div class="player-data"><small>RED SIDE · PLAYER 02</small><strong id="right-name">Select a hero</strong><span id="right-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="right-hp">—</b></div><div class="hp-track"><i id="right-hp-bar"></i></div></div></div></div>
-        <div class="skill-hud"><div class="skill-side blue"><small>BLUE · REAL ABILITIES</small><div id="left-skills" class="skill-buttons"></div><div id="left-passives" class="passive-list"></div></div><div class="skill-side red"><small>RED · REAL ABILITIES</small><div id="right-skills" class="skill-buttons"></div><div id="right-passives" class="passive-list"></div></div></div><div class="loadout-hud"><div class="loadout-side blue"><small>BLUE · MATCH INVENTORY</small><div id="left-build" class="loadout-slots"></div></div><div class="loadout-side red"><small>RED · MATCH INVENTORY</small><div id="right-build" class="loadout-slots"></div></div></div><div id="damage-breakdown" class="damage-breakdown"></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
+        <div class="skill-hud"><div class="skill-side blue"><small>BLUE · REAL ABILITIES</small><div id="left-skills" class="skill-buttons"></div><div id="left-passives" class="passive-list"></div></div><div class="skill-side red"><small>RED · REAL ABILITIES</small><div id="right-skills" class="skill-buttons"></div><div id="right-passives" class="passive-list"></div></div></div><div class="loadout-hud"><div class="loadout-side blue"><small>BLUE · MATCH INVENTORY</small><div id="left-build" class="loadout-slots"></div></div><div class="loadout-side red"><small>RED · MATCH INVENTORY</small><div id="right-build" class="loadout-slots"></div></div></div><div id="arena-shop" class="prematch-shop arena-prematch-shop" hidden></div><div id="damage-breakdown" class="damage-breakdown"></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
         <div class="battle-feed"><div class="feed-title"><span class="eyebrow">COMBAT LOG</span><span id="battle-status">READY TO FIGHT</span></div><div id="battle-events" class="event-list"><span class="empty-feed">The arena is quiet. Pick your fighters.</span></div></div>
       </section>
     </section>
@@ -175,6 +192,7 @@ app.innerHTML = `
             <div class="search-wrap"><span>⌕</span><input id="ranked-search" placeholder="Search heroes..." autocomplete="off"/></div><div class="ranked-hero-grid" id="ranked-hero-grid"></div>
           </div>
           <div id="ranked-match-preview" class="ranked-match-preview"><span>OPPONENT PICK</span><b>Choose your hero to reveal the opponent.</b></div>
+          <div id="ranked-shop" class="prematch-shop ranked-prematch-shop" hidden></div>
           <button id="ranked-fight" class="btn-start ranked-fight" disabled>▶ ENTER ARENA</button>
         </section>
         <aside class="ranked-sidebar"><div id="ranked-current" class="rank-current"></div><div class="rank-boards" id="rank-boards"></div><section id="rank-leaderboard" class="local-leaderboard"></section></aside>
@@ -302,9 +320,12 @@ function renderGrid() {
     const id = b.dataset.hero!;
     rankedChosenHeroId="";rankedOpponentId="";
     if ((activeSide === "left" && id === rightId) || (activeSide === "right" && id === leftId)) return;
+    const pickingSide=activeSide;
+    arenaStartingBuilds={...arenaStartingBuilds,[pickingSide]:[]};
     if (activeSide === "left") { leftId = id; setActiveSide("right"); }
     else { rightId = id; setActiveSide("left"); }
-    resetDuel(); renderGrid(); renderSelection();
+    arenaShopSide=activeSide;
+    resetDuel(); renderGrid(); renderSelection();renderArenaShop();
   }));
 }
 
@@ -377,7 +398,7 @@ function renderRanked() {
   $("rank-boards").innerHTML=`<div class="rank-board-title">YOUR LADDERS</div>`+rankedQueueKeys().map(itemKey=>`<div class="rank-board-row ${itemKey===key?"current":""}"><span>${escapeHtml(queueLabel(itemKey))}</span><b>${queueRating(itemKey)}</b><small>${rankTier(queueRating(itemKey),queueGame(itemKey))}</small></div>`).join("");
   renderRankedResult();renderLeaderboard();
   renderRankedHeroGrid();
-  renderRankedPreview();
+  renderRankedPreview();renderRankedShop();
   if(activeMatch)renderRankedMapStage("MATCH IN PROGRESS","Finish this ranked game to update your rating.");
   else if(lastRankedResult)renderRankedMapStage("MATCH COMPLETE","Queue again for a new ranked result.");
   else if(!rankedChosenHeroId&&rankedPhase==="idle")renderRankedMapStage("MAP SELECTION","Find a match to roll the arena.");
@@ -405,7 +426,7 @@ async function findRankedGame(){
   if(["searching","map","opponent"].includes(rankedPhase))return;
   const token=++rankedDraftToken;
   lastRankedResult=null;renderRankedResult();
-  rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="searching";
+  rankedChosenHeroId="";rankedOpponentId="";rankedStartingBuild=[];rankedShopSearch="";rankedSession=null;rankedPhase="searching";
   $("find-ranked-game").setAttribute("disabled","true");$("find-ranked-game").textContent="SEARCHING…";
   $<HTMLButtonElement>("ranked-fight").disabled=true;
   $("ranked-hero-grid").hidden=true;$("ranked-match-preview").innerHTML="";
@@ -430,7 +451,7 @@ function pickRankedHero(heroId:string) {
   if(!player)return;
   const pool=heroes.filter(hero=>hero.id!==heroId&&(rankedQueue==="cross"||hero.game===rankedDiscipline));
   if(!pool.length)return;
-  rankedChosenHeroId=player.id;rankedOpponentId="";
+  rankedChosenHeroId=player.id;rankedOpponentId="";rankedStartingBuild=[];rankedShopSearch="";
   leftId=player.id;activeSide="left";rankedPhase="opponent";
   renderRankedHeroGrid();renderRankedPreview();
   void (async()=>{
@@ -511,6 +532,61 @@ function renderItemDetail() {
   $("item-detail").innerHTML=`<div class="detail-art item-detail-art asset-frame">${assetImageMarkup(item.icon,item.name)}${assetFallbackMarkup(item.name,item.icon)}</div><span class="eyebrow">${escapeHtml(item.game)} · ${escapeHtml(item.category||item.kind)}</span><h2>${escapeHtml(item.name)}</h2>${item.nativeName?`<small class="native-name">${escapeHtml(item.nativeName)}</small>`:""}<div class="detail-cost">${item.cost?numberFormat(item.cost)+" GOLD":"NO SHOP PRICE"}</div><h3>STATS & EFFECTS</h3><div class="detail-stat-list">${stats.map(stat=>`<div>${escapeHtml(stat)}</div>`).join("")||`<div>No stat lines in the source feed.</div>`}</div><p>${escapeHtml(item.description||"No additional description supplied.")}</p><small class="detail-source">SOURCE · ${escapeHtml(item.source||"Unknown")}</small>`;
 }
 
+function shopBudget(items:GameItem[]):number|null{
+  const costs=items.map(item=>Number(item.cost)||0).filter(cost=>cost>0).sort((a,b)=>a-b);
+  return costs.length?Math.round(costs[Math.floor(costs.length/2)]*2.5):null;
+}
+function renderPurchaseShop(host:HTMLElement,hero:Hero,selected:GameItem[],search:string,canEdit:boolean,onBuy:(item:GameItem)=>void,onRemove:(id:string)=>void,onSearch:(value:string)=>void,scopeLabel:string){
+  const products=gameItems.filter(item=>item.game===hero.game&&item.kind==="item").sort((a,b)=>(Number(a.cost)||0)-(Number(b.cost)||0)||a.name.localeCompare(b.name));
+  const budget=shopBudget(products),spent=selected.reduce((total,item)=>total+Math.max(0,Number(item.cost)||0),0),remaining=budget===null?null:Math.max(0,budget-spent);
+  const available=products.filter(item=>!selected.some(owned=>owned.id===item.id));
+  const selectedMarkup=selected.length?selected.map(item=>`<div class="shop-selected-item"><span class="shop-item-art asset-frame">${assetImageMarkup(item.icon,item.name)}${assetFallbackMarkup(item.name,item.icon)}</span><span class="shop-item-copy"><b>${escapeHtml(item.name)}</b><small>${item.cost?numberFormat(item.cost)+" CREDITS":"PRICE N/A"}</small></span><button type="button" data-shop-remove="${escapeHtml(item.id)}" aria-label="Remove ${escapeHtml(item.name)}" ${canEdit?"":"disabled"}>×</button></div>`).join(""):`<div class="shop-empty-build">No items purchased yet. Your build is optional.</div>`;
+  const cards=available.map(item=>{
+    const cost=Math.max(0,Number(item.cost)||0),overBudget=remaining!==null&&cost>remaining;
+    const text=[item.name,item.category,item.description,...(item.stats||[]),...(item.tags||[])].join(" ").toLowerCase();
+    return `<article class="shop-item-card" data-shop-search="${escapeHtml(text)}"><span class="shop-item-art asset-frame">${assetImageMarkup(item.icon,item.name)}${assetFallbackMarkup(item.name,item.icon)}</span><span class="shop-item-copy"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.category||item.kind)} · ${item.cost?numberFormat(item.cost)+" CREDITS":"PRICE N/A"}</small><small class="shop-item-description">${escapeHtml((item.stats||[]).slice(0,2).join(" · ")||item.description||"No stat summary supplied.")}</small></span><button type="button" data-shop-buy="${escapeHtml(item.id)}" ${canEdit&&selected.length<PREMATCH_ITEM_LIMIT&&!overBudget?"":"disabled"}>${overBudget?"OVER BUDGET":"BUY"}</button></article>`;
+  }).join("");
+  host.innerHTML=`<div class="shop-heading"><div><span class="eyebrow">PRE-MATCH SHOP · ${escapeHtml(scopeLabel)} · ${escapeHtml(hero.gameLabel)}</span><h3>BUILD YOUR LOADOUT</h3><small>${escapeHtml(hero.name)} · choose up to ${PREMATCH_ITEM_LIMIT} starting items. Purchases add normalized combat stats.</small></div><div class="shop-wallet"><b>${remaining===null?PREMATCH_ITEM_LIMIT-selected.length:numberFormat(remaining)}</b><small>${remaining===null?"PICKS LEFT":"CREDITS LEFT"}</small></div></div><div class="shop-build"><div class="shop-build-label"><span>STARTING BUILD</span><b>${selected.length} / ${PREMATCH_ITEM_LIMIT}</b></div><div class="shop-selected-list">${selectedMarkup}</div></div>${products.length?`<div class="shop-catalog-head"><b>AVAILABLE EQUIPMENT</b><span>${products.length} ITEMS · ${budget===null?"PRICE DATA UNAVAILABLE":"SCALED STARTING BUDGET"}</span></div><label class="shop-search"><span>⌕</span><input data-shop-search-input placeholder="Search ${escapeHtml(hero.gameLabel)} items…" value="${escapeHtml(search)}" autocomplete="off"/><kbd>/</kbd></label><div class="shop-catalog">${cards}<div class="shop-no-results" hidden>No matching items.</div></div>`:`<div class="shop-no-items">No purchasable items are listed for ${escapeHtml(hero.gameLabel)} in this data snapshot. You can still enter the match.</div>`}`;
+  const searchInput=host.querySelector<HTMLInputElement>("[data-shop-search-input]");
+  searchInput?.addEventListener("input",event=>{
+    const value=(event.target as HTMLInputElement).value.toLowerCase().trim();onSearch((event.target as HTMLInputElement).value);
+    let visible=0;
+    host.querySelectorAll<HTMLElement>("[data-shop-search]").forEach(card=>{const match=(card.dataset.shopSearch||"").includes(value);card.hidden=!match;if(match)visible++;});
+    const noResults=host.querySelector<HTMLElement>(".shop-no-results");if(noResults)noResults.hidden=visible>0;
+  });
+  host.querySelectorAll<HTMLButtonElement>("[data-shop-buy]").forEach(button=>button.addEventListener("click",()=>{const item=products.find(product=>product.id===button.dataset.shopBuy);if(item)onBuy(item);}));
+  host.querySelectorAll<HTMLButtonElement>("[data-shop-remove]").forEach(button=>button.addEventListener("click",()=>onRemove(button.dataset.shopRemove!)));
+}
+function renderRankedShop(){
+  const host=$("ranked-shop");
+  const hero=heroes.find(entry=>entry.id===rankedChosenHeroId);
+  const visible=Boolean(hero&&rankedOpponentId&&rankedPhase==="idle"&&!rankedSession?.active&&!rankedSession?.settled&&!lastRankedResult);
+  host.hidden=!visible;if(!visible||!hero)return;
+  if(!gameItemsLoaded){host.innerHTML=`<div class="shop-loading">Loading the item catalog…</div>`;void ensureGameItems();return;}
+  renderPurchaseShop(host,hero,rankedStartingBuild,rankedShopSearch,true,item=>{
+    if(rankedStartingBuild.length>=PREMATCH_ITEM_LIMIT||rankedStartingBuild.some(owned=>owned.id===item.id))return;
+    const products=gameItems.filter(entry=>entry.game===hero.game&&entry.kind==="item"),budget=shopBudget(products),spent=rankedStartingBuild.reduce((sum,entry)=>sum+Math.max(0,Number(entry.cost)||0),0);
+    if(budget!==null&&spent+Math.max(0,Number(item.cost)||0)>budget)return;
+    rankedStartingBuild=[...rankedStartingBuild,item];renderRankedShop();
+  },id=>{rankedStartingBuild=rankedStartingBuild.filter(item=>item.id!==id);renderRankedShop();},value=>{rankedShopSearch=value;},"PLAYER");
+}
+function renderArenaShop(){
+  const host=$("arena-shop");
+  const visible=activeView==="arena"&&!rankedSession?.active;
+  host.hidden=!visible;if(!visible)return;
+  if(!gameItemsLoaded){host.innerHTML=`<div class="shop-loading">Loading the item catalog…</div>`;void ensureGameItems();return;}
+  const side=arenaShopSide,hero=getHero(side==="left"?leftId:rightId),selected=arenaStartingBuilds[side],canEdit=!rankedSession&&!arenaMatchStarted&&!duel?.running;
+  renderPurchaseShop(host,hero,selected,arenaShopSearch,canEdit,item=>{
+    if(!canEdit||rankedSession||arenaMatchStarted||duel?.running||selected.length>=PREMATCH_ITEM_LIMIT||selected.some(owned=>owned.id===item.id))return;
+    const products=gameItems.filter(entry=>entry.game===hero.game&&entry.kind==="item"),budget=shopBudget(products),spent=selected.reduce((sum,entry)=>sum+Math.max(0,Number(entry.cost)||0),0);
+    if(budget!==null&&spent+Math.max(0,Number(item.cost)||0)>budget)return;
+    arenaStartingBuilds={...arenaStartingBuilds,[side]:[...selected,item]};resetDuel();renderArenaShop();
+  },id=>{
+    if(!canEdit||rankedSession||arenaMatchStarted||duel?.running)return;
+    arenaStartingBuilds={...arenaStartingBuilds,[side]:selected.filter(item=>item.id!==id)};resetDuel();renderArenaShop();
+  },value=>{arenaShopSearch=value;},(side==="left"?"BLUE":"RED")+" SIDE");
+}
+
 function renderHeroDbFilters() {
   const options=[{id:"all",label:"All universes"},...games.filter(game=>game.id!=="all").map(game=>({id:game.id,label:game.label}))];
   $("hero-db-filters").innerHTML=options.map(option=>`<button class="database-filter ${databaseHeroFilter===option.id?"selected":""}" data-hero-game="${option.id}">${escapeHtml(option.label)}</button>`).join("");
@@ -531,7 +607,7 @@ function renderHeroDetail() {
   if(!hero){$("hero-db-detail").innerHTML=`<div class="detail-empty">Select a hero to read their story and choose them.</div>`;return;}
   const art=hero.battleImage||hero.image,lore=hero.lore||hero.description||"No lore or biography is available from the current source.";
   const abilities=hero.abilityDetails||[];
-  $("hero-db-detail").innerHTML=`<div class="hero-detail-art">${art?`<img src="${escapeHtml(art)}" alt=""/>`:""}</div><span class="eyebrow">${escapeHtml(hero.gameLabel)} · ${escapeHtml(hero.roles.join(" / "))}</span><h2>${escapeHtml(hero.name)}</h2><p class="hero-detail-title">${escapeHtml(hero.title)}</p><h3>LORE / BIO</h3><p class="hero-lore">${escapeHtml(lore)}</p>${hero.nativeLore?`<details class="native-lore"><summary>ORIGINAL SOURCE TEXT</summary><p>${escapeHtml(hero.nativeLore)}</p></details>`:""}${hero.loreSource?`<small class="detail-source">LORE · ${escapeHtml(hero.loreSource)}</small>`:""}<div class="hero-stat-grid">${Object.entries(hero.stats).map(([label,value])=>`<div><small>${escapeHtml(label)}</small><b>${numberFormat(value)}</b></div>`).join("")}</div><h3>ABILITIES</h3><div class="hero-ability-list">${abilities.map(ability=>`<div class="hero-ability-row">${ability.icon?`<span class="hero-ability-icon asset-frame">${assetImageMarkup(ability.icon,ability.name)}${assetFallbackMarkup(ability.name,ability.icon)}</span>`:`<span class="hero-ability-icon asset-frame">${assetFallbackMarkup(ability.name)}</span>`}<span><b>${escapeHtml(ability.name)}</b><small>${escapeHtml(ability.kind)} · ${escapeHtml(ability.description||"")}</small></span></div>`).join("")||`<p>No verified ability data.</p>`}</div><small class="detail-source">DATA · ${escapeHtml(hero.source)}</small><div class="hero-detail-actions"><button id="hero-db-pick">PICK IN ARENA</button><button id="hero-db-ranked">USE IN RANKED</button></div>`;
+  $("hero-db-detail").innerHTML=`<div class="hero-detail-art">${art?`<img src="${escapeHtml(art)}" alt=""/>`:""}</div><span class="eyebrow">${escapeHtml(hero.gameLabel)} · ${escapeHtml(hero.roles.join(" / "))}</span><h2>${escapeHtml(hero.name)}</h2><p class="hero-detail-title">${escapeHtml(hero.title)}</p><h3>LORE / BIO</h3><p class="hero-lore">${escapeHtml(lore)}</p>${hero.nativeLore?`<details class="native-lore"><summary>ORIGINAL SOURCE TEXT</summary><p>${escapeHtml(hero.nativeLore)}</p></details>`:""}${hero.loreSource?`<small class="detail-source">LORE · ${escapeHtml(hero.loreSource)}</small>`:""}<div class="hero-stat-grid">${Object.entries(hero.stats).map(([label,value])=>`<div><small>${escapeHtml(label)}</small><b>${numberFormat(value)}</b></div>`).join("")}</div><h3>ABILITIES</h3><div class="hero-ability-list">${abilities.map(ability=>`<div class="hero-ability-row">${abilityArtMarkup(ability,hero,"hero-ability-icon")}<span><b>${escapeHtml(ability.name)}</b><small>${escapeHtml(ability.kind)} · ${escapeHtml(ability.description||"")}</small></span></div>`).join("")||`<p>No verified ability data.</p>`}</div><small class="detail-source">DATA · ${escapeHtml(hero.source)}</small><div class="hero-detail-actions"><button id="hero-db-pick">PICK IN ARENA</button><button id="hero-db-ranked">USE IN RANKED</button></div>`;
   $("hero-db-pick").addEventListener("click",()=>pickHeroForArena(hero.id));
   $("hero-db-ranked").addEventListener("click",()=>{if(rankedSession?.active&&!rankedSession.settled)return;if(hero.game==="custom")rankedQueue="cross";else if(rankedQueue==="discipline")rankedDiscipline=hero.game;switchView("ranked");pickRankedHero(hero.id);});
 }
@@ -541,15 +617,17 @@ function pickHeroForArena(heroId:string) {
   if(heroId===rightId&&activeSide==="left"){const temp=leftId;leftId=rightId;rightId=temp;activeSide="right";setActiveSide("right");}
   else if(heroId===leftId&&activeSide==="right"){const temp=leftId;leftId=rightId;rightId=temp;activeSide="left";setActiveSide("left");}
   else if(activeSide==="left"){leftId=heroId;activeSide="right";setActiveSide("right");}else{rightId=heroId;activeSide="left";setActiveSide("left");}
-  rankedSession=null;rankedChosenHeroId="";rankedOpponentId="";
-  resetDuel();renderGrid();renderSelection();switchView("arena");
+  rankedSession=null;rankedChosenHeroId="";rankedOpponentId="";arenaStartingBuilds={left:[],right:[]};arenaShopSide=activeSide;
+  resetDuel();renderGrid();renderSelection();switchView("arena",true);
 }
 
 function resetDuel(forceRankedStart=false) {
   if(rankedSession?.settled||(rankedSession?.active&&!forceRankedStart))return;
+  if(!rankedSession?.active)arenaMatchStarted=false;
   if (animation) cancelAnimationFrame(animation);
   stopArenaIdleAnimation();
-  duel = new Duel(getHero(leftId), getHero(rightId), gameItems, currentMap().obstacles, currentMapBounds(),currentMap().terrain||[]);
+  const isRanked=Boolean(rankedSession?.active),startingItems=isRanked?{left:rankedStartingBuild,right:recommendStartingItems(getHero(rightId),gameItems,PREMATCH_ITEM_LIMIT,shopBudget(gameItems.filter(item=>item.game===getHero(rightId).game&&item.kind==="item"))??Infinity)}:arenaStartingBuilds;
+  duel = new Duel(getHero(leftId), getHero(rightId), gameItems, currentMap().obstacles, currentMapBounds(),currentMap().terrain||[],startingItems);
   $("arena-result").classList.remove("show");
   $("arena-clock").textContent = "00:00";
   $("battle-status").textContent = "READY TO FIGHT";
@@ -586,10 +664,10 @@ function renderSkills() {
     $(side + "-skills").innerHTML = active.length ? active.slice(0, 4).map((ability, index) => {
       const cooldown = index === currentIndex && fighter.abilityCooldown > 0 ? Math.max(0, Math.min(100, fighter.abilityCooldown / Math.max(3, ability.cooldown || 7) * 100)) : 0;
       const casting = fighter.action === "cast" && fighter.actionTime > .15 && currentIndex === index;
-      const icon = ability.icon ? `<span class="skill-icon asset-frame">${assetImageMarkup(ability.icon,ability.name)}${assetFallbackMarkup(ability.name,ability.icon)}</span>` : `<b>${["Q", "W", "E", "R"][index]}</b>`;
+      const icon = abilityArtMarkup(ability,fighter.hero,"skill-icon",["Q", "W", "E", "R"][index]);
       return `<div class="skill-chip ${casting ? "casting" : ""}" title="${escapeHtml(ability.description || ability.name)}">${icon}<span>${escapeHtml(ability.name)}</span><i style="--cooldown:${cooldown}%"></i></div>`;
     }).join("") : `<div class="no-skill-data">NO VERIFIED ACTIVE SKILL DATA</div>`;
-    $(side + "-passives").innerHTML = passives.slice(0, 3).map(ability => `<span title="${escapeHtml(ability.description || ability.name)}">${escapeHtml(ability.kind === "star-power" ? "STAR" : ability.kind.toUpperCase())}: ${escapeHtml(ability.name)}</span>`).join("");
+    $(side + "-passives").innerHTML = passives.slice(0, 3).map(ability => `<span class="passive-chip" title="${escapeHtml(ability.description || ability.name)}">${abilityArtMarkup(ability,fighter.hero,"passive-icon")}<small>${escapeHtml(ability.kind === "star-power" ? "STAR" : ability.kind.toUpperCase())}: ${escapeHtml(ability.name)}</small></span>`).join("");
   }
 }
 
@@ -627,10 +705,12 @@ function startDuel() {
   if (!duel) resetDuel();
   if (duel!.finished) {if(rankedSession)return;resetDuel();}
   duel!.running = !duel!.running;
+  if(duel!.running&&!rankedSession)arenaMatchStarted=true;
   $("start-btn").textContent = rankedSession?"Ⅱ "+(duel!.running?"PAUSE RANKED":"RESUME RANKED"):duel!.running ? "Ⅱ PAUSE DUEL" : "▶ RESUME DUEL";
   $("battle-status").textContent = duel!.running ? (rankedSession?"RANKED MATCH IN PROGRESS":"FIGHT IN PROGRESS") : "PAUSED";
   if (duel!.running) { lastFrame = performance.now(); animation = requestAnimationFrame(tick); }
   else { if (animation) cancelAnimationFrame(animation); startArenaIdleAnimation(); }
+  renderArenaShop();
 }
 
 function tick(now: number) {
@@ -648,13 +728,13 @@ function tick(now: number) {
       const result=lastRankedResult;
       $("arena-result").innerHTML=`<span class="${won?"result-victory":"result-defeat"}">${won?"VICTORY":"DEFEAT"}</span><strong>${won?"YOU WON":"YOU LOST"}</strong><small>${result?`${result.delta>=0?"+":""}${result.delta} MMR · ${result.rating} TOTAL`:"RANKED MATCH COMPLETE"}</small>`;
       $<HTMLButtonElement>("start-btn").disabled=true;$<HTMLButtonElement>("reset-btn").disabled=true;
-      const session=rankedSession;
-      window.setTimeout(()=>{if(rankedSession===session&&session?.settled)switchView("ranked");},1500);
     }else{
+      arenaMatchStarted=false;
       $("arena-result").innerHTML = `<span class="result-victory">VICTOR</span><strong>${escapeHtml(duel.winner?.hero.name || "—")}</strong><small>CLAIMED THE MID</small>`;
     }
     $("arena-result").classList.add("show");
     startArenaIdleAnimation();
+    if(rankedMatch)switchView("ranked");else renderArenaShop();
     return;
   }
   animation = requestAnimationFrame(tick);
@@ -874,10 +954,10 @@ function showSources() {
   ($("sources-dialog") as HTMLDialogElement).showModal();
 }
 
-document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view as typeof activeView)));
-$("queue-cross").addEventListener("click",()=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
-$("queue-discipline").addEventListener("click",()=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedQueue="discipline";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
-$("ranked-discipline").addEventListener("change",event=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
+document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view as typeof activeView,true)));
+$("queue-cross").addEventListener("click",()=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedStartingBuild=[];rankedShopSearch="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
+$("queue-discipline").addEventListener("click",()=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedQueue="discipline";rankedChosenHeroId="";rankedOpponentId="";rankedStartingBuild=[];rankedShopSearch="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
+$("ranked-discipline").addEventListener("change",event=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedStartingBuild=[];rankedShopSearch="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
 $("ranked-search").addEventListener("input",()=>renderRankedHeroGrid());
 $("find-ranked-game").addEventListener("click",()=>void findRankedGame());
 $("ranked-fight").addEventListener("click",()=>void(async()=>{
@@ -892,9 +972,9 @@ $("ranked-fight").addEventListener("click",()=>void(async()=>{
 $("item-search").addEventListener("input",event=>{itemQuery=(event.target as HTMLInputElement).value;itemVisibleLimit=ITEM_PAGE_SIZE;renderItemDatabase();});
 $("database-hero-search").addEventListener("input",event=>{databaseHeroQuery=(event.target as HTMLInputElement).value;renderHeroDatabase();});
 $("hero-search").addEventListener("input", e => { query = (e.target as HTMLInputElement).value; renderGrid(); });
-document.querySelectorAll<HTMLButtonElement>(".side-tab").forEach(b => b.addEventListener("click", () => { setActiveSide(b.dataset.side as "left" | "right"); }));
+document.querySelectorAll<HTMLButtonElement>(".side-tab").forEach(b => b.addEventListener("click", () => { setActiveSide(b.dataset.side as "left" | "right");arenaShopSide=activeSide;renderArenaShop(); }));
 $("start-btn").addEventListener("click", startDuel);
-$("reset-btn").addEventListener("click",()=>{if(!rankedSession)resetDuel();});
+$("reset-btn").addEventListener("click",()=>{if(!rankedSession){resetDuel();renderArenaShop();}});
 $("sources-open").addEventListener("click", showSources);
 $("dialog-close").addEventListener("click", () => ($("sources-dialog") as HTMLDialogElement).close());
 $("hero-import").addEventListener("change", async e => {
