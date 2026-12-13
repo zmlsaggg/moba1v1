@@ -53,7 +53,14 @@ async function mapLimit(items, limit, mapper) {
 }
 
 const asArray = value => Array.isArray(value) ? value : [];
-const absoluteAsset = (base, value) => !value ? undefined : String(value).startsWith("http") ? String(value) : String(value).startsWith("//") ? "https:" + String(value) : base + String(value);
+const absoluteAsset = (base,value) => {
+  if(!value)return undefined;
+  const asset=String(value).trim();
+  if(/^https?:\/\//i.test(asset))return asset;
+  if(asset.startsWith("//"))return "https:"+asset;
+  try{return new URL(asset,base.endsWith("/")?base:base+"/").href;}
+  catch{return base+(asset.startsWith("/")?"":"/")+asset;}
+};
 function extractTencentLore(html) {
   const plain = cleanText(String(html || "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " "));
   const headings = [...plain.matchAll(/英雄故事/gu)].map(match => match.index ?? -1).filter(index => index >= 0);
@@ -98,7 +105,9 @@ async function syncDota() {
     const abilityDetails = [...new Set(keys)].slice(0, 6).map(key => {
       const meta = abilityConstants[key] || {};
       const name = meta.dname || meta.name || key.replace(/^[a-z0-9]+_/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      return { id:key, name, kind:(/PASSIVE/i.test(String(meta.behavior||""))||/passive/i.test(cleanText(meta.desc||""))?"passive":"active"), icon: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${key}.png`, description:cleanText(meta.desc || meta.dname || ""), cooldown:Number(String(meta.cd || "").split(" ")[0]) || undefined, source:"OpenDota constants" };
+      const rawDamageType=String(meta.dmg_type||meta.damage_type||"").toLowerCase();
+      const damageType=rawDamageType.includes("pure")||rawDamageType==="4"?"pure":rawDamageType.includes("magical")||rawDamageType.includes("magic")||rawDamageType==="2"?"magical":rawDamageType.includes("physical")||rawDamageType==="1"?"physical":undefined;
+      return { id:key, name, kind:(/PASSIVE/i.test(String(meta.behavior||""))||/passive/i.test(cleanText(meta.desc||""))?"passive":"active"), icon: `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${key}.png`, description:cleanText(meta.desc || meta.dname || ""), cooldown:Number(String(meta.cd || "").split(" ")[0]) || undefined, damageType, source:"OpenDota constants" };
     });
     return {
       id: `dota2:${short}`, name: h.localized_name || h.name, lore:typeof heroLore[short]==="string"?heroLore[short]:heroLore[short]?.bio_loc||heroLore[short]?.lore||"", loreSource:"OpenDota hero_lore constants",
@@ -464,10 +473,13 @@ async function syncSmite2() {
     const godKey=String(g.god||"").toLowerCase().replace(/[^a-z0-9]/g,"");
     const portrait=meta.image||smitePageImages.get(godKey)||(smiteArt[godKey]?"https://smite.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(smiteArt[godKey]):undefined);
     const abilityDetails=[
-      ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),source:"SMITE 2 data catalog"}]:[]),
+      ...(g.passive?.name?[{id:"smite2:"+g.god+":passive",name:g.passive.name,kind:"passive",description:cleanText(g.passive.description||""),icon:absoluteAsset("https://wiki.smite2.com",g.passive.icon||g.passive.iconUrl||g.passive.image||g.passive.imageUrl),source:"SMITE 2 data catalog"}]:[]),
       ...Object.entries(g.abilities||{}).map(([slot,ability])=>({
         id:"smite2:"+g.god+":"+slot,name:ability.name||slot,kind:"active",
-        description:cleanText(ability.description||""),source:"SMITE 2 data catalog"
+        description:cleanText(ability.description||""),
+        icon:absoluteAsset("https://wiki.smite2.com",ability.icon||ability.iconUrl||ability.image||ability.imageUrl),
+        damageType:/pure|true/i.test(String(ability.damageType||ability.damage_type||""))?"pure":/magic/i.test(String(ability.damageType||ability.damage_type||""))?"magical":/phys/i.test(String(ability.damageType||ability.damage_type||""))?"physical":undefined,
+        source:"SMITE 2 data catalog"
       }))
     ];
     const health=atLevelOne(stats.MaxHealth)||650,attack=atLevelOne(stats.InhandPower)||55;
@@ -480,7 +492,7 @@ async function syncSmite2() {
       id:"smite2:"+String(g.god||"").toLowerCase().replace(/[^a-z0-9]+/g,"-"),
       name:g.god,game:"smite2",gameLabel:"SMITE 2",title:meta.pantheon||"SMITE 2",image:portrait,battleImage:portrait,
       roles,attackType:ranged?"ranged":"melee",
-      stats:{health:health,attack:attack,armor:physical+magical,speed:speed,range:ranged?500:175,attackRate:attackRate||1.6},
+      stats:{health:health,attack:attack,armor:physical,magicResist:magical,speed:speed,range:ranged?500:175,attackRate:attackRate||1.6},
       abilities:abilityDetails.filter(a=>a.kind==="active").map(a=>a.name),abilityDetails,
       source:"SMITE 2 community data catalog + SMITE 2 Wiki",sourceUrl:"https://wiki.smite2.com/w/"+encodeURIComponent(g.god||"")
     };
@@ -488,7 +500,8 @@ async function syncSmite2() {
   const items=Object.values(itemCatalog||{}).map(item=>({
     id:"smite2:"+String(item.internalKey||item.displayName).toLowerCase().replace(/[^a-z0-9]+/g,"-"),
     game:"smite2",name:item.displayName||item.internalKey,kind:"item",category:item.tier||asArray(item.categories).join(" · ")||"Equipment",
-    cost:Number(item.cost)||0,description:cleanText(item.passive||item.passiveRaw||""),
+    cost:Number(item.cost)||0,description:cleanText(item.passive||item.passiveRaw||item.description||item.tooltip||""),
+    icon:absoluteAsset("https://wiki.smite2.com",item.icon||item.iconUrl||item.image||item.imageUrl||item.imagePath),
     stats:asArray(item.statTags).concat(asArray(item.keywords)),tags:asArray(item.categories),source:"SMITE 2 community item catalog"
   }));
   if(mapped.length<60||items.length<180)throw new Error("SMITE 2 snapshot unexpectedly incomplete ("+mapped.length+" gods, "+items.length+" items).");

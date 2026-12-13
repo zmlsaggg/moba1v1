@@ -1,12 +1,22 @@
 import dataset from "../data/heroes.json";
-import gameItemDataset from "../data/game-items.json";
-import type { Hero, HeroDataset, GameItemDataset, GameId } from "./types";
+import type { Hero, HeroDataset, GameItemDataset, GameId, GameItem } from "./types";
 import { ARENA_MAPS, DEFAULT_ARENA_MAP, ARENA_OBSTACLES, Duel, type Fighter } from "./engine";
 import "./style.css";
 
 const data = dataset as HeroDataset;
-const itemData = gameItemDataset as GameItemDataset;
-const gameItems = itemData.items || [];
+let itemData:GameItemDataset={generatedAt:"",sources:[],items:[]};
+const gameItems:GameItem[]=[];
+let gameItemsLoaded=false;
+let gameItemsPromise:Promise<void>|null=null;
+function ensureGameItems(){
+  if(gameItemsLoaded)return Promise.resolve();
+  if(gameItemsPromise)return gameItemsPromise;
+  gameItemsPromise=import("../data/game-items.json").then(module=>{
+    itemData=module.default as GameItemDataset;gameItems.push(...(itemData.items||[]));gameItemsLoaded=true;
+    if(document.getElementById("item-grid")){renderItemFilters();renderItemDatabase();}
+  }).catch(error=>{gameItemsLoaded=true;console.warn("Item catalog could not be loaded:",error);if(document.getElementById("item-grid"))renderItemDatabase();});
+  return gameItemsPromise;
+}
 const app = document.querySelector<HTMLDivElement>("#app")!;
 const games: { id: GameId | "all"; label: string }[] = [
   { id: "all", label: "All universes" }, { id: "dota2", label: "Dota 2" }, { id: "lol", label: "League" },
@@ -21,10 +31,13 @@ let gameFilter: GameId | "all" = "all";
 let duel: Duel | null = null;
 let lastFrame = 0;
 let animation = 0;
+let duelStartLoadPending=false;
 let activeView: "arena" | "ranked" | "items" | "heroes" = "ranked";
 let selectedItemId = "";
 let selectedDatabaseHeroId = heroes[0]?.id || "";
 let itemQuery = "";
+let itemVisibleLimit = 80;
+const ITEM_PAGE_SIZE = 80;
 let itemGameFilter: GameId | "all" = "all";
 let databaseHeroQuery = "";
 let databaseHeroFilter: GameId | "all" = "all";
@@ -32,14 +45,26 @@ let rankedQueue: "cross" | "discipline" = "cross";
 let rankedDiscipline: GameId = "dota2";
 let rankedChosenHeroId = "";
 let rankedOpponentId = "";
-let rankedSession: { queueKey:string; opponentRating:number; settled:boolean } | null = null;
+let rankedSession: { queueKey:string; opponentRating:number; settled:boolean; active:boolean } | null = null;
 let rankedPhase:"idle"|"searching"|"map"|"pick"|"opponent"="idle";
 let rankedDraftToken=0;
 let selectedMapId=DEFAULT_ARENA_MAP.id;
 let rankedMapId=DEFAULT_ARENA_MAP.id;
 const rankStorageKey = "hero-versus-ranked-v1";
 const rankIntegrityKey = rankStorageKey+":integrity";
+const rankNameStorageKey = rankStorageKey+":display-name";
+const rankPlayerIdStorageKey = rankStorageKey+":local-player-id";
 interface RankedProfile { ratings: Record<string,number>; wins: Record<string,number>; losses: Record<string,number>; played: Record<string,number> }
+interface RankedMatchResult { won:boolean; delta:number; rating:number; queueKey:string; opponentName:string; }
+let lastRankedResult:RankedMatchResult|null=null;
+let leaderboardQueueKey="cross";
+let leaderboardLimit:10|100=10;
+function loadRankDisplayName(){try{return(localStorage.getItem(rankNameStorageKey)||"PLAYER").replace(/[\u0000-\u001f]/g,"").trim().slice(0,18)||"PLAYER";}catch{return"PLAYER";}}
+function loadRankPlayerId(){
+  try{let id=localStorage.getItem(rankPlayerIdStorageKey);if(!id){id=window.crypto?.randomUUID?.()||("local-"+Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem(rankPlayerIdStorageKey,id);}return id;}catch{return"local-browser";}
+}
+let rankDisplayName=loadRankDisplayName();
+let rankPlayerId=loadRankPlayerId();
 let rankProfile: RankedProfile = loadRankProfile();
 function loadRankProfile(): RankedProfile {
   const empty: RankedProfile = { ratings:{}, wins:{}, losses:{}, played:{} };
@@ -47,7 +72,7 @@ function loadRankProfile(): RankedProfile {
     const raw=localStorage.getItem(rankStorageKey);
     if(!raw)return empty;
     const checksum=localStorage.getItem(rankIntegrityKey);
-    if(checksum&&checksum!==hashText("moba1v1:"+raw).toString(16)){
+    if(!checksum||checksum!==hashText("moba1v1:"+raw).toString(16)){
       localStorage.removeItem(rankStorageKey);localStorage.removeItem(rankIntegrityKey);
       return empty;
     }
@@ -89,13 +114,28 @@ const getHero = (id: string) => heroes.find(h => h.id === id) || heroes[0];
 const escapeHtml = (value: string | number | null | undefined) => String(value ?? "").replace(/[&<>"\']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]!));
 const gameClass = (game: string) => game.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const numberFormat = (value:number) => new Intl.NumberFormat("en-US").format(Math.round(value));
+const assetInitials = (label:string) => label.trim().split(/\s+/).slice(0,2).map(part=>part.slice(0,1)).join("").toUpperCase() || "?";
+function assetImageMarkup(url:string|undefined,label:string,className=""){
+  return url?`<img class="${className}" data-fallback-image src="${escapeHtml(url)}" alt="${escapeHtml(label)}" loading="lazy" decoding="async"/>`:"";
+}
+function assetFallbackMarkup(label:string,url?:string){
+  return `<b class="asset-fallback ${url?"":"visible"}">${escapeHtml(assetInitials(label))}</b>`;
+}
+document.addEventListener("error",event=>{
+  const image=event.target;
+  if(image instanceof HTMLImageElement&&image.hasAttribute("data-fallback-image")){
+    const fallback=image.parentElement?.querySelector<HTMLElement>(".asset-fallback");
+    image.remove();fallback?.classList.add("visible");
+  }
+},true);
 function switchView(view: typeof activeView) {
+  if(view==="arena"&&rankedSession&&(!rankedSession.active||rankedSession.settled)){rankedSession=null;rankedPhase="idle";resetDuel();}
   activeView=view;
   document.querySelectorAll<HTMLElement>(".tab-panel").forEach(panel=>panel.classList.toggle("active",panel.id==="tab-"+view));
   document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
   if(view==="arena") { renderSelection(); }
   if(view==="ranked") { renderRanked(); }
-  if(view==="items") { renderItemDatabase(); }
+  if(view==="items") { void ensureGameItems();renderItemDatabase(); }
   if(view==="heroes") { renderHeroDatabase(); }
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -118,7 +158,7 @@ app.innerHTML = `
         <div class="arena-head"><div><h2>THE MIDDLE LANE</h2></div><label class="map-select-wrap"><span>MAP</span><select id="arena-map-select"></select></label></div>
         <div class="arena-wrap"><canvas id="arena" width="1000" height="640" aria-label="Multi-biome 2D combat arena with two fighters"></canvas><div class="arena-overlay"><span id="arena-clock">00:00</span></div><div class="arena-result" id="arena-result"></div></div>
         <div class="versus-strip"><div class="versus-player blue"><div class="player-avatar" id="left-avatar"></div><div class="player-data"><small>BLUE SIDE · PLAYER 01</small><strong id="left-name">Select a hero</strong><span id="left-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="left-hp">—</b></div><div class="hp-track"><i id="left-hp-bar"></i></div></div></div><div class="versus-symbol">VS</div><div class="versus-player red"><div class="player-avatar" id="right-avatar"></div><div class="player-data"><small>RED SIDE · PLAYER 02</small><strong id="right-name">Select a hero</strong><span id="right-sub">Awaiting champion</span></div><div class="player-hp"><div class="hp-label"><span>HP</span><b id="right-hp">—</b></div><div class="hp-track"><i id="right-hp-bar"></i></div></div></div></div>
-        <div class="skill-hud"><div class="skill-side blue"><small>BLUE · REAL ABILITIES</small><div id="left-skills" class="skill-buttons"></div><div id="left-passives" class="passive-list"></div></div><div class="skill-side red"><small>RED · REAL ABILITIES</small><div id="right-skills" class="skill-buttons"></div><div id="right-passives" class="passive-list"></div></div></div><div class="loadout-hud"><div class="loadout-side blue"><small>BLUE · MATCH INVENTORY</small><div id="left-build" class="loadout-slots"></div></div><div class="loadout-side red"><small>RED · MATCH INVENTORY</small><div id="right-build" class="loadout-slots"></div></div></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
+        <div class="skill-hud"><div class="skill-side blue"><small>BLUE · REAL ABILITIES</small><div id="left-skills" class="skill-buttons"></div><div id="left-passives" class="passive-list"></div></div><div class="skill-side red"><small>RED · REAL ABILITIES</small><div id="right-skills" class="skill-buttons"></div><div id="right-passives" class="passive-list"></div></div></div><div class="loadout-hud"><div class="loadout-side blue"><small>BLUE · MATCH INVENTORY</small><div id="left-build" class="loadout-slots"></div></div><div class="loadout-side red"><small>RED · MATCH INVENTORY</small><div id="right-build" class="loadout-slots"></div></div></div><div id="damage-breakdown" class="damage-breakdown"></div><div class="battle-controls"><div class="control-hint"><span class="keycap">SPACE</span> START / PAUSE <span class="control-sep">·</span> <span class="keycap">R</span> RESET</div><div class="control-buttons"><button class="btn-reset" id="reset-btn">↺ RESET</button><button class="btn-start" id="start-btn">▶ START DUEL</button></div></div>
         <div class="battle-feed"><div class="feed-title"><span class="eyebrow">COMBAT LOG</span><span id="battle-status">READY TO FIGHT</span></div><div id="battle-events" class="event-list"><span class="empty-feed">The arena is quiet. Pick your fighters.</span></div></div>
       </section>
     </section>
@@ -128,6 +168,7 @@ app.innerHTML = `
       <div class="page-heading"><div><h1>RANKED <em>1V1</em></h1></div></div>
       <div class="ranked-layout">
         <section class="ranked-main">
+          <div id="ranked-result-card" class="ranked-result-card" hidden></div>
           <div class="queue-switch"><button id="queue-cross" class="queue-card active"><span>01</span><b>CROSS-UNIVERSE</b><small>Any hero · any universe</small></button><button id="queue-discipline" class="queue-card"><span>02</span><b>DISCIPLINE LADDER</b><small>One game universe only</small></button></div>
           <div class="discipline-row" id="discipline-row"><label for="ranked-discipline">DISCIPLINE</label><select id="ranked-discipline"><option value="dota2">Dota 2</option><option value="lol">League of Legends</option><option value="mlbb">Mobile Legends: Bang Bang</option><option value="hok">Honor of Kings</option><option value="brawl-stars">Brawl Stars</option><option value="smite2">SMITE 2</option><option value="aov">Arena of Valor</option></select></div>
           <div class="ranked-matchmaking"><button id="find-ranked-game" class="btn-start find-ranked-game">⌕ FIND GAME</button><div id="ranked-map-stage" class="ranked-map-stage"><span>MAP SELECTION</span><b>Find a match to roll the arena.</b></div></div><div class="rank-hero-pick" id="ranked-hero-pick"><div class="section-head"><div><h2>CHOOSE YOUR HERO</h2></div><span class="count-pill" id="ranked-hero-count">— HEROES</span></div>
@@ -136,7 +177,7 @@ app.innerHTML = `
           <div id="ranked-match-preview" class="ranked-match-preview"><span>OPPONENT PICK</span><b>Choose your hero to reveal the opponent.</b></div>
           <button id="ranked-fight" class="btn-start ranked-fight" disabled>▶ ENTER ARENA</button>
         </section>
-        <aside class="ranked-sidebar"><div id="ranked-current" class="rank-current"></div><div class="rank-boards" id="rank-boards"></div></aside>
+        <aside class="ranked-sidebar"><div id="ranked-current" class="rank-current"></div><div class="rank-boards" id="rank-boards"></div><section id="rank-leaderboard" class="local-leaderboard"></section></aside>
       </div>
     </section>
     <section id="tab-items" class="tab-panel">
@@ -257,8 +298,9 @@ function renderGrid() {
     return `<button class="hero-card ${chosen}" data-hero="${escapeHtml(h.id)}" title="${escapeHtml(h.name)} · ${escapeHtml(h.gameLabel)}"><span class="card-image">${h.image ? `<img src="${escapeHtml(h.image)}" loading="lazy" alt="" onerror="this.style.display='none'"/>` : ""}<span class="image-fallback">${escapeHtml(h.name.slice(0,2).toUpperCase())}</span><i class="pick-indicator">${h.id === leftId ? "1" : h.id === rightId ? "2" : "+"}</i></span><span class="card-name">${escapeHtml(h.name)}</span><span class="card-meta">${escapeHtml(h.gameLabel)} · ${escapeHtml(role)}</span></button>`;
   }).join("") || '<div class="no-results">No heroes found in this filter.</div>';
   grid.querySelectorAll<HTMLButtonElement>("[data-hero]").forEach(b => b.addEventListener("click", () => {
+    if(rankedSession)return;
     const id = b.dataset.hero!;
-    rankedSession=null;rankedChosenHeroId="";rankedOpponentId="";
+    rankedChosenHeroId="";rankedOpponentId="";
     if ((activeSide === "left" && id === rightId) || (activeSide === "right" && id === leftId)) return;
     if (activeSide === "left") { leftId = id; setActiveSide("right"); }
     else { rightId = id; setActiveSide("left"); }
@@ -284,24 +326,61 @@ function renderSelection() {
 function renderCompare() {
   const a = getHero(leftId), b = getHero(rightId);
   if (!a || !b) return;
-  const rows: [string,keyof Hero["stats"],number][] = [["Health","health",1000],["Attack","attack",100],["Armor","armor",50],["Movement","speed",500],["Attack range","range",700]];
+  const rows: [string,keyof Hero["stats"],number][] = [["Health","health",1000],["Attack","attack",100],["Armor","armor",50],["Move speed","speed",500],["Attack range","range",700]];
   $("compare-grid").innerHTML = `<div class="compare-head"><span>STAT</span><b class="blue-text">${escapeHtml(a.name)}</b><b class="red-text">${escapeHtml(b.name)}</b></div>` + rows.map(([label,key,max]) => {
-    const av = a.stats[key], bv = b.stats[key];
+    const av = a.stats[key]??0, bv = b.stats[key]??0;
     return `<div class="compare-row"><span>${label}</span><div class="compare-value"><b class="blue-text">${av}</b><div class="mini-track"><i class="blue-fill" style="width:${Math.min(100,av/max*100)}%"></i></div></div><div class="compare-value"><b class="red-text">${bv}</b><div class="mini-track"><i class="red-fill" style="width:${Math.min(100,bv/max*100)}%"></i></div></div></div>`;
   }).join("") + '<p class="normalization-note">Cross-game stats are a prototype conversion, not an official balance model. The same normalized rules are applied to both fighters.</p>';
 }
 
+function rankedQueueKeys(){return["cross",...games.filter(game=>game.id!=="all"&&game.id!=="custom").map(game=>"discipline:"+game.id)];}
+function renderRankedResult(){
+  const card=$("ranked-result-card");
+  if(!lastRankedResult){card.hidden=true;card.innerHTML="";return;}
+  const result=lastRankedResult;
+  card.hidden=false;card.className="ranked-result-card "+(result.won?"won":"lost");
+  card.innerHTML=`<div class="ranked-result-kicker">${result.won?"RANKED VICTORY":"RANKED DEFEAT"} <span>· ${escapeHtml(queueLabel(result.queueKey))}</span></div><div class="ranked-result-main"><div><strong>${result.won?"YOU WON":"YOU LOST"}</strong><small>VS ${escapeHtml(result.opponentName)}</small></div><div class="ranked-result-mmr"><b>${result.delta>=0?"+":""}${result.delta}</b><small>MMR</small></div></div><div class="ranked-result-footer"><span>${rankTier(result.rating,queueGame(result.queueKey))} · ${result.rating} TOTAL</span><button id="ranked-new-match" class="btn-start">⌕ NEW RANKED MATCH</button></div>`;
+  $("ranked-new-match").addEventListener("click",()=>void findRankedGame());
+}
+function renderLeaderboard(){
+  const keys=rankedQueueKeys();
+  if(!keys.includes(leaderboardQueueKey))leaderboardQueueKey="cross";
+  const activeKey=leaderboardQueueKey,played=rankProfile.played[activeKey]||0;
+  const entries=played>0?[{id:rankPlayerId,name:rankDisplayName,rating:queueRating(activeKey),wins:rankProfile.wins[activeKey]||0,losses:rankProfile.losses[activeKey]||0,played}]:[];
+  entries.sort((a,b)=>b.rating-a.rating||b.wins-a.wins||a.name.localeCompare(b.name));
+  const shown=entries.slice(0,leaderboardLimit);
+  const rows=shown.map((entry,index)=>`<div class="leaderboard-entry"><span class="leaderboard-place">#${index+1}</span><div class="leaderboard-player"><b>${escapeHtml(entry.name)} <i>YOU</i></b><small>${entry.wins}W · ${entry.losses}L · ${entry.played} MATCHES</small></div><strong>${entry.rating}</strong></div>`).join("");
+  $("rank-leaderboard").innerHTML=`<div class="leaderboard-heading"><div><span class="eyebrow">LOCAL LADDER</span><h2>LEADERBOARD</h2></div><small>THIS BROWSER</small></div><label class="leaderboard-name-field"><span>DISPLAY NAME</span><input id="rank-display-name" maxlength="18" value="${escapeHtml(rankDisplayName)}" autocomplete="nickname"/></label><div class="leaderboard-controls"><select id="leaderboard-queue">${keys.map(key=>`<option value="${escapeHtml(key)}" ${key===activeKey?"selected":""}>${escapeHtml(queueLabel(key))}</option>`).join("")}</select><div><button data-rank-limit="10" class="${leaderboardLimit===10?"selected":""}">TOP 10</button><button data-rank-limit="100" class="${leaderboardLimit===100?"selected":""}">TOP 100</button></div></div>${rows?`<div class="leaderboard-list">${rows}</div>`:`<div class="leaderboard-empty"><span>NO PLAYERS YET</span><b>SET THE FIRST RECORD</b><small>Finish a ranked match to enter this ladder.</small></div>`}<p class="leaderboard-note">Rating is calculated from completed matches; there is no editable MMR field. Local-only data is not a global or cheat-proof online ranking.</p>`;
+  $("leaderboard-queue").addEventListener("change",event=>{leaderboardQueueKey=(event.target as HTMLSelectElement).value;leaderboardLimit=10;renderLeaderboard();});
+  $("rank-display-name").addEventListener("change",event=>{
+    rankDisplayName=(event.target as HTMLInputElement).value.replace(/[\u0000-\u001f]/g,"").trim().slice(0,18)||"PLAYER";
+    try{localStorage.setItem(rankNameStorageKey,rankDisplayName);}catch{/* browser storage may be disabled */}
+    renderLeaderboard();
+  });
+  $("rank-leaderboard").querySelectorAll<HTMLButtonElement>("[data-rank-limit]").forEach(button=>button.addEventListener("click",()=>{leaderboardLimit=Number(button.dataset.rankLimit)===100?100:10;renderLeaderboard();}));
+}
 function renderRanked() {
   const key=queueKey(),rating=queueRating(key),wins=rankProfile.wins[key]||0,losses=rankProfile.losses[key]||0,played=rankProfile.played[key]||0;
+  const activeMatch=Boolean(rankedSession?.active&&!rankedSession.settled);
+  $<HTMLButtonElement>("queue-cross").disabled=activeMatch;
+  $<HTMLButtonElement>("queue-discipline").disabled=activeMatch;
+  $<HTMLSelectElement>("ranked-discipline").disabled=activeMatch;
+  const findButton=$<HTMLButtonElement>("find-ranked-game");
+  if(activeMatch){findButton.disabled=true;findButton.textContent="MATCH IN PROGRESS";}
+  else if(["searching","map","opponent"].includes(rankedPhase)){findButton.disabled=true;findButton.textContent=rankedPhase==="searching"?"SEARCHING…":rankedPhase==="map"?"ROLLING MAP…":"REVEALING OPPONENT…";}
+  else{findButton.disabled=false;findButton.textContent=rankedPhase==="pick"||rankedChosenHeroId?"↻ FIND ANOTHER GAME":"⌕ FIND GAME";}
   $("queue-cross").classList.toggle("active",rankedQueue==="cross");
   $("queue-discipline").classList.toggle("active",rankedQueue==="discipline");
   $("discipline-row").classList.toggle("visible",rankedQueue==="discipline");
   ($("ranked-discipline") as HTMLSelectElement).value=rankedDiscipline;
   $("ranked-current").innerHTML=`<div class="rank-current-head"><span>${escapeHtml(queueLabel(key))} LADDER</span><b>${rating} MMR</b></div><div class="rank-emblem">${rankTier(rating,queueGame(key))}</div><div class="rank-progress"><i style="width:${Math.max(0,Math.min(100,(rating%200)/2))}%"></i></div><div class="rank-record"><span>${wins} WINS</span><span>${losses} LOSSES</span><span>${played} MATCHES</span></div>`;
-  const keys=["cross",...games.filter(g=>g.id!=="all"&&g.id!=="custom").map(g=>"discipline:"+g.id)];
-  $("rank-boards").innerHTML=`<div class="rank-board-title">YOUR LADDERS</div>`+keys.map(itemKey=>`<div class="rank-board-row ${itemKey===key?"current":""}"><span>${escapeHtml(queueLabel(itemKey))}</span><b>${queueRating(itemKey)}</b><small>${rankTier(queueRating(itemKey),queueGame(itemKey))}</small></div>`).join("");
+  $("rank-boards").innerHTML=`<div class="rank-board-title">YOUR LADDERS</div>`+rankedQueueKeys().map(itemKey=>`<div class="rank-board-row ${itemKey===key?"current":""}"><span>${escapeHtml(queueLabel(itemKey))}</span><b>${queueRating(itemKey)}</b><small>${rankTier(queueRating(itemKey),queueGame(itemKey))}</small></div>`).join("");
+  renderRankedResult();renderLeaderboard();
   renderRankedHeroGrid();
   renderRankedPreview();
+  if(activeMatch)renderRankedMapStage("MATCH IN PROGRESS","Finish this ranked game to update your rating.");
+  else if(lastRankedResult)renderRankedMapStage("MATCH COMPLETE","Queue again for a new ranked result.");
+  else if(!rankedChosenHeroId&&rankedPhase==="idle")renderRankedMapStage("MAP SELECTION","Find a match to roll the arena.");
 }
 
 function renderRankedHeroGrid() {
@@ -309,7 +388,7 @@ function renderRankedHeroGrid() {
   const pool=heroes.filter(hero=>(rankedQueue==="cross"||hero.game===rankedDiscipline)&&(`${hero.name} ${hero.title} ${hero.gameLabel} ${hero.roles.join(" ")}`).toLowerCase().includes(q));
   $("ranked-hero-count").textContent=pool.length+" HEROES";
   $("ranked-hero-grid").hidden=rankedPhase!=="pick";
-  $("ranked-hero-grid").innerHTML=pool.map(hero=>`<button class="ranked-hero-card ${rankedChosenHeroId===hero.id?"selected":""}" data-ranked-hero="${escapeHtml(hero.id)}"><span class="ranked-card-art">${hero.image?`<img src="${escapeHtml(hero.image)}" alt="" loading="lazy"/>`:""}<i>${escapeHtml(hero.gameLabel)}</i></span><b>${escapeHtml(hero.name)}</b><small>${escapeHtml(hero.roles.slice(0,2).join(" · ")||hero.title)}</small></button>`).join("")||`<div class="no-results">No heroes in this queue.</div>`;
+  $("ranked-hero-grid").innerHTML=pool.map(hero=>`<button class="ranked-hero-card ${rankedChosenHeroId===hero.id?"selected":""}" data-ranked-hero="${escapeHtml(hero.id)}"><span class="ranked-card-art asset-frame">${assetImageMarkup(hero.image,hero.name)}${assetFallbackMarkup(hero.name,hero.image)}<i>${escapeHtml(hero.gameLabel)}</i></span><b>${escapeHtml(hero.name)}</b><small>${escapeHtml(hero.roles.slice(0,2).join(" · ")||hero.title)}</small></button>`).join("")||`<div class="no-results">No heroes in this queue.</div>`;
   $("ranked-hero-grid").querySelectorAll<HTMLButtonElement>("[data-ranked-hero]").forEach(button=>button.addEventListener("click",()=>pickRankedHero(button.dataset.rankedHero!)));
 }
 
@@ -322,10 +401,13 @@ function renderRankedMapStage(title:string,detail:string,rolling=false){
   }else $("ranked-map-stage").innerHTML="<span>"+escapeHtml(title)+"</span><div class='map-stage-result'><i class='map-thumb "+map.biome+"'></i><b>"+escapeHtml(map.name)+"</b></div><small>"+escapeHtml(map.subtitle)+" · "+map.size.toUpperCase()+" ARENA</small>";
 }
 async function findRankedGame(){
+  if(rankedSession?.active&&!rankedSession.settled)return;
   if(["searching","map","opponent"].includes(rankedPhase))return;
   const token=++rankedDraftToken;
+  lastRankedResult=null;renderRankedResult();
   rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="searching";
   $("find-ranked-game").setAttribute("disabled","true");$("find-ranked-game").textContent="SEARCHING…";
+  $<HTMLButtonElement>("ranked-fight").disabled=true;
   $("ranked-hero-grid").hidden=true;$("ranked-match-preview").innerHTML="";
   renderRankedMapStage("SEARCHING FOR MATCH","Finding a suitable opponent…");
   await wait(1250);
@@ -342,6 +424,7 @@ async function findRankedGame(){
   renderRankedHeroGrid();renderRankedPreview();
 }
 function pickRankedHero(heroId:string) {
+  if(rankedSession?.active&&!rankedSession.settled)return;
   if(rankedPhase!=="pick")return;
   const player=heroes.find(hero=>hero.id===heroId);
   if(!player)return;
@@ -360,10 +443,11 @@ function pickRankedHero(heroId:string) {
       preview.innerHTML="<span>OPPONENT PICK</span><div class='opponent-reel-card'>"+(candidate.image?"<img src='"+escapeHtml(candidate.image)+"' alt=''/>":"<i class='opponent-reel-fallback'>"+escapeHtml(candidate.name.slice(0,2).toUpperCase())+"</i>")+"<b>"+escapeHtml(candidate.name)+"</b><small>"+escapeHtml(candidate.gameLabel)+"</small></div>";
       await wait(95);
     }
+    if(token!==rankedDraftToken)return;
     const opponent=pickRandom(pool)!;
-    rankedOpponentId=opponent.id;rightId=opponent.id;activeSide="left";
+    rankedOpponentId=opponent.id;rightId=opponent.id;activeSide="left";rankedPhase="idle";
     const key=queueKey(),current=queueRating(key),opponentRating=Math.max(key==="discipline:smite2"?0:100,Math.min(10000,current+Math.round(Math.random()*200-100)));
-    resetDuel();rankedSession={queueKey:key,opponentRating,settled:false};
+    resetDuel();rankedSession={queueKey:key,opponentRating,settled:false,active:false};$<HTMLButtonElement>("reset-btn").disabled=true;
     renderGrid();renderSelection();renderRanked();
     $("ranked-match-preview").classList.remove("opponent-rolling");
     $("ranked-fight").removeAttribute("disabled");
@@ -371,13 +455,19 @@ function pickRankedHero(heroId:string) {
 }
 function renderRankedPreview() {
   const player=heroes.find(hero=>hero.id===rankedChosenHeroId),opponent=heroes.find(hero=>hero.id===rankedOpponentId);
-  if(!player||!opponent){
-    $("ranked-match-preview").innerHTML=rankedPhase==="opponent"
-      ? "<span>OPPONENT PICK</span><div class='opponent-reel-card'><b>?</b><small>Rolling opponent…</small></div>"
-      : "<span>OPPONENT PICK</span><b>Find a game, then choose your hero.</b>";
+  if(rankedSession?.active&&!rankedSession.settled){
+    $("ranked-match-preview").innerHTML="<span>RANKED MATCH IN PROGRESS</span><b>Finish this game in the arena to submit your result.</b>";
     $("ranked-fight").setAttribute("disabled","true");return;
   }
-  $("ranked-match-preview").innerHTML="<div class='ranked-preview-player blue'>"+(player.image?"<img src='"+escapeHtml(player.image)+"' alt=''/>":"")+"<b>"+escapeHtml(player.name)+"</b><span>"+escapeHtml(player.gameLabel)+"</span></div><strong>VS</strong><div class='ranked-preview-player red'><small>RANDOM OPPONENT</small>"+(opponent.image?"<img src='"+escapeHtml(opponent.image)+"' alt=''/>":"")+"<b>"+escapeHtml(opponent.name)+"</b><span>"+escapeHtml(opponent.gameLabel)+"</span></div>";
+  if(!player||!opponent||rankedSession?.settled){
+    $("ranked-match-preview").innerHTML=rankedSession?.settled
+      ? "<span>MATCH COMPLETE</span><b>Start a new ranked match to draft another opponent.</b>"
+      : rankedPhase==="opponent"
+        ? "<span>OPPONENT PICK</span><div class='opponent-reel-card'><b>?</b><small>Rolling opponent…</small></div>"
+        : "<span>OPPONENT PICK</span><b>Find a game, then choose your hero.</b>";
+    $("ranked-fight").setAttribute("disabled","true");return;
+  }
+  $("ranked-match-preview").innerHTML="<div class='ranked-preview-player blue'><span class='ranked-preview-art asset-frame'>"+assetImageMarkup(player.image,player.name)+assetFallbackMarkup(player.name,player.image)+"</span><b>"+escapeHtml(player.name)+"</b><span>"+escapeHtml(player.gameLabel)+"</span></div><strong>VS</strong><div class='ranked-preview-player red'><small>RANDOM OPPONENT</small><span class='ranked-preview-art asset-frame'>"+assetImageMarkup(opponent.image,opponent.name)+assetFallbackMarkup(opponent.name,opponent.image)+"</span><b>"+escapeHtml(opponent.name)+"</b><span>"+escapeHtml(opponent.gameLabel)+"</span></div>";
   $("ranked-fight").removeAttribute("disabled");
 }
 
@@ -388,24 +478,29 @@ function settleRankedMatch() {
   const won=duel.winner.side==="left",delta=Math.round(32*((won?1:0)-expected)),after=Math.max(key==="discipline:smite2"?0:100,Math.min(10000,before+delta));
   rankProfile.ratings[key]=after;rankProfile.played[key]=(rankProfile.played[key]||0)+1;
   if(won)rankProfile.wins[key]=(rankProfile.wins[key]||0)+1;else rankProfile.losses[key]=(rankProfile.losses[key]||0)+1;
+  lastRankedResult={won,delta,rating:after,queueKey:key,opponentName:getHero(rankedOpponentId)?.name||"Rival"};
   saveRankProfile();
   $("battle-status").textContent=`RANKED ${won?"VICTORY":"DEFEAT"} · ${delta>=0?"+":""}${delta} MMR`;
-  $("arena-result").innerHTML+=`<small class="rank-result">${won?"+" : ""}${delta} MMR · ${rankTier(after,queueGame(key))} · ${after} TOTAL</small>`;
   renderRanked();
 }
 
 function renderItemFilters() {
   const options=[{id:"all",label:"All"} ,...games.filter(game=>game.id!=="all").map(game=>({id:game.id,label:game.label}))];
   $("item-filters").innerHTML=options.map(option=>`<button class="database-filter ${itemGameFilter===option.id?"selected":""}" data-item-game="${option.id}">${escapeHtml(option.label)}</button>`).join("");
-  $("item-filters").querySelectorAll<HTMLButtonElement>("[data-item-game]").forEach(button=>button.addEventListener("click",()=>{itemGameFilter=button.dataset.itemGame as GameId|"all";renderItemFilters();renderItemDatabase();}));
+  $("item-filters").querySelectorAll<HTMLButtonElement>("[data-item-game]").forEach(button=>button.addEventListener("click",()=>{itemGameFilter=button.dataset.itemGame as GameId|"all";itemVisibleLimit=ITEM_PAGE_SIZE;renderItemFilters();renderItemDatabase();}));
 }
 
 function renderItemDatabase() {
+  if(!gameItemsLoaded){$("item-total").textContent="LOADING ITEM CATALOG";$("item-grid").innerHTML=`<div class="no-results">Loading equipment from the local data snapshot…</div>`;return;}
   const filtered=gameItems.filter(item=>(itemGameFilter==="all"||item.game===itemGameFilter)&&(`${item.name} ${item.nativeName||""} ${item.description||""} ${(item.stats||[]).join(" ")} ${(item.tags||[]).join(" ")}`).toLowerCase().includes(itemQuery.toLowerCase()));
   if(!selectedItemId||!filtered.some(item=>item.id===selectedItemId))selectedItemId=filtered[0]?.id||"";
-  $("item-total").textContent=gameItems.length+" ITEMS";
-  $("item-grid").innerHTML=filtered.map(item=>`<button class="database-card ${selectedItemId===item.id?"selected":""}" data-item-id="${escapeHtml(item.id)}"><span class="database-card-icon">${item.icon?`<img src="${escapeHtml(item.icon)}" alt="" loading="lazy"/>`:`<b>${escapeHtml(item.name.slice(0,2).toUpperCase())}</b>`}</span><span class="database-card-copy"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.game)} · ${escapeHtml(item.category||item.kind)}</small></span><i>${item.cost?numberFormat(item.cost):item.kind.toUpperCase()}</i></button>`).join("")||`<div class="no-results">No items match this search.</div>`;
+  $("item-total").textContent=gameItems.length+" ITEMS · "+filtered.length+" SHOWN BY FILTER";
+  const visible=filtered.slice(0,itemVisibleLimit);
+  const cards=visible.map(item=>`<button class="database-card ${selectedItemId===item.id?"selected":""}" data-item-id="${escapeHtml(item.id)}"><span class="database-card-icon asset-frame">${assetImageMarkup(item.icon,item.name)}${assetFallbackMarkup(item.name,item.icon)}</span><span class="database-card-copy"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.game)} · ${escapeHtml(item.category||item.kind)}</small></span><i>${item.cost?numberFormat(item.cost):item.kind.toUpperCase()}</i></button>`).join("");
+  const more=filtered.length>visible.length?`<button class="database-load-more" data-load-items>LOAD NEXT ${ITEM_PAGE_SIZE} · ${filtered.length-visible.length} REMAINING</button>`:"";
+  $("item-grid").innerHTML=cards+more||`<div class="no-results">No items match this search.</div>`;
   $("item-grid").querySelectorAll<HTMLButtonElement>("[data-item-id]").forEach(button=>button.addEventListener("click",()=>{selectedItemId=button.dataset.itemId!;renderItemDatabase();renderItemDetail();}));
+  $("item-grid").querySelector<HTMLButtonElement>("[data-load-items]")?.addEventListener("click",()=>{itemVisibleLimit+=ITEM_PAGE_SIZE;renderItemDatabase();});
   renderItemDetail();
 }
 
@@ -413,7 +508,7 @@ function renderItemDetail() {
   const item=gameItems.find(entry=>entry.id===selectedItemId);
   if(!item){$("item-detail").innerHTML=`<div class="detail-empty">Select an item to inspect its stats.</div>`;return;}
   const stats=item.stats?.length?item.stats:(item.description?[item.description]:[]);
-  $("item-detail").innerHTML=`<div class="detail-art item-detail-art">${item.icon?`<img src="${escapeHtml(item.icon)}" alt=""/>`:""}</div><span class="eyebrow">${escapeHtml(item.game)} · ${escapeHtml(item.category||item.kind)}</span><h2>${escapeHtml(item.name)}</h2>${item.nativeName?`<small class="native-name">${escapeHtml(item.nativeName)}</small>`:""}<div class="detail-cost">${item.cost?numberFormat(item.cost)+" GOLD":"NO SHOP PRICE"}</div><h3>STATS & EFFECTS</h3><div class="detail-stat-list">${stats.map(stat=>`<div>${escapeHtml(stat)}</div>`).join("")||`<div>No stat lines in the source feed.</div>`}</div><p>${escapeHtml(item.description||"No additional description supplied.")}</p><small class="detail-source">SOURCE · ${escapeHtml(item.source||"Unknown")}</small>`;
+  $("item-detail").innerHTML=`<div class="detail-art item-detail-art asset-frame">${assetImageMarkup(item.icon,item.name)}${assetFallbackMarkup(item.name,item.icon)}</div><span class="eyebrow">${escapeHtml(item.game)} · ${escapeHtml(item.category||item.kind)}</span><h2>${escapeHtml(item.name)}</h2>${item.nativeName?`<small class="native-name">${escapeHtml(item.nativeName)}</small>`:""}<div class="detail-cost">${item.cost?numberFormat(item.cost)+" GOLD":"NO SHOP PRICE"}</div><h3>STATS & EFFECTS</h3><div class="detail-stat-list">${stats.map(stat=>`<div>${escapeHtml(stat)}</div>`).join("")||`<div>No stat lines in the source feed.</div>`}</div><p>${escapeHtml(item.description||"No additional description supplied.")}</p><small class="detail-source">SOURCE · ${escapeHtml(item.source||"Unknown")}</small>`;
 }
 
 function renderHeroDbFilters() {
@@ -436,12 +531,13 @@ function renderHeroDetail() {
   if(!hero){$("hero-db-detail").innerHTML=`<div class="detail-empty">Select a hero to read their story and choose them.</div>`;return;}
   const art=hero.battleImage||hero.image,lore=hero.lore||hero.description||"No lore or biography is available from the current source.";
   const abilities=hero.abilityDetails||[];
-  $("hero-db-detail").innerHTML=`<div class="hero-detail-art">${art?`<img src="${escapeHtml(art)}" alt=""/>`:""}</div><span class="eyebrow">${escapeHtml(hero.gameLabel)} · ${escapeHtml(hero.roles.join(" / "))}</span><h2>${escapeHtml(hero.name)}</h2><p class="hero-detail-title">${escapeHtml(hero.title)}</p><h3>LORE / BIO</h3><p class="hero-lore">${escapeHtml(lore)}</p>${hero.nativeLore?`<details class="native-lore"><summary>ORIGINAL SOURCE TEXT</summary><p>${escapeHtml(hero.nativeLore)}</p></details>`:""}${hero.loreSource?`<small class="detail-source">LORE · ${escapeHtml(hero.loreSource)}</small>`:""}<div class="hero-stat-grid">${Object.entries(hero.stats).map(([label,value])=>`<div><small>${escapeHtml(label)}</small><b>${numberFormat(value)}</b></div>`).join("")}</div><h3>ABILITIES</h3><div class="hero-ability-list">${abilities.map(ability=>`<div class="hero-ability-row">${ability.icon?`<img src="${escapeHtml(ability.icon)}" alt=""/>`:""}<span><b>${escapeHtml(ability.name)}</b><small>${escapeHtml(ability.kind)} · ${escapeHtml(ability.description||"")}</small></span></div>`).join("")||`<p>No verified ability data.</p>`}</div><small class="detail-source">DATA · ${escapeHtml(hero.source)}</small><div class="hero-detail-actions"><button id="hero-db-pick">PICK IN ARENA</button><button id="hero-db-ranked">USE IN RANKED</button></div>`;
+  $("hero-db-detail").innerHTML=`<div class="hero-detail-art">${art?`<img src="${escapeHtml(art)}" alt=""/>`:""}</div><span class="eyebrow">${escapeHtml(hero.gameLabel)} · ${escapeHtml(hero.roles.join(" / "))}</span><h2>${escapeHtml(hero.name)}</h2><p class="hero-detail-title">${escapeHtml(hero.title)}</p><h3>LORE / BIO</h3><p class="hero-lore">${escapeHtml(lore)}</p>${hero.nativeLore?`<details class="native-lore"><summary>ORIGINAL SOURCE TEXT</summary><p>${escapeHtml(hero.nativeLore)}</p></details>`:""}${hero.loreSource?`<small class="detail-source">LORE · ${escapeHtml(hero.loreSource)}</small>`:""}<div class="hero-stat-grid">${Object.entries(hero.stats).map(([label,value])=>`<div><small>${escapeHtml(label)}</small><b>${numberFormat(value)}</b></div>`).join("")}</div><h3>ABILITIES</h3><div class="hero-ability-list">${abilities.map(ability=>`<div class="hero-ability-row">${ability.icon?`<span class="hero-ability-icon asset-frame">${assetImageMarkup(ability.icon,ability.name)}${assetFallbackMarkup(ability.name,ability.icon)}</span>`:`<span class="hero-ability-icon asset-frame">${assetFallbackMarkup(ability.name)}</span>`}<span><b>${escapeHtml(ability.name)}</b><small>${escapeHtml(ability.kind)} · ${escapeHtml(ability.description||"")}</small></span></div>`).join("")||`<p>No verified ability data.</p>`}</div><small class="detail-source">DATA · ${escapeHtml(hero.source)}</small><div class="hero-detail-actions"><button id="hero-db-pick">PICK IN ARENA</button><button id="hero-db-ranked">USE IN RANKED</button></div>`;
   $("hero-db-pick").addEventListener("click",()=>pickHeroForArena(hero.id));
-  $("hero-db-ranked").addEventListener("click",()=>{if(hero.game==="custom")rankedQueue="cross";else if(rankedQueue==="discipline")rankedDiscipline=hero.game;switchView("ranked");pickRankedHero(hero.id);});
+  $("hero-db-ranked").addEventListener("click",()=>{if(rankedSession?.active&&!rankedSession.settled)return;if(hero.game==="custom")rankedQueue="cross";else if(rankedQueue==="discipline")rankedDiscipline=hero.game;switchView("ranked");pickRankedHero(hero.id);});
 }
 
 function pickHeroForArena(heroId:string) {
+  if(rankedSession?.active&&!rankedSession.settled)return;
   if(heroId===rightId&&activeSide==="left"){const temp=leftId;leftId=rightId;rightId=temp;activeSide="right";setActiveSide("right");}
   else if(heroId===leftId&&activeSide==="right"){const temp=leftId;leftId=rightId;rightId=temp;activeSide="left";setActiveSide("left");}
   else if(activeSide==="left"){leftId=heroId;activeSide="right";setActiveSide("right");}else{rightId=heroId;activeSide="left";setActiveSide("left");}
@@ -449,15 +545,17 @@ function pickHeroForArena(heroId:string) {
   resetDuel();renderGrid();renderSelection();switchView("arena");
 }
 
-function resetDuel() {
+function resetDuel(forceRankedStart=false) {
+  if(rankedSession?.settled||(rankedSession?.active&&!forceRankedStart))return;
   if (animation) cancelAnimationFrame(animation);
   stopArenaIdleAnimation();
-  duel = new Duel(getHero(leftId), getHero(rightId), gameItems, currentMap().obstacles, currentMapBounds());
+  duel = new Duel(getHero(leftId), getHero(rightId), gameItems, currentMap().obstacles, currentMapBounds(),currentMap().terrain||[]);
   $("arena-result").classList.remove("show");
   $("arena-clock").textContent = "00:00";
   $("battle-status").textContent = "READY TO FIGHT";
+  $<HTMLButtonElement>("start-btn").disabled=false;$<HTMLButtonElement>("reset-btn").disabled=Boolean(rankedSession);
   $("start-btn").textContent = "▶ START DUEL";
-  renderEvents(); updateHealth(); renderSkills(); renderBuilds(); drawArena();
+  renderEvents(); updateHealth(); renderSkills(); renderBuilds(); renderDamageBreakdown(); drawArena();
 }
 
 function updateHealth() {
@@ -470,6 +568,14 @@ function updateHealth() {
   $("arena-clock").textContent = ` ${String(Math.floor(duel.elapsed/60)).padStart(2,"0")}:${String(Math.floor(duel.elapsed%60)).padStart(2,"0")} `;
 }
 
+function renderDamageBreakdown(){
+  if(!duel)return;
+  $("damage-breakdown").innerHTML=`<div class="damage-breakdown-title">DAMAGE DEALT · BY TYPE</div><div class="damage-breakdown-grid">${duel.fighters.map(fighter=>{
+    const values=fighter.damageDealt,total=values.physical+values.magical+values.pure;
+    return `<div class="damage-stat-side ${fighter.side}"><div class="damage-stat-name"><b>${escapeHtml(fighter.hero.name)}</b><strong>${numberFormat(total)}</strong></div><div><span>PHYSICAL</span><b>${numberFormat(values.physical)}</b></div><div><span>MAGICAL</span><b>${numberFormat(values.magical)}</b></div><div><span>PURE</span><b>${numberFormat(values.pure)}</b></div></div>`;
+  }).join("")}</div>`;
+}
+
 function renderSkills() {
   if (!duel) return;
   for (const fighter of duel.fighters) {
@@ -480,7 +586,7 @@ function renderSkills() {
     $(side + "-skills").innerHTML = active.length ? active.slice(0, 4).map((ability, index) => {
       const cooldown = index === currentIndex && fighter.abilityCooldown > 0 ? Math.max(0, Math.min(100, fighter.abilityCooldown / Math.max(3, ability.cooldown || 7) * 100)) : 0;
       const casting = fighter.action === "cast" && fighter.actionTime > .15 && currentIndex === index;
-      const icon = ability.icon ? `<img src="${escapeHtml(ability.icon)}" alt="" loading="lazy"/>` : `<b>${["Q", "W", "E", "R"][index]}</b>`;
+      const icon = ability.icon ? `<span class="skill-icon asset-frame">${assetImageMarkup(ability.icon,ability.name)}${assetFallbackMarkup(ability.name,ability.icon)}</span>` : `<b>${["Q", "W", "E", "R"][index]}</b>`;
       return `<div class="skill-chip ${casting ? "casting" : ""}" title="${escapeHtml(ability.description || ability.name)}">${icon}<span>${escapeHtml(ability.name)}</span><i style="--cooldown:${cooldown}%"></i></div>`;
     }).join("") : `<div class="no-skill-data">NO VERIFIED ACTIVE SKILL DATA</div>`;
     $(side + "-passives").innerHTML = passives.slice(0, 3).map(ability => `<span title="${escapeHtml(ability.description || ability.name)}">${escapeHtml(ability.kind === "star-power" ? "STAR" : ability.kind.toUpperCase())}: ${escapeHtml(ability.name)}</span>`).join("");
@@ -491,7 +597,7 @@ function renderBuilds() {
   if (!duel) return;
   for (const fighter of duel.fighters) {
     const slots = fighter.purchasedItems.slice(-6);
-    const purchased = slots.map(item => `<div class="item-slot" title="${escapeHtml(item.name)}">${item.icon ? `<img src="${escapeHtml(item.icon)}" alt="" loading="lazy"/>` : `<b>${escapeHtml(item.name.slice(0, 2).toUpperCase())}</b>`}<span>${escapeHtml(item.name)}</span></div>`).join("");
+    const purchased = slots.map(item => `<div class="item-slot" title="${escapeHtml(item.name)}">${item.icon?`<span class="item-slot-icon asset-frame">${assetImageMarkup(item.icon,item.name)}${assetFallbackMarkup(item.name,item.icon)}</span>`:`<b class="item-slot-letter">${escapeHtml(assetInitials(item.name))}</b>`}<span>${escapeHtml(item.name)}</span></div>`).join("");
     const cubeBuff = fighter.powerCubes ? `<div class="item-slot buff-slot" title="+400 max HP and +10% attack per Power Cube"><b>+${fighter.powerCubes}</b><span>POWER CUBE</span></div>` : "";
     const html = purchased + cubeBuff;
     const gadgetCount = (fighter.hero.abilityDetails || []).filter(a => a.kind === "gadget").length;
@@ -501,15 +607,28 @@ function renderBuilds() {
 
 function renderEvents() {
   if (!duel) return;
-  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}">${e.icon ? `<img class="event-icon" src="${escapeHtml(e.icon)}" alt="" loading="lazy"/>` : ""}<time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "purchase" ? "BUY" : e.kind === "gadget" ? "GADGET" : e.kind === "passive" ? "PASSIVE" : e.kind === "buff" ? "PICKUP" : e.kind === "status" ? "STATUS" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
+  $("battle-events").innerHTML = duel.events.map(e => `<div class="event ${e.side} ${e.kind}">${e.icon?`<span class="event-icon asset-frame">${assetImageMarkup(e.icon,e.text)}${assetFallbackMarkup(e.text,e.icon)}</span>`:""}<time>${String(Math.floor(e.time/60)).padStart(2,"0")}:${String(Math.floor(e.time%60)).padStart(2,"0")}</time><b>${e.kind === "critical" ? "CRIT" : e.kind === "block" ? "GUARD" : e.kind === "ability" ? "SKILL" : e.kind === "purchase" ? "BUY" : e.kind === "gadget" ? "GADGET" : e.kind === "passive" ? "PASSIVE" : e.kind === "buff" ? "PICKUP" : e.kind === "status" ? "STATUS" : e.kind === "system" ? "MATCH" : "HIT"}</b><span>${escapeHtml(e.text)}</span></div>`).join("");
 }
 
 function startDuel() {
+  if(!gameItemsLoaded){
+    if(!duelStartLoadPending){
+      duelStartLoadPending=true;
+      const startButton=$<HTMLButtonElement>("start-btn");startButton.disabled=true;startButton.textContent="LOADING ITEMS…";
+      void ensureGameItems().then(()=>{
+        duelStartLoadPending=false;startButton.disabled=false;
+        if(activeView==="arena"&&(!rankedSession||rankedSession.active)){resetDuel();startDuel();}
+        else startButton.textContent="▶ START DUEL";
+      });
+    }
+    return;
+  }
+  if(rankedSession&&(!rankedSession.active||rankedSession.settled))return;
   if (!duel) resetDuel();
-  if (duel!.finished) resetDuel();
+  if (duel!.finished) {if(rankedSession)return;resetDuel();}
   duel!.running = !duel!.running;
-  $("start-btn").textContent = duel!.running ? "Ⅱ PAUSE DUEL" : "▶ RESUME DUEL";
-  $("battle-status").textContent = duel!.running ? "FIGHT IN PROGRESS" : "PAUSED";
+  $("start-btn").textContent = rankedSession?"Ⅱ "+(duel!.running?"PAUSE RANKED":"RESUME RANKED"):duel!.running ? "Ⅱ PAUSE DUEL" : "▶ RESUME DUEL";
+  $("battle-status").textContent = duel!.running ? (rankedSession?"RANKED MATCH IN PROGRESS":"FIGHT IN PROGRESS") : "PAUSED";
   if (duel!.running) { lastFrame = performance.now(); animation = requestAnimationFrame(tick); }
   else { if (animation) cancelAnimationFrame(animation); startArenaIdleAnimation(); }
 }
@@ -519,13 +638,22 @@ function tick(now: number) {
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
   duel.step(dt);
-  updateHealth(); renderEvents(); renderSkills(); renderBuilds(); drawArena();
+  updateHealth(); renderEvents(); renderSkills(); renderBuilds(); renderDamageBreakdown(); drawArena();
   if (duel.finished) {
-    $("battle-status").textContent = "DUEL COMPLETE";
-    $("start-btn").textContent = "↻ FIGHT AGAIN";
-    $("arena-result").innerHTML = `<span>VICTOR</span><strong>${escapeHtml(duel.winner?.hero.name || "—")}</strong><small>CLAIMED THE MID</small>`;
+    const rankedMatch=Boolean(rankedSession?.active&&!rankedSession.settled),won=duel.winner?.side==="left";
+    $("battle-status").textContent = rankedMatch?`RANKED ${won?"VICTORY":"DEFEAT"}`:"DUEL COMPLETE";
+    $("start-btn").textContent = rankedMatch?"RANKED MATCH COMPLETE":"↻ FIGHT AGAIN";
+    if(rankedMatch){
+      settleRankedMatch();
+      const result=lastRankedResult;
+      $("arena-result").innerHTML=`<span class="${won?"result-victory":"result-defeat"}">${won?"VICTORY":"DEFEAT"}</span><strong>${won?"YOU WON":"YOU LOST"}</strong><small>${result?`${result.delta>=0?"+":""}${result.delta} MMR · ${result.rating} TOTAL`:"RANKED MATCH COMPLETE"}</small>`;
+      $<HTMLButtonElement>("start-btn").disabled=true;$<HTMLButtonElement>("reset-btn").disabled=true;
+      const session=rankedSession;
+      window.setTimeout(()=>{if(rankedSession===session&&session?.settled)switchView("ranked");},1500);
+    }else{
+      $("arena-result").innerHTML = `<span class="result-victory">VICTOR</span><strong>${escapeHtml(duel.winner?.hero.name || "—")}</strong><small>CLAIMED THE MID</small>`;
+    }
     $("arena-result").classList.add("show");
-    settleRankedMatch();
     startArenaIdleAnimation();
     return;
   }
@@ -541,8 +669,8 @@ function laneY(x:number, depth:number) {
   return edge+(bottom-edge)*depth;
 }
 function hashText(value:string){let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}return hash>>>0;}
-function drawFighter(f: Fighter, idx: number) {
-  const worldX=f.x*1000,floor=laneY(f.x,f.depth),blue=f.side==="left",facing=blue?1:-1;
+function drawFighter(f: Fighter, idx: number,isClone=false,cloneOpacity=.46) {
+  const worldX=f.x*1000,floor=laneY(f.x,f.depth),blue=f.side==="left",facing=blue?1:-1,drawOpacity=isClone?Math.max(.04,cloneOpacity):1;
   const t=duel?.elapsed||0,walk=f.action==="walk"&&duel?.running;
   const walkPhase=t*11+(idx?Math.PI:0),bob=walk?Math.abs(Math.sin(walkPhase))*3:Math.sin(t*2.7+idx)*1.5;
   const progress=Math.max(0,Math.min(1,1-f.actionTime/(f.action==="cast"?.55:f.action==="attack"?.3:.4)));
@@ -555,7 +683,7 @@ function drawFighter(f: Fighter, idx: number) {
   const skin=["#d9aa81","#b87957","#edc59d","#926149"][(hash>>>8)%4],hair=["#211e26","#392a24","#c7b9a2","#7d4930","#d3c7ac"][(hash>>>12)%5];
   const px=game==="brawl-stars"?3.5:4;
   const p=(x:number,y:number,w:number,h:number,color:string)=>{ctx.fillStyle=color;ctx.fillRect(x*px,y*px,w*px,h*px);};
-  ctx.save();ctx.translate(worldX+recoil,floor+bob);
+  ctx.save();ctx.translate(worldX+recoil,floor+bob);ctx.globalAlpha=drawOpacity;
   // Pixel contact shadow and side-colored ground marker.
   ctx.fillStyle="rgba(5,9,12,.52)";ctx.beginPath();ctx.ellipse(0,5,isTank?39:31,9,0,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle=blue?"rgba(96,190,239,.65)":"rgba(236,120,128,.65)";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,7,33,8,0,0,Math.PI*2);ctx.stroke();
@@ -574,14 +702,14 @@ function drawFighter(f: Fighter, idx: number) {
     ctx.rotate(f.action==="attack"?facing*swing*.035:walk?Math.sin(walkPhase)*.012:0);
     ctx.scale(facing,1);
     ctx.imageSmoothingEnabled=true;
-    ctx.globalAlpha=f.flash>0?.78:1;
+    ctx.globalAlpha=drawOpacity*(f.flash>0?.78:1);
     ctx.drawImage(battleArt,-drawWidth/2,-drawHeight-2,drawWidth,drawHeight);
     ctx.restore();
   } else {
     // Do not fabricate generic pixel fighters; render the source-backed hero artwork when it loads.
   }
   const statusColors:Record<string,string>={stun:"#ffe17b",freeze:"#8deaff",burn:"#ff7548",poison:"#8bd66d",shield:"#7ddcff",silence:"#c7a2ff",slow:"#b6a0e8",root:"#9cbd68",regen:"#82f0ad",vulnerable:"#ff9a9a"};
-  f.statuses.forEach((status,index)=>{
+  if(!isClone)f.statuses.forEach((status,index)=>{
     const color=statusColors[status.id]||"#fff",angle=t*2+index*Math.PI*.72,rx=29+index*3,ry=-64+Math.sin(t*4+index)*5;
     ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;ctx.globalAlpha=.9;
     ctx.beginPath();ctx.arc(Math.cos(angle)*rx,ry+Math.sin(angle)*7,5,0,Math.PI*2);ctx.fill();
@@ -594,23 +722,66 @@ function drawFighter(f: Fighter, idx: number) {
   if(f.action==="block"){ctx.strokeStyle="#9defff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(facing*24,-48,24,-1.2,1.2);ctx.stroke();}
   if(f.action==="victory"){ctx.strokeStyle="#f1d28c";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-61,42,0,Math.PI*2);ctx.stroke();}
   ctx.fillStyle=blue?"#9ddfff":"#ffb1b1";ctx.font="bold 13px DM Mono, monospace";ctx.textAlign="center";ctx.textBaseline="alphabetic";
-  const label=f.hero.name.length>18?f.hero.name.slice(0,17)+"…":f.hero.name;const artOffset=(battleArt||dotaFrame)?50:0;ctx.fillText(label,0,-144-artOffset);
-  if(f.popupTime>0&&f.popupText){const age=1-f.popupTime/.88,color=f.popupKind==="critical"?"#ffe17b":f.popupKind==="block"?"#9defff":f.popupKind==="ability"?"#d9b8ff":"#f2eee2";ctx.save();ctx.globalAlpha=Math.min(1,f.popupTime/.2);ctx.fillStyle=color;ctx.strokeStyle="#091014";ctx.lineWidth=4;ctx.font=f.popupKind==="critical"?"900 19px Barlow Condensed, sans-serif":"800 16px Barlow Condensed, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.strokeText(f.popupText,0,-166-artOffset-age*30);ctx.fillText(f.popupText,0,-166-artOffset-age*30);ctx.restore();}
+  const label=f.hero.name.length>18?f.hero.name.slice(0,17)+"…":f.hero.name;const artOffset=(battleArt||dotaFrame)?50:0;if(!isClone)ctx.fillText(label,0,-144-artOffset);
+  if(!isClone&&f.popupTime>0&&f.popupText){const age=1-f.popupTime/.88,color=f.popupKind==="critical"?"#ffe17b":f.popupKind==="block"?"#9defff":f.popupKind==="ability"?"#d9b8ff":"#f2eee2";ctx.save();ctx.globalAlpha=Math.min(1,f.popupTime/.2);ctx.fillStyle=color;ctx.strokeStyle="#091014";ctx.lineWidth=4;ctx.font=f.popupKind==="critical"?"900 19px Barlow Condensed, sans-serif":"800 16px Barlow Condensed, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.strokeText(f.popupText,0,-166-artOffset-age*30);ctx.fillText(f.popupText,0,-166-artOffset-age*30);ctx.restore();}
   ctx.restore();
 }
 function drawArenaObstacle(obstacle: typeof ARENA_OBSTACLES[number]) {
-  const center=(obstacle.x1+obstacle.x2)/2, left=obstacle.x1*1000, right=obstacle.x2*1000;
-  const backY=laneY(center,obstacle.d1), frontY=laneY(center,obstacle.d2);
-  const width=right-left, height=obstacle.kind==="pillar"?52:obstacle.kind==="rock"?34:39;
-  const depth=Math.max(12,frontY-backY);
-  ctx.fillStyle="rgba(5,10,12,.34)";ctx.beginPath();ctx.ellipse((left+right)/2,frontY+5,width*.72,9,0,0,Math.PI*2);ctx.fill();
-  const top=frontY-height;
-  ctx.fillStyle=obstacle.kind==="rock"?"#4a5550":obstacle.kind==="pillar"?"#53635b":"#685b49";
-  ctx.fillRect(left,top,width,height);
-  polygon([[left,top-depth],[right,top-depth],[right,top],[left,top]],obstacle.kind==="rock"?"#718077":obstacle.kind==="pillar"?"#879184":"#a08a69","#26342f");
-  polygon([[right-5,top],[right,top-depth],[right,frontY-depth],[right-5,frontY]],obstacle.kind==="rock"?"#313f3a":"#3f493f");
-  ctx.strokeStyle="rgba(18,27,25,.55)";ctx.lineWidth=2;ctx.strokeRect(left+4,top+4,width-8,height-8);
-  if(obstacle.kind==="crate"){ctx.strokeStyle="rgba(35,29,22,.55)";ctx.beginPath();ctx.moveTo(left+7,top+7);ctx.lineTo(right-7,frontY-7);ctx.moveTo(right-7,top+7);ctx.lineTo(left+7,frontY-7);ctx.stroke();}
+  const center=(obstacle.x1+obstacle.x2)/2,left=obstacle.x1*1000,right=obstacle.x2*1000;
+  const backY=laneY(center,obstacle.d1),frontY=laneY(center,obstacle.d2),width=right-left;
+  const height=obstacle.kind==="pillar"?58:obstacle.kind==="rock"?36:43,depth=Math.max(14,frontY-backY),top=frontY-height;
+  const map=currentMap();
+  ctx.save();
+  ctx.fillStyle="rgba(4,9,11,.42)";ctx.beginPath();ctx.ellipse((left+right)/2,frontY+5,width*.82,10,0,0,Math.PI*2);ctx.fill();
+  if(obstacle.kind==="crate"){
+    polygon([[left,top-depth],[right,top-depth],[right,top],[left,top]],"#9a805e","#3b3429");
+    polygon([[left,top],[right,top],[right,frontY],[left,frontY]],"#71563e","#362c22");
+    polygon([[right-5,top-depth],[right,top-depth],[right,frontY],[right-5,frontY]],"#493b2e");
+    ctx.strokeStyle="rgba(36,27,19,.72)";ctx.lineWidth=3;
+    for(let row=1;row<4;row++){const y=top+height*row/4;ctx.beginPath();ctx.moveTo(left+3,y);ctx.lineTo(right-4,y);ctx.stroke();}
+    ctx.strokeStyle="rgba(226,190,130,.6)";ctx.lineWidth=2;ctx.strokeRect(left+6,top+5,width-12,height-10);
+    ctx.beginPath();ctx.moveTo(left+8,top+8);ctx.lineTo(right-9,frontY-8);ctx.moveTo(right-9,top+8);ctx.lineTo(left+8,frontY-8);ctx.stroke();
+  }else if(obstacle.kind==="pillar"){
+    polygon([[left,top-depth],[right,top-depth],[right,top],[left,top]],"#9aa493","#39443c");
+    polygon([[left,top],[right,top],[right,frontY],[left,frontY]],"#69776b","#344139");
+    polygon([[right-7,top-depth],[right,top-depth],[right,frontY],[right-7,frontY]],"#44534a");
+    ctx.fillStyle="#bac0a8";ctx.fillRect(left-4,top-5,width+8,8);ctx.fillStyle="#425148";ctx.fillRect(left-3,frontY-6,width+6,8);
+    ctx.strokeStyle=map.accent+"88";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left+width*.28,top+5);ctx.lineTo(left+width*.28,frontY-9);ctx.stroke();
+  }else{
+    const points:[[number,number],[number,number],[number,number],[number,number],[number,number],[number,number]]=[[left,frontY-7],[left+width*.1,top+height*.45],[left+width*.34,top+2],[left+width*.68,top+height*.14],[right,top+height*.66],[right-width*.13,frontY]];
+    polygon(points,"#59665e","#2b3833");
+    polygon([[left+width*.1,top+height*.45],[left+width*.34,top+2],[left+width*.68,top+height*.14],[left+width*.52,top+height*.53],[left+width*.26,top+height*.7]],"#89948a");
+    polygon([[left+width*.52,top+height*.53],[right,top+height*.66],[right-width*.13,frontY],[left+width*.43,frontY-4]],"#3c4a43");
+    ctx.strokeStyle="rgba(202,220,200,.32)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left+width*.18,top+height*.5);ctx.lineTo(left+width*.3,top+height*.31);ctx.lineTo(left+width*.4,top+height*.55);ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawArenaTerrain(terrain:NonNullable<ReturnType<typeof currentMap>["terrain"]>){
+  const elapsed=duel?.elapsed||0;
+  for(const zone of terrain){
+    const x=(zone.x1+zone.x2)/2*1000,left=zone.x1*1000,right=zone.x2*1000;
+    const top=laneY((zone.x1+zone.x2)/2,zone.d1),bottom=laneY((zone.x1+zone.x2)/2,zone.d2);
+    const palette=zone.kind==="quicksand"?{fill:"rgba(181,126,65,.46)",edge:"#f3c37e"}:zone.kind==="ice"?{fill:"rgba(123,222,245,.32)",edge:"#b7f4ff"}:{fill:"rgba(35,79,51,.72)",edge:"#9cce7d"};
+    ctx.save();ctx.fillStyle=palette.fill;ctx.strokeStyle=palette.edge;ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(x,(top+bottom)/2,(right-left)*.55,Math.max(14,(bottom-top)*.68),0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.72;ctx.stroke();ctx.globalAlpha=.55;
+    for(let i=0;i<4;i++){
+      const wave=(elapsed*18+i*23)%(Math.max(20,(right-left)*.75));
+      ctx.beginPath();ctx.ellipse(x,top+(bottom-top)*(.27+i*.15),Math.max(5,wave),3,0,0,Math.PI*2);ctx.stroke();
+    }
+    ctx.globalAlpha=.85;ctx.fillStyle="#f3f1df";ctx.font="bold 9px DM Mono,monospace";ctx.textAlign="center";ctx.fillText(zone.label,x,(top+bottom)/2+4);
+    ctx.restore();
+  }
+}
+function drawCombatZones(){
+  if(!duel)return;
+  for(const zone of duel.zones){
+    const x=zone.x*1000,y=laneY(zone.x,zone.depth),progress=1-zone.remaining/zone.duration,alpha=.22+.18*(.5+.5*Math.sin((duel.elapsed+zone.id)*5));
+    const colors:Record<string,string>={fire:"#ff7548",ice:"#8deaff",poison:"#8bd66d",lightning:"#f5e58b",shield:"#7ddcff",arcane:"#c9a1ff",root:"#9cbd68",heal:"#82f0ad",impact:"#f6d69a",projectile:"#f4e3a1",explosion:"#ffb16e",wave:"#9be5e1",beam:"#d6b8ff",summon:"#c2f0d2",trap:"#e6c77e"};
+    ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=colors[zone.kind]||"#fff";ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(x,y-5,zone.radius*1000*(.88+progress*.12),zone.radius*125,0,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=Math.min(.9,alpha*2.6);ctx.beginPath();ctx.ellipse(x,y-5,zone.radius*1000*(.7+progress*.3),zone.radius*95,0,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=.85;ctx.font="bold 8px DM Mono,monospace";ctx.textAlign="center";ctx.fillText(zone.label.slice(0,18).toUpperCase(),x,y+8);ctx.restore();
+  }
 }
 function drawCombatVisuals(){
  if(!duel)return;
@@ -624,7 +795,12 @@ function drawCombatVisuals(){
   else if(effect.kind==="ice"){ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.moveTo(x,y-35);ctx.lineTo(x+Math.cos(a)*radius,y-35+Math.sin(a)*radius);}ctx.stroke();}
   else if(effect.kind==="root"){for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(x-20+i*12,y);ctx.quadraticCurveTo(x-32+i*12,y-35,x-18+i*12,y-48);ctx.stroke();}}
   else if(effect.kind==="fire"||effect.kind==="poison"||effect.kind==="heal"){for(let i=0;i<7;i++){const a=progress*5+i*Math.PI*2/7;ctx.beginPath();ctx.arc(x+Math.cos(a)*radius*.55,y-35+Math.sin(a)*radius,3+((i%3)*1.5),0,Math.PI*2);ctx.fill();}}
-  else if(effect.kind==="projectile"){const px=x+Math.sin(progress*Math.PI*2)*radius,py=y-58-progress*34;ctx.beginPath();ctx.moveTo(px-13,py+7);ctx.lineTo(px+9,py-7);ctx.lineTo(px+4,py+3);ctx.lineTo(px-13,py+7);ctx.fill();}
+  else if(effect.kind==="projectile"){
+   const startX=(effect.sourceX??effect.x)*1000,startY=laneY(effect.sourceX??effect.x,effect.sourceDepth??effect.depth)-76;
+   const targetX=x,targetY=laneY(effect.x,effect.depth)-64,px=startX+(targetX-startX)*progress,py=startY+(targetY-startY)*progress;
+   ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(startX,startY);ctx.lineTo(px,py);ctx.stroke();ctx.beginPath();ctx.arc(px,py,5+Math.sin(progress*Math.PI)*2,0,Math.PI*2);ctx.fill();
+   ctx.globalAlpha=alpha*.35;ctx.beginPath();ctx.arc(px,py,12+progress*4,0,Math.PI*2);ctx.stroke();
+  }
   else if(effect.kind==="explosion"){ctx.beginPath();ctx.arc(x,y-46,radius,0,Math.PI*2);ctx.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*radius*.55,y-46+Math.sin(a)*radius*.55);ctx.lineTo(x+Math.cos(a)*(radius+16),y-46+Math.sin(a)*(radius+16));ctx.stroke();}}
   else if(effect.kind==="wave"){ctx.beginPath();ctx.ellipse(x,y-15,radius*1.35,radius*.38,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(x,y-15,radius*.72,radius*.22,0,0,Math.PI*2);ctx.stroke();}
   else if(effect.kind==="beam"){ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(x,y-12);ctx.lineTo(x,y-126);ctx.stroke();ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-13,y-12);ctx.lineTo(x-13,y-126);ctx.moveTo(x+13,y-12);ctx.lineTo(x+13,y-126);ctx.stroke();}
@@ -669,6 +845,7 @@ function drawArena() {
     ctx.strokeStyle=biome==="ocean"?"rgba(9,43,56,.3)":"rgba(20,30,34,.2)";ctx.lineWidth=1.5;ctx.strokeRect(x,y,82,40);
     if((row+col)%3===0){ctx.fillStyle="rgba(255,255,255,.07)";ctx.fillRect(x+5,y+5,30,4);}
   }
+  if(map.terrain?.length)drawArenaTerrain(map.terrain);
   ctx.strokeStyle=map.accent+"66";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(500,top-2);ctx.lineTo(500,630);ctx.stroke();
   ctx.strokeStyle=map.accent+"99";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(500,468,94,34,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(500,468,55,20,0,0,Math.PI*2);ctx.stroke();
   if(biome==="volcano"){ctx.strokeStyle="#ff7a3d";ctx.lineWidth=7;ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(30,595);ctx.bezierCurveTo(180,560,150,620,320,590);ctx.moveTo(690,590);ctx.bezierCurveTo(810,560,850,620,970,582);ctx.stroke();ctx.globalAlpha=1;}
@@ -676,30 +853,48 @@ function drawArena() {
   if(biome==="desert"){for(let i=0;i<18;i++){const x=i*59;ctx.fillStyle="rgba(255,231,176,.25)";ctx.beginPath();ctx.ellipse(x,330+i%4*7,28,5,0,0,Math.PI*2);ctx.fill();}}
   if(biome==="ocean"){for(let i=0;i<22;i++){const x=i*47+12;ctx.fillStyle="rgba(139,246,225,.35)";ctx.beginPath();ctx.arc(x,330+i%5*7,2+i%3,0,Math.PI*2);ctx.fill();}}
   if(biome==="night"){ctx.strokeStyle="rgba(153,146,255,.5)";ctx.lineWidth=2;for(let i=0;i<12;i++){ctx.beginPath();ctx.moveTo(i*90,310);ctx.lineTo(i*90+40,295);ctx.stroke();}}
+  drawCombatZones();
   const layers:{depth:number;draw:()=>void}[]=map.obstacles.map(obstacle=>({depth:(obstacle.d1+obstacle.d2)/2,draw:()=>drawArenaObstacle(obstacle)}));
-  if(duel)duel.fighters.forEach((fighter,index)=>layers.push({depth:fighter.depth,draw:()=>drawFighter(fighter,index)}));
+  if(duel){
+    duel.clones.forEach(clone=>{
+      const source=duel!.fighters.find(fighter=>fighter.side===clone.side);if(!source)return;
+      const ghost:Fighter={...source,x:clone.x,depth:clone.depth,action:"idle",actionTime:0,statuses:[],popupText:"",popupTime:0};
+      const index=duel!.fighters.indexOf(source);
+      layers.push({depth:clone.depth-.002,draw:()=>drawFighter(ghost,index,true,.46*clone.remaining/clone.duration)});
+    });
+    duel.fighters.forEach((fighter,index)=>layers.push({depth:fighter.depth,draw:()=>drawFighter(fighter,index)}));
+  }
   layers.sort((a,b)=>a.depth-b.depth);for(const layer of layers)layer.draw();drawCombatVisuals();
   ctx.fillStyle="rgba(8,15,19,.78)";ctx.fillRect(370,18,260,42);ctx.strokeStyle=map.accent+"88";ctx.strokeRect(370,18,260,42);
   ctx.fillStyle="#f1e7d0";ctx.font="bold 14px monospace";ctx.textAlign="center";ctx.fillText(map.name.toUpperCase(),500,44);
 }
 function showSources() {
+  if(!gameItemsLoaded){void ensureGameItems().then(showSources);return;}
   $("source-list").innerHTML = data.sources.map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>${escapeHtml(s.status)}</small></div><span>${s.count} HEROES</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + (itemData.sources || []).map(s => `<div class="source-row"><div><b>${escapeHtml(s.label)}</b><small>Match items and loadout data</small></div><span>${s.count} ITEMS</span><a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">↗</a></div>`).join("") + `<div class="source-row planned"><div><b>Community JSON import</b><small>Local custom roster · works now</small></div><span>READY</span><span>＋</span></div>`;
   ($("sources-dialog") as HTMLDialogElement).showModal();
 }
 
 document.querySelectorAll<HTMLButtonElement>(".primary-tab").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view as typeof activeView)));
-$("queue-cross").addEventListener("click",()=>{rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
-$("queue-discipline").addEventListener("click",()=>{rankedQueue="discipline";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";$("ranked-hero-grid").hidden=true;renderRanked();});
-$("ranked-discipline").addEventListener("change",event=>{rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;rankedPhase="idle";$("ranked-hero-grid").hidden=true;renderRanked();});
+$("queue-cross").addEventListener("click",()=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedQueue="cross";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
+$("queue-discipline").addEventListener("click",()=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedQueue="discipline";rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
+$("ranked-discipline").addEventListener("change",event=>{if(rankedSession?.active&&!rankedSession.settled)return;rankedDiscipline=(event.target as HTMLSelectElement).value as GameId;rankedChosenHeroId="";rankedOpponentId="";rankedSession=null;lastRankedResult=null;rankedPhase="idle";rankedDraftToken++;$("find-ranked-game").removeAttribute("disabled");$("find-ranked-game").textContent="⌕ FIND GAME";$("ranked-hero-grid").hidden=true;renderRanked();});
 $("ranked-search").addEventListener("input",()=>renderRankedHeroGrid());
 $("find-ranked-game").addEventListener("click",()=>void findRankedGame());
-$("ranked-fight").addEventListener("click",()=>{if(!rankedSession||!rankedChosenHeroId||!rankedOpponentId)return;selectedMapId=rankedMapId;rankedPhase="idle";($("arena-map-select") as HTMLSelectElement).value=selectedMapId;switchView("arena");resetDuel();startDuel();});
-$("item-search").addEventListener("input",event=>{itemQuery=(event.target as HTMLInputElement).value;renderItemDatabase();});
+$("ranked-fight").addEventListener("click",()=>void(async()=>{
+  const session=rankedSession;
+  if(!session||session.active||session.settled||!rankedChosenHeroId||!rankedOpponentId)return;
+  $<HTMLButtonElement>("ranked-fight").disabled=true;
+  await ensureGameItems();
+  if(rankedSession!==session||session.active||session.settled)return;
+  session.active=true;selectedMapId=rankedMapId;rankedPhase="idle";($("arena-map-select") as HTMLSelectElement).value=selectedMapId;
+  switchView("arena");resetDuel(true);startDuel();
+})());
+$("item-search").addEventListener("input",event=>{itemQuery=(event.target as HTMLInputElement).value;itemVisibleLimit=ITEM_PAGE_SIZE;renderItemDatabase();});
 $("database-hero-search").addEventListener("input",event=>{databaseHeroQuery=(event.target as HTMLInputElement).value;renderHeroDatabase();});
 $("hero-search").addEventListener("input", e => { query = (e.target as HTMLInputElement).value; renderGrid(); });
 document.querySelectorAll<HTMLButtonElement>(".side-tab").forEach(b => b.addEventListener("click", () => { setActiveSide(b.dataset.side as "left" | "right"); }));
 $("start-btn").addEventListener("click", startDuel);
-$("reset-btn").addEventListener("click", resetDuel);
+$("reset-btn").addEventListener("click",()=>{if(!rankedSession)resetDuel();});
 $("sources-open").addEventListener("click", showSources);
 $("dialog-close").addEventListener("click", () => ($("sources-dialog") as HTMLDialogElement).close());
 $("hero-import").addEventListener("change", async e => {
@@ -720,7 +915,7 @@ $("hero-import").addEventListener("change", async e => {
 window.addEventListener("keydown", e => {
   if (e.key === "/" && !["INPUT","TEXTAREA"].includes((e.target as HTMLElement).tagName)) {e.preventDefault();$("hero-search").focus();}
   if (e.code === "Space" && !["INPUT","TEXTAREA","BUTTON"].includes((e.target as HTMLElement).tagName)) {e.preventDefault();startDuel();}
-  if (e.key.toLowerCase() === "r" && !["INPUT","TEXTAREA"].includes((e.target as HTMLElement).tagName)) resetDuel();
+  if (e.key.toLowerCase() === "r" && !rankedSession && !["INPUT","TEXTAREA"].includes((e.target as HTMLElement).tagName)) resetDuel();
 });
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
@@ -728,6 +923,6 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 }
 $("arena-map-select").innerHTML=ARENA_MAPS.map(map=>`<option value="${map.id}">${map.name}</option>`).join("");
 ($("arena-map-select") as HTMLSelectElement).value=selectedMapId;
-$("arena-map-select").addEventListener("change",event=>{selectedMapId=(event.target as HTMLSelectElement).value;resetDuel();});
+$("arena-map-select").addEventListener("change",event=>{if(rankedSession){($("arena-map-select") as HTMLSelectElement).value=rankedMapId;return;}selectedMapId=(event.target as HTMLSelectElement).value;resetDuel();});
 renderFilters(); renderGrid(); renderSelection(); resetDuel(); drawArena(); renderItemFilters(); renderHeroDbFilters(); renderItemDatabase(); renderHeroDatabase(); renderRanked(); switchView("ranked");
 $("data-updated").textContent = "DATA UPDATED · " + new Date(data.generatedAt).toLocaleDateString();
