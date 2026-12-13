@@ -1,6 +1,7 @@
 export type GameId = "dota2" | "lol" | "brawl-stars" | "mlbb" | "hok" | "smite2" | "aov" | "custom";
 
 export type AbilityKind = "active" | "passive" | "gadget" | "star-power" | "hypercharge" | "gear";
+export type DamageType = "physical" | "magical" | "pure";
 
 export interface HeroAbility {
   id: string;
@@ -10,6 +11,7 @@ export interface HeroAbility {
   icon?: string;
   description?: string;
   cooldown?: number;
+  damageType?: DamageType;
   source?: string;
 }
 
@@ -44,6 +46,7 @@ export interface Hero {
     health: number;
     attack: number;
     armor: number;
+    magicResist?: number;
     speed: number;
     range: number;
     attackRate: number;
