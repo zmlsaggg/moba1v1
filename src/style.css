@@ -63,7 +63,9 @@
 .skill-chip img{width:26px;height:26px;object-fit:contain;flex:0 0 26px}
 .no-skill-data{font:9px "DM Mono";color:#778984;padding:10px;border:1px dashed #344348}
 .passive-list{display:flex;flex-wrap:wrap;gap:4px;padding-top:6px}
-.passive-list span{font:8px "DM Mono";color:#8f9c95;background:#202d31;border:1px solid #354449;padding:4px 6px}
+.passive-list>span{font:8px "DM Mono";color:#8f9c95;background:#202d31;border:1px solid #354449;padding:4px 6px}
+.passive-chip{display:flex;align-items:center;gap:5px;min-width:0}.passive-chip small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a4b0a8;font:7px "DM Mono"}
+.passive-icon{width:19px;height:19px;flex:0 0 19px;border:1px solid #ffffff1a;background:#172326}.passive-icon>img{width:100%;height:100%;object-fit:cover}.passive-icon .asset-fallback{font-size:7px}
 .loadout-hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #2d3a3d}
 .loadout-side{min-width:0}.loadout-side>small{display:block;font:8px "DM Mono";letter-spacing:1px;color:#8a9b91;margin-bottom:6px}
 .loadout-slots{display:flex;gap:5px;flex-wrap:wrap;min-height:36px}
@@ -421,4 +423,49 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .ranked-result-footer .btn-start{width:100%}
   .damage-breakdown-grid{grid-template-columns:1fr}
   .local-leaderboard{padding:12px}
+}
+
+#arena-shop[hidden],#ranked-shop[hidden]{display:none!important}
+.prematch-shop{margin:14px 0 6px;padding:14px;border:1px solid #3c4b48;background:linear-gradient(140deg,#1a2627,#121b1e 68%);box-shadow:inset 0 1px #ffffff08}
+.shop-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #2d3a3c}
+.shop-heading h3{margin:3px 0 2px;color:#f0dfb1;font:800 21px "Barlow Condensed";letter-spacing:.6px}
+.shop-heading>div>small{display:block;max-width:560px;color:#85928b;font:9px "DM Mono";line-height:1.55}
+.shop-wallet{min-width:88px;padding:9px 12px;text-align:center;border:1px solid #6c6043;background:#25251e}
+.shop-wallet b{display:block;color:#f1d58f;font:800 20px "Barlow Condensed"}
+.shop-wallet small{color:#8d9689;font:7px "DM Mono";letter-spacing:1px}
+.shop-build{padding:11px 0 9px;border-bottom:1px solid #2b383b}
+.shop-build-label,.shop-catalog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px;color:#aebbb3;font:8px "DM Mono";letter-spacing:.7px}
+.shop-build-label b{color:#e6d39c}
+.shop-selected-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.shop-selected-item{display:flex;align-items:center;gap:8px;min-width:0;padding:6px;border:1px solid #4e5a45;background:#202820}
+.shop-item-art{width:34px;height:34px;flex:0 0 34px;border:1px solid #ffffff1c;background:#182326}
+.shop-item-art>img{width:100%;height:100%;object-fit:contain;padding:2px}
+.shop-item-art .asset-fallback{font-size:10px}
+.shop-item-copy{display:grid;gap:2px;min-width:0;align-content:center}
+.shop-item-copy>b{overflow:hidden;color:#e4e9df;font:700 10px "Barlow Condensed";text-overflow:ellipsis;white-space:nowrap}
+.shop-item-copy>small{overflow:hidden;color:#929c94;font:7px "DM Mono";text-overflow:ellipsis;white-space:nowrap}
+.shop-selected-item>button{width:23px;height:23px;flex:0 0 23px;margin-left:auto;border:1px solid #664444;background:#312122;color:#e9a19a;font:14px "DM Mono"}
+.shop-empty-build,.shop-no-items,.shop-loading{padding:12px;color:#87938b;font:9px "DM Mono";line-height:1.6}
+.shop-catalog-head{margin:12px 0 7px}
+.shop-catalog-head>span{color:#72817b;font-size:7px}
+.shop-search{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 9px;border:1px solid #304044;background:#11191c;color:#a69a77}
+.shop-search input{width:100%;min-width:0;border:0;outline:0;background:none;color:#e1e4db;font:9px "DM Mono"}
+.shop-search kbd{color:#6e7b75;font:8px "DM Mono"}
+.shop-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:380px;overflow:auto;padding-right:3px;scrollbar-color:#46534e #182123;scrollbar-width:thin}
+.shop-item-card{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0;padding:6px;border:1px solid #2d3c3e;background:#141e21;transition:border-color .15s,background .15s}
+.shop-item-card:hover{border-color:#8b7950;background:#202827}
+.shop-item-card[hidden]{display:none}
+.shop-item-description{display:block;max-width:100%;color:#6e817a!important}
+.shop-item-card>button{min-width:45px;padding:6px 7px;border:1px solid #726241;background:#29271e;color:#e9d398;font:8px "DM Mono";letter-spacing:.4px}
+.shop-item-card>button:hover:not(:disabled){border-color:#d5bf82;background:#393426}
+.shop-item-card>button:disabled,.shop-selected-item>button:disabled{opacity:.35;cursor:not-allowed}
+.shop-no-results{grid-column:1/-1;padding:12px;color:#89968f;font:9px "DM Mono"}
+.skill-icon .skill-image-mark{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;width:10px;height:10px;border:1px solid #182326;background:#162326df;color:#e5d4a0;font:6px "DM Mono";font-style:normal}
+.skill-icon>img{width:100%;height:100%;object-fit:cover}
+@media(max-width:680px){
+  .prematch-shop{padding:10px}
+  .shop-heading h3{font-size:18px}
+  .shop-catalog{grid-template-columns:1fr;max-height:330px}
+  .shop-selected-list{grid-template-columns:1fr}
+  .shop-item-card{grid-template-columns:32px minmax(0,1fr) auto;gap:6px}
 }

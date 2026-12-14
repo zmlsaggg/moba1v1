@@ -17,4 +17,5 @@ jobs:
           node-version: 22
       - run: npm install
       - run: node --check scripts/sync-heroes.mjs
+      - run: npm test
       - run: npm run build

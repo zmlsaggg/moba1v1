@@ -14,9 +14,10 @@ Pick two characters from different MOBA universes and let them fight on a shared
 - Seven distinct arenas across forest, frozen mountain, glacier temple, volcano, desert, underwater ruins and neon city themes; each has its own palette, scenery, arena footprint and collision obstacles.
 - Ranked map roulette and hero reveal sequence: short match search, animated map reel, player pick, then animated random opponent reveal. Arena Lab has a manual map selector.
 - 2D lane navigation with map-specific obstacle/collision geometry: crates, rocks and pillars block movement and direct attacks, while swamp/quicksand patches visibly slow movement.
-- Start, pause, reset, health bars, verified hero skills/icons/cooldowns, passives, item purchase events, Brawl Stars gadget activations, inventory slots, typed combat feed and winner detection. Ranked games return to the Ranked page after results, have no replay action, and offer a fresh queue instead.
+- Start, pause, reset, health bars, hero skills/icons/cooldowns, passives, pre-match loadouts, Brawl Stars gadget activations, inventory slots, typed combat feed and winner detection. Skill art uses the source icon where available and falls back to the selected hero's artwork when the source omits or breaks an ability image. Ranked games return immediately to the Ranked page when the result settles, show the rating change there, and offer a fresh queue instead of replay.
+- Optional pre-match shops in Ranked and Arena Lab let each side buy up to three items for a game-scaled starting budget. Selected items apply their normalized combat bonuses at match start; Ranked opponents receive an automatically suggested build. Catalogs without price data use a three-pick loadout, and universes without shop equipment can still enter without a build.
 - Ability-description-driven effects include status damage, shields, knockback, visible short-lived clones, traveling projectile effects and persistent area zones. Ranked and Arena Lab summaries split dealt damage into physical, magical and pure damage; ability data provides exact types where the source publishes them and otherwise uses description/role inference.
-- Items grant modest, parsed attack, health, armor and movement/attack-speed bonuses instead of being log-only. The item database is paginated and code-split; absent/broken third-party icons fall back to generated initials, and the service worker keeps a larger local image cache. The checked-in SMITE 2 item catalog has no icon URLs, so those entries intentionally use initials rather than guessed or broken links; the sync adapter will consume icon fields if its source adds them.
+- Items grant modest, parsed attack, health, armor and movement/attack-speed bonuses rather than being log-only. The item database is paginated and code-split; absent/broken third-party item icons fall back to generated initials, and the service worker keeps a larger local image cache. The checked-in SMITE 2 item catalog has no icon URLs, so those entries use initials rather than guessed or broken links; the sync adapter will consume icon fields if its source adds them.
 - Source-backed hero art is loaded only for the two selected fighters; a service worker caches successfully loaded image assets for repeat visits. Large Dota render videos remain selected-only and are not precached.
 - Searchable item archive with icon/fallback, description, item effects/stat lines and source attribution.
 - Hero encyclopedia with artwork, lore/bio, stats and verified abilities; heroes can be picked from the encyclopedia.
@@ -46,9 +47,10 @@ npm install
 npm run dev
 ```
 
-Production build:
+Regression checks and production build:
 
 ```bash
+npm test
 npm run build
 ```
 
@@ -74,4 +76,4 @@ npm run build
 
 ## Important
 
-This is an experimental fan-made simulator, not an official balance comparison. Purchase/gadget notifications are simulated match presentation events, not live game telemetry or real purchases. Game stats differ in meaning and scale; the current conversion and combat logic are deliberately simple MVP rules, not a claim that one game's heroes are objectively stronger. Publisher artwork, names, and trademarks remain the property of their respective owners. Arena of Valor wiki-derived text is CC BY-SA 3.0 and requires attribution/share-alike; game data and artwork remain Garena/TiMi property. SMITE 2 artwork is Hi-Rez property; the community-wiki skin artwork is hotlinked, not rehosted, and its wiki category is CC BY-NC-SA unless otherwise noted. SMITE 1's official Hi-Rez API requires developer credentials, so this adapter currently targets SMITE 2's public static catalog instead. MOBA 1v1 is not affiliated with Riot Games, Valve, Supercell, Moonton, Tencent/Garena, or Hi-Rez.
+This is an experimental fan-made simulator, not an official balance comparison. Pre-match purchases and gadget notifications are local prototype loadouts, not live game telemetry or purchases in the original games. Game stats differ in meaning and scale; the current conversion and combat logic are deliberately simple MVP rules, not a claim that one game's heroes are objectively stronger. Publisher artwork, names, and trademarks remain the property of their respective owners. Arena of Valor wiki-derived text is CC BY-SA 3.0 and requires attribution/share-alike; game data and artwork remain Garena/TiMi property. SMITE 2 artwork is Hi-Rez property; the community-wiki skin artwork is hotlinked, not rehosted, and its wiki category is CC BY-NC-SA unless otherwise noted. SMITE 1's official Hi-Rez API requires developer credentials, so this adapter currently targets SMITE 2's public static catalog instead. MOBA 1v1 is not affiliated with Riot Games, Valve, Supercell, Moonton, Tencent/Garena, or Hi-Rez.

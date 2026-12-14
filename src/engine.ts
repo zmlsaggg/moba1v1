@@ -103,18 +103,35 @@ function itemScore(item:GameItem,hero:Hero){
  return score;
 }
 
+export function recommendStartingItems(hero:Hero,items:GameItem[],limit=3,budget=Infinity):GameItem[]{
+ const candidates=items.filter(item=>item.game===hero.game&&item.kind==="item").sort((a,b)=>itemScore(b,hero)-itemScore(a,hero));
+ const selected:GameItem[]=[];let remaining=budget;
+ for(const item of candidates){
+  if(selected.length>=limit)break;
+  const cost=Math.max(0,Number(item.cost)||0);
+  if(cost>remaining)continue;
+  selected.push(item);remaining-=cost;
+ }
+ return selected;
+}
+
 export class Duel{
  fighters:[Fighter,Fighter];events:BattleEvent[]=[];visualEffects:CombatVisualEffect[]=[];clones:CombatClone[]=[];zones:CombatZone[]=[];elapsed=0;running=false;finished=false;winner:Fighter|null=null; private visualId=0;
  private readonly items:GameItem[];
  private readonly terrain:ArenaTerrain[];
  readonly obstacles:ArenaObstacle[];
  readonly bounds:[number,number];
- constructor(left:Hero,right:Hero,items:GameItem[]=[],obstacles:ArenaObstacle[]=ARENA_OBSTACLES,bounds:[number,number]=[.07,.93],terrain:ArenaTerrain[]=[]){
+ constructor(left:Hero,right:Hero,items:GameItem[]=[],obstacles:ArenaObstacle[]=ARENA_OBSTACLES,bounds:[number,number]=[.07,.93],terrain:ArenaTerrain[]=[],startingItems:{left?:GameItem[];right?:GameItem[]}={}){
   this.items=items;this.obstacles=obstacles;this.bounds=bounds;this.terrain=terrain;
   this.fighters=[
    {hero:left,hp:left.stats.health,maxHp:left.stats.health,x:bounds[0]+(bounds[1]-bounds[0])*.15,depth:.61,side:"left",attackCooldown:.7,abilityCooldown:2.4,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",damageDealt:{physical:0,magical:0,pure:0},damageTaken:{physical:0,magical:0,pure:0},purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]},
    {hero:right,hp:right.stats.health,maxHp:right.stats.health,x:bounds[1]-(bounds[1]-bounds[0])*.15,depth:.61,side:"right",attackCooldown:1.1,abilityCooldown:4.2,abilityIndex:0,blockCooldown:0,flash:0,recoil:0,action:"idle",actionTime:0,lastDamage:0,lastBlocked:0,popupText:"",popupTime:0,popupKind:"none",damageDealt:{physical:0,magical:0,pure:0},damageTaken:{physical:0,magical:0,pure:0},purchasedItems:[],lastPurchaseAt:-1,purchaseCount:0,lastGadgetAt:-1,gadgetCount:0,powerCubes:0,lastPowerCubeAt:-1,statuses:[]}
   ];
+  for(const fighter of this.fighters){
+   const initial=(startingItems[fighter.side]||[]).filter((item,index,all)=>item.game===fighter.hero.game&&all.findIndex(other=>other.id===item.id)===index).slice(0,3);
+   fighter.purchasedItems.push(...initial);fighter.purchaseCount=initial.length;this.refreshMaxHealth(fighter);
+   for(const item of initial)this.log(fighter.hero.name+" starts with "+item.name,fighter.side,"purchase",item.cost,item.icon,item.id);
+  }
   this.log("THE BELL RINGS — FIGHT!","system","system");
   for(const f of this.fighters){
    for(const passive of passiveAbilities(f.hero).slice(0,2)){
