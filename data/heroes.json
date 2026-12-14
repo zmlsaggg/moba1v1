@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T10:09:38.218Z",
+  "generatedAt": "2026-12-14T00:57:40.675Z",
   "sources": [
     {
       "id": "opendota",
@@ -62298,7 +62298,7 @@
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Wild-oats Fist",
       "image": "https://mlbbdex.com/visuels/heros/masha/portrait.webp",
-      "battleImage": "https://mlbbdex.com/visuels/heros/masha/illustrations/wild-oats-fist.webp",
+      "battleImage": "https://mlbbdex.com/visuels/heros/masha/portrait.webp",
       "roles": [
         "Fighter",
         "Tank"
@@ -62308,45 +62308,42 @@
         "health": 850,
         "attack": 105,
         "armor": 30,
-        "speed": 250,
+        "speed": 260,
         "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
-        "Feral Swipe",
-        "Claw Strike",
-        "Savage Maul"
+        "Skill 2",
+        "Skill 3",
+        "Skill 4"
       ],
       "abilityDetails": [
         {
           "id": "mlbb:masha:skill:0",
-          "name": "Primal Pact",
+          "name": "Skill 1",
           "kind": "passive",
-          "description": "Bear's Blessing: Masha has 3 HP bars, each inheriting 50% of her Equipment HP bonuses. Each time an HP bar breaks, she removes control effects on herself and blocks one instance of damage. Dealing damage to enemy heroes or creeps builds Feral, which converts into HP after she leaves combat. Power of Wildness: When Masha's skills damage an enemy hero, a Wound appears on a random side of the target. Breaking a Wound with a Basic Attack puts her into the Feral state. Feral State: For 3s, Masha gains 15 (+1*Hero Level)% Resilience, Attack Speed, and Movement Speed. Her next 3 Basic Attacks become fan-shaped claw strikes, dealing extra Physical Damage equal to 3 (+0.005 Extra Physical Attack) (+0.2*Hero Level)% Max HP to enemies in the area (not against Turrets) and recovering 4 (+0.4*Hero Level)% HP. [C8Breaking another Wound during the Feral state refreshes the state's duration. Up to 6 claw strikes can be stored.]",
+          "description": "",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:masha:skill:1",
-          "name": "Feral Swipe",
+          "name": "Skill 2",
           "kind": "active",
-          "description": "Masha releases energy forward, dealing 250 (+0.55 Total Physical Attack) Physical Damage to enemies in its path. It deals 150% damage to minions.",
-          "cooldown": 8,
+          "description": "",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:masha:skill:2",
-          "name": "Claw Strike",
+          "name": "Skill 3",
           "kind": "active",
-          "description": "Masha dashes in the target direction, dealing 120 (+0.8 Extra Physical Attack) Physical Damage and reducing enemy heroes' Movement Speed by 50% for 1s on hit. [C8Whenever an HP bar is depleted, the cooldown of Claw Strike resets.]",
-          "cooldown": 9,
+          "description": "",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:masha:skill:3",
-          "name": "Savage Maul",
+          "name": "Skill 4",
           "kind": "active",
-          "description": "Masha charges toward an enemy hero, dealing 300 (+0.5 Extra Max HP) Physical Damage and stunning them for 1s while knocking back nearby enemies.",
-          "cooldown": 42,
+          "description": "",
           "source": "MLBBDex / Mobile Legends Wiki"
         }
       ],
@@ -62363,52 +62360,55 @@
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Swift Plume",
       "image": "https://mlbbdex.com/visuels/heros/mathilda/portrait.webp",
-      "battleImage": "https://mlbbdex.com/visuels/heros/mathilda/portrait.webp",
+      "battleImage": "https://mlbbdex.com/visuels/heros/mathilda/illustrations/swift-plume.webp",
       "roles": [
         "Support",
         "Assassin"
       ],
-      "attackType": "melee",
+      "attackType": "ranged",
       "stats": {
         "health": 1090,
         "attack": 55,
         "armor": 39,
-        "speed": 260,
+        "speed": 252,
         "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
-        "Skill 2",
-        "Skill 3",
-        "Skill 4"
+        "Soul Bloom",
+        "Guiding Wind",
+        "Circling Eagle"
       ],
       "abilityDetails": [
         {
           "id": "mlbb:mathilda:skill:0",
-          "name": "Skill 1",
+          "name": "Ancestral Guidance",
           "kind": "passive",
-          "description": "",
+          "description": "Mathilda gains Ancestral Guidance while moving. When it's fully charged, her next Basic Attack will be enhanced, dealing 200 (+1.0 Total Physical Attack) (+1.0 Total Magic Power) Magic Damage to the target and granting her 80 extra Movement Speed that decays over 2.5s.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:mathilda:skill:1",
-          "name": "Skill 2",
+          "name": "Soul Bloom",
           "kind": "active",
-          "description": "",
+          "description": "Mathilda resonates with the power of her ancestors for 4s, attracting wisps as her movement distance increases (up to 6 wisps). At the end of the skill's duration, or when Mathilda casts this skill again, the wisps will seek and attack nearby enemies, each dealing 275 (+1.25 Total Magic Power) Magic Damage and revealing the enemies' positions briefly. Subsequent damage dealt by wisps to the same target decays to 40%.",
+          "cooldown": 7.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:mathilda:skill:2",
-          "name": "Skill 3",
+          "name": "Guiding Wind",
           "kind": "active",
-          "description": "",
+          "description": "Mathilda leaps in the target direction and creates a field around her, gaining a 350 (+1.8 Total Magic Power) shield and 25% extra Movement Speed for 3s. Allied heroes who come into contact with the field will receive a 50% shield and Guiding Wind. The first allied hero that triggers Guiding Wind will be guided to Mathilda, and both of them will gain the same Movement Speed boost. When casting this skill during Circling Eagle, Mathilda won't change her position. Guiding Wind expires 2s after the hero leaves Mathilda's field.",
+          "cooldown": 13.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:mathilda:skill:3",
-          "name": "Skill 4",
+          "name": "Circling Eagle",
           "kind": "active",
-          "description": "",
+          "description": "Mathilda applies a Soul Mark to the target enemy hero and circles around them for up to 3.5s, during which her wisps will fly into nearby enemies, each dealing 40 (+0.15 Total Magic Power) Magic Damage. The Soul Mark will also slow the target by 15% and Soul Bloom will prioritize the target with Soul Mark. Within the duration, Mathilda can select an area to dash to. At the end of the duration, she'll dash at the target with Soul Mark, dealing 320 (+1.2 Total Magic Power) Magic Damage while knocking enemies in her path airborne for 0.6s, transferring the Soul Mark to the first enemy hero that she knocks airborne, and reducing the skill cooldown by 40%. Mathilda gains Control Immunity and a 400 (+1.8 Total Magic Power) shield for the skill duration.",
+          "cooldown": 65,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
       ],
