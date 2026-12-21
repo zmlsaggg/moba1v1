@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:57:47.000Z",
+  "generatedAt": "2026-12-21T13:15:10.202Z",
   "sources": [
     {
       "id": "brawlapi",
@@ -47,7 +47,7 @@
       "id": "mlbbdex",
       "label": "MLBBDex hero profiles",
       "status": "live · detailed skills and profile data",
-      "count": 133,
+      "count": 134,
       "url": "https://mlbbdex.com/api/v1/heroes"
     }
   ],
@@ -56880,7 +56880,7 @@
           "id": "mlbb:aldous:skill:0",
           "name": "Contract: Transform",
           "kind": "passive",
-          "description": "Every 8s, Aldous gains a shield equal to 350 (+ 3 per Soul Steal stack) for 3s on his next Basic Attack. He also gains 60% Movement Speed for 1s.",
+          "description": "Every 8s, Aldous gains a shield equal to 350 (+ 3 * Soul Steal stacks) for 3s on his next Basic Attack. He also gains 60% Movement Speed for 1s.",
           "cooldown": 5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -56888,7 +56888,7 @@
           "id": "mlbb:aldous:skill:1",
           "name": "Contract: Soul Steal",
           "kind": "active",
-          "description": "Aldous enhances his next Basic Attack to deal 200 (+1 Total Physical Attack) (+ 3 per Soul Steal stack) Physical Damage. Killing a siege minion with this attack grants 12 Soul Steal stacks; killing any other non-hero unit grants 5 stacks. Hitting an enemy hero grants an extra 5 stack(s), while killing one grants 12 (up to 1000 stacks). This attack deals 300% extra Base Damage to minions and creeps. Aldous also gains 6 stack(s) when allied units eliminate a nearby enemy siege minion, and 2 stack(s) when they eliminate any other nearby non-hero unit. Aldous gains 20% Movement Speed while moving toward enemy heroes during this skill.",
+          "description": "Aldous enhances his next Basic Attack to deal 200 (+1 Total Physical Attack) (+ 3 * Soul Steal stacks) Physical Damage to the target. Its base damage is increased to 300% against minions and creeps. Killing a siege minion or other non-hero unit with this attack grants 12 / 5 Soul Steal stacks, respectively. Hitting or killing an enemy hero grants an extra 5 / 12 Soul Steal stacks, respectively. When a nearby allied unit kills an enemy siege minion or other non-hero unit, Aldous gains 6 / 2 Soul Steal stacks, respectively. Soul Steal stacks are capped at 1000. While this skill is active, Aldous gains 20% Movement Speed when moving toward enemy heroes.",
           "cooldown": 4,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -56896,15 +56896,15 @@
           "id": "mlbb:aldous:skill:2",
           "name": "Contract: Explosion",
           "kind": "active",
-          "description": "Aldous assumes a defensive stance, gaining 30% Damage Reduction for 2s or until canceled. He then deals 200 (+0.2 Total Physical Attack)-400 (+0.4 Total Physical Attack) Physical Damage to nearby enemies and stuns them for 0.5-1s (scales with defensive stance duration).",
-          "cooldown": 9.5,
+          "description": "Aldous assumes a defensive stance, gaining 30% Damage Reduction for 2s or until canceled. He then deals 200 (+0.2 Total Physical Attack) - 400 (+0.4 Total Physical Attack) Physical Damage to nearby enemies and stuns them for 0.5-1s (scales with defensive stance duration).",
+          "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:aldous:skill:3",
           "name": "Contract: Chase Fate",
           "kind": "active",
-          "description": "Aldous gains vision of all enemy heroes for 5s. Use Again: During this time, he dashes toward an enemy hero, dealing 250 (+ 8% target's Max HP) Physical Damage and knocking the target back for 1s. Aldous can interrupt the target's Recall while dashing.",
+          "description": "Aldous gains vision of all enemy heroes for 5s. Use Again: Aldous locks onto one enemy hero and dashes toward them. On impact, he deals 250 (+ 8% target's Max HP) Physical Damage and knocks them back. The dash interrupts the target's Recall.",
           "cooldown": 60,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -56961,7 +56961,7 @@
           "id": "mlbb:alice:skill:2",
           "name": "Doom Waltz",
           "kind": "active",
-          "description": "Alice performs a deadly dance, dealing 350 (+1.3 Total Magic Power) Magic Damage to nearby enemies and slowing them by 70% for 1s. If Blood Banquet is active, the skill also scorches enemies, dealing 300% of Blood Banquet's damage and recovering the same amount of HP.",
+          "description": "Alice performs a deadly dance, dealing 300 (+1.3 Total Magic Power) Magic Damage to nearby enemies and slowing them by 70% for 1s. If Blood Banquet is active, the skill also scorches enemies, dealing 300% of Blood Banquet's damage and recovering the same amount of HP.",
           "cooldown": 4,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -56969,7 +56969,7 @@
           "id": "mlbb:alice:skill:3",
           "name": "Throne of Ruin",
           "kind": "active",
-          "description": "Alice surrounds herself with blood, gaining Control Immunity and 50% Damage Reduction while slowing herself by 50%. After 1.5s, she descends from above, dealing 500 (+2 Total Magic Power) (+0.20 Extra Max HP) Magic Damage to all enemies in range and immobilizing them for 1s. While charging her Ultimate, Alice cannot use any hero skills other than Scarlet Shadow.",
+          "description": "Alice surrounds herself with blood, gaining Control Immunity and 50% Damage Reduction while slowing herself by 50%. After 1.5s, she descends from above, dealing 475 (+2 Total Magic Power) (+0.15 Extra Max HP) Magic Damage to all enemies in range and immobilizing them for 1s. While charging her Ultimate, Alice cannot use any hero skills other than Scarlet Shadow.",
           "cooldown": 60,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -57010,7 +57010,7 @@
           "id": "mlbb:alpha:skill:0",
           "name": "Beta, Advance!",
           "kind": "passive",
-          "description": "When Alpha uses a skill, Beta will be summoned to attack. Enemies that are hit by Beta 2 time(s) will be Locked On. Locked On: After Alpha deals damage to the target, Beta will fire a laser at them, dealing 60 (+0.5 Total Physical Attack) (+8*Hero Level) True Damage and briefly applying a powerful slow effect. This skill only deals 75% damage to Creeps.",
+          "description": "When Alpha uses a skill, he summons Beta to attack. Enemies hit by Beta 2 time(s) become Locked On. Locked On: Whenever Alpha damages a locked-on target, Beta fires a laser at them, dealing 60 (+0.5 Total Physical Attack) (+8*Hero Level) True Damage and slowing them by 90% for 0.2s. The laser deals only 75% damage to creeps.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -57025,7 +57025,7 @@
           "id": "mlbb:alpha:skill:2",
           "name": "Force Swing",
           "kind": "active",
-          "description": "After a short delay, Alpha swings his blade in the target direction, dealing 180 (+1 Total Physical Attack) Physical Damage to enemies in a fan-shaped area and recovering 80 (+0.4 Extra Physical Attack) HP for the first enemy hit (healing decays by 40% for each additional enemy hit). Beta then strafes enemies in the same area, dealing 60 (+0.3 Total Physical Attack) True Damage.",
+          "description": "After a short delay, Alpha swings his blade in the target direction, dealing 180 (+1 Total Physical Attack) Physical Damage to enemies in a fan-shaped area and recovering 80 (+0.4 Extra Physical Attack) HP for each enemy hit (healing decays by 40% for each additional enemy hit). Beta then strafes enemies in the same area, dealing 60 (+0.3 Total Physical Attack) True Damage.",
           "cooldown": 6,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57033,7 +57033,7 @@
           "id": "mlbb:alpha:skill:3",
           "name": "Spear of Alpha",
           "kind": "active",
-          "description": "Beta dives to the target location, dealing 100 (+0.2 Extra Physical Attack) Physical Damage to enemies hit and stunning them for 1s. Alpha then leaps towards the same location, knocking enemies in his path airborne and carrying them to the landing location. Alpha then slams down, dealing 250 (+1 Extra Physical Attack) Physical Damage and slowing the enemies by 40% for 1.5s. Beta then attacks the same area 5 times, dealing 15 (+0.3 Extra Physical Attack) True Damage each time.",
+          "description": "Beta dives to the target location, dealing 100 (+0.2 Extra Physical Attack) Physical Damage to enemies and stunning them for 1s. Alpha then leaps to the target location, knocking enemies in his path airborne and carrying them to his landing location. Upon landing, he slams down, dealing 250 (+1 Extra Physical Attack) Physical Damage and slowing enemies hit by 40% for 1.5s. Beta then attacks the area 5 times, dealing 15 (+0.3 Extra Physical Attack) True Damage to enemies hit with each attack.",
           "cooldown": 20,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -57139,14 +57139,14 @@
           "id": "mlbb:angela:skill:0",
           "name": "Smart Heart",
           "kind": "passive",
-          "description": "Angela gains 5% extra Movement Speed for 4s each time she casts a skill (up to 20%). When she's attached to an allied hero, the Movement Speed boost is transferred to the allied hero.",
+          "description": "Angela gains 5% extra Movement Speed for 4s each time she casts a skill (up to 20%). While attached to an allied hero, this Movement Speed boost applies to that hero.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:angela:skill:1",
           "name": "Love Waves",
           "kind": "active",
-          "description": "Angela sends Love Waves in the target direction, dealing 170 (+0.8 Total Magic Power) Magic Damage to enemies hit, revealing their positions briefly, and applying a stack of Lover's Mark (up to 5 stacks). Each stack of Lover's Mark increases the damage by 20% and slows enemies hit by 8% for 3s. Love Waves also restore 150 (+0.75 Total Magic Power) HP to allied heroes hit. Angela can store up to 5 charges of this skill, and the charge time is affected by Cooldown Reduction. When attached to allies, this skill's cooldown is reduced by 50%.",
+          "description": "Angela sends Love Waves in the target direction, dealing 170 (+0.8 Total Magic Power) Magic Damage to enemies hit, briefly revealing their positions, and applying a stack of Lover's Mark (up to 5 stacks). Each Lover's Mark stack lasts 3s, increases damage by 20% and slows enemies hit by 8%. The wave also recovers 150 (+0.75 Total Magic Power) HP for allied heroes hit. Each recharge grants 1 charge, with up to 5 charges stored. Recharge time is affected by Cooldown Reduction. When attached to allies, this skill's cooldown is reduced by 50%.",
           "cooldown": 2,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57154,7 +57154,7 @@
           "id": "mlbb:angela:skill:2",
           "name": "Puppet-on-a-String",
           "kind": "active",
-          "description": "Angela launches a Puppet String at the target enemy (excluding minions), dealing 300 (+0.4 Total Magic Power) Magic Damage and gradually slowing them by up to 80%. If the enemy is still connected to the string after 3s, they'll be immobilized for 1.5s and take 450 (+0.6 Total Magic Power) Magic Damage. Each stack of Lover's Mark increases the final damage by 20%.",
+          "description": "Angela launches a Puppet String at the target enemy (excluding minions), dealing 300 (+0.4 Total Magic Power) Magic Damage. The string gradually slows the target by up to 80%. If the enemy is still connected to the string after 3s, they'll be immobilized for 1.5s and take 450 (+0.6 Total Magic Power) Magic Damage. Each stack of Lover's Mark increases the final damage by 20%.",
           "cooldown": 13,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57162,7 +57162,7 @@
           "id": "mlbb:angela:skill:3",
           "name": "Heartguard",
           "kind": "active",
-          "description": "Angela begins channeling, applying a 600 (+1.5 Total Magic Power) shield to the target allied hero regardless of distance. Once attached to an ally, the shield remains until detached. After the channeling is complete, she attaches herself to the allied hero for 20s, during which she can cast skills at zero Mana cost. Angela can cast this skill again to cancel the channeling or detach herself from the allied hero. The attaching state will end early if the allied hero is killed.",
+          "description": "Angela begins channeling, applying a 600 (+1.5 Total Magic Power) shield to the target allied hero regardless of distance. Once attached to an ally, the shield remains until detached. After channeling, she attaches herself to the allied hero for 20s, during which she can cast all skills at zero Mana cost. Use Again: Angela detaches from the allied hero. The attaching state ends early if the allied hero is killed.",
           "cooldown": 60,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -57203,7 +57203,7 @@
           "id": "mlbb:argus:skill:0",
           "name": "Warmonger",
           "kind": "passive",
-          "description": "Malice Energy grants Argus an initial Crit Chance of 30%. Instead of dealing normal critical damage, Argus's Crits are converted into Demonic Slash, which ignores 30% of the target's Physical Defense, deals 90 (+0.25 Total Physical Attack) Physical Damage to the target, and recovers 140 HP. Demonic Slash cannot Crit, but can still trigger Crit-related effects.",
+          "description": "Malice Energy grants Argus an initial crit chance of 30%. His critical hits trigger an additional Demonic Slash instead of dealing normal crit damage. Each slash ignores 30% of the target's Physical Defense, deals 90 (+0.25 Total Physical Attack) Physical Damage to the target, and recovers 140 HP for Argus. Demonic Slash cannot crit, but benefits from effects triggered by critical hits.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -57218,7 +57218,7 @@
           "id": "mlbb:argus:skill:2",
           "name": "Meteoric Sword",
           "kind": "active",
-          "description": "After a short charge, Argus thrusts his Meteoric Sword in the target direction, dealing 120 (+1 Total Physical Attack) Physical Damage to the target. If this hits an enemy hero, Argus stuns them for 0.3s and gains 30% Attack Speed for 3s. Meteoric Sword's damage also gains a 40% boost to Crit Chance and Crit Damage. Meteoric Sword counts as a Basic Attack and can trigger Attack Effects. Attack Speed shortens the charge time.",
+          "description": "After a short charge, Argus thrusts his Meteoric Sword in the target direction, dealing 130 (+0.8 Total Physical Attack) Physical Damage to the target. If this hits an enemy hero, Argus stuns them for 0.3s and gains 30% Attack Speed for 3s. Meteoric Sword's damage also gains a 40% boost to Crit Chance and Crit Damage. Meteoric Sword counts as a Basic Attack and can trigger Attack Effects. Attack Speed shortens the charge time.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57226,7 +57226,7 @@
           "id": "mlbb:argus:skill:3",
           "name": "Eternal Evil",
           "kind": "active",
-          "description": "Argus removes all control effects, gains Death Immunity for 4s, and deals 150 (+0.5 Total Physical Attack) Physical Damage to nearby enemies. This damage increases as Argus's Current Max HP decreases, reaching 150% when it falls below 30%. When Death Immunity ends, Argus recovers HP equal to all damage dealt to enemy heroes during its duration. Passive: If Argus takes fatal damage while Eternal Evil is not on cooldown, he removes all control effects and automatically enters Death Immunity without triggering AOE Damage.",
+          "description": "Argus removes all control effects, gains Death Immunity for 4s, and deals 300 (+1.8 Extra Physical Attack) Physical Damage to nearby enemies. This damage increases as Argus's Current Max HP decreases, reaching 150% when it falls below 30%. When Death Immunity ends, Argus recovers HP equal to all damage dealt to enemy heroes during its duration. Passive: If Argus takes fatal damage while Eternal Evil is not on cooldown, he removes all control effects and automatically enters Death Immunity without triggering AOE Damage.",
           "cooldown": 45,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -57291,7 +57291,7 @@
           "id": "mlbb:arlott:skill:3",
           "name": "Final Slash",
           "kind": "active",
-          "description": "Passive: Each level-up reduces Demon Gaze's interval by 1s. Active: Arlott cleaves forward, dealing 400 (+0.8 Total Physical Attack) Physical Damage to enemies in the area, knocking them back to the edge of the swing, and briefly revealing their location (can only be interrupted by Suppression).",
+          "description": "Passive: Each level-up reduces Demon Gaze's interval by 1s. Active: Arlott cleaves forward, dealing 325 (+1 Total Physical Attack) Physical Damage to enemies in the area, knocking them back to the edge of the swing, and briefly revealing their location (can only be interrupted by Suppression).",
           "cooldown": 24,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -57299,7 +57299,8 @@
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/heroes/arlott",
       "description": "Charge · Burst",
-      "lore": ""
+      "lore": "A demon human hybrid wielding two lances with a thirst for vengeance against both the Church and demons. Ostracized for this half-demon and half-human lineage, the young Arlott joined the Demons in the Barren Lands but was betrayed by his demonic brethren during battle. However, after he was gravely wounded, he was saved by a human girl named Mila. During their time together, Mila's innocence and sincerity gradually changed his view on humans. This was not to last, however, as the Church of Light executed Mila for heresy. Arlott slaughtered every living soul in the Church before he laid Mila's body to rest in the lakeside forest. Quo Vadis? What did the half-demon Arlott go through that turned him against the Church and the demons? While he was severely injured, Arlott met someone who redeemed his vagrant and demonic heart, and gave him the only warmth and light he ever experienced in his life... What's the story between them? Let's unfold Arlott's backstory together to find out more! This road was familiar to him. The path split into three separate directions. To the south lie Barren Lands. To the north, the Lumina City, the place he had left. Clusters of stars sparkled in the sky above him. One year before, he had lain in the grass and watched those very same stars. Everything became hazy. A cart stopped before him. Someone, or something, was attempting to shake him out of his daze. His eyes refused to focus. Was it a human, or a demon of some kind? No matter. Lying there on death's door, everything he had ever seen in this world began to converge into one. The figure was human. Finally, it was clear. He wanted to lift up his hand and brush away the strands of hair from their face, but his hand felt as if it were an anvil, and remained nailed to the ground. He had no great affinity for humans, for his appearance often led to him being the subject of their ridicule. They would denigrate his mother, saying only a woman most foul would lie with a beast and give birth to someone like him. In truth, he had never known his mother, and had no memory of her. His father was unknown to him as well. For as long as he could remember, he had spent his life drifting from village to village in the borderlands of Moniyan Empire. The villagers had fallen into a mass hysteria and chased him out of his latest dwelling, forcing him into his current predicament. He made his way south to Barren Lands, where he was accepted into a small band of demons. Thus, he spent his childhood training with the other demons and fighting in their battles. Not once did he ask a question of any sort. He was alive, and that was all that mattered. He became a warrior, ever searching for a place where he could belong. Dual spears were his weapon of choice. Combat became his sole occupation, his reason for existing. When Alice arrived in Barren Lands recruiting members for the demon forces, he chose to enlist. It was not long until his bravery in battle made him a captain. Under Alice's command, he succeeded in laying siege to Lumina City. Despite this, he found himself once again at death's door, this time due to the enchantment. He remembered every inch of his body feeling as if it were in flames. As the army forces stormed the city, the sound of disheveled footsteps rang in his ears. With great effort, he turned his head in search of his companion, and found that it was they who had pierced his body with a long pike. He had been betrayed. First by the humans, and then by demons. Exhausted to the point of collapse, he allowed himself to be bandaged up by the human and tossed onto their cart. The flour stored atop the cart assaulted his nostrils and sent him into a coughing fit. Blood from his wounds stained the area in which he lay. For three days and nights, he drifted in and out of consciousness. It was a young girl who had saved him. A large birthmark spread across her face. He took her to be around 13 or 14, although he had no talent for guessing human ages. All he did know is that she was a bit odd-looking, like him. Upon seeing that he had come to, the girl plucked out a steaming baguette from the oven. She attempted to hand it to him, but he brushed it a",
+      "loreSource": "MLBBDex Lore (Mobile Legends Wiki, CC BY-SA)"
     },
     {
       "id": "mlbb:atlas",
@@ -57331,7 +57332,7 @@
           "id": "mlbb:atlas:skill:0",
           "name": "Frigid Breath",
           "kind": "passive",
-          "description": "Atlas generates Frigid Breath around him for 4s each time he casts a skill. Enemies affected by Frigid Breath will have their Movement Speed gradually reduced over 2s, after which they'll be frozen for 0.5s. Atlas gains 20 (+0.005 Extra Max HP) extra Hybrid Defense when Frigid Breath is present.",
+          "description": "Atlas generates Frigid Breath around him for 4s each time he casts a skill. Enemies affected by Frigid Breath will have their Movement Speed gradually reduced over 2s, after which they'll be frozen for 0.5s. Atlas gains 20 (+0.007 Extra Max HP) extra Hybrid Defense when Frigid Breath is present.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -57457,14 +57458,14 @@
           "id": "mlbb:aurora:skill:0",
           "name": "Pride of Ice",
           "kind": "passive",
-          "description": "Upon taking fatal damage, Aurora freezes herself for 1.5s, becoming invincible during this time and gradually recovering 30% Max HP. This effect has a 150s cooldown. Aurora's freeze effects can also affect Turrets.",
+          "description": "Upon taking fatal damage, Aurora freezes herself for 1.5s, becoming invincible and gradually recovering 30% Max HP. Cooldown: 150s. Aurora's freeze effects can also affect Turrets.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:aurora:skill:1",
           "name": "Hailstone Blast",
           "kind": "active",
-          "description": "Aurora summons an icy meteorite to strike at the target location, dealing 400 (+0.9 Total Magic Power) Magic Damage and slowing targets hit by 40% for 1s. Afterward, 5 hailstones fall, each dealing 40 (+0.1 Total Magic Power) Magic Damage.",
+          "description": "Aurora summons an icy meteorite at the target location, dealing 400 (+0.9 Total Magic Power) Magic Damage to enemies in the area and slowing them by 40% for 1s. Afterward, 5 hailstones fall on the area, each dealing 40 (+0.1 Total Magic Power) Magic Damage to enemies hit.",
           "cooldown": 5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57472,7 +57473,7 @@
           "id": "mlbb:aurora:skill:2",
           "name": "Frosty Breeze",
           "kind": "active",
-          "description": "Aurora blows Frosty Breeze in a fan-shaped area in the target direction, dealing 225 (+0.75 Total Magic Power) Magic Damage to enemies hit and creating a frozen area at the far end. The area deals a total of 225 (+0.75 Total Magic Power) Magic Damage to enemies within and freezes them for 1s (increases by 0.06s for every 100 Magic Power).",
+          "description": "Aurora unleashes Frosty Breeze in the target direction, dealing 225 (+0.75 Total Magic Power) Magic Damage to enemies in a fan-shaped area and creating a frozen area at its far end. The frozen area deals 225 (+0.75 Total Magic Power) Magic Damage to enemies within it and freezes them for 1s (increases by 0.06s for every 100 Magic Power).",
           "cooldown": 10,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57480,7 +57481,7 @@
           "id": "mlbb:aurora:skill:3",
           "name": "Frigid Glacier",
           "kind": "active",
-          "description": "Aurora creates a frost path in the target direction, dealing 100 (+0.4 Total Magic Power) Magic Damage to enemies in the path and slowing them by 80% for 1.2s. The frost path gradually expands into a glacier that shatters at maximum size, dealing 600 (+1.5 Total Magic Power) Magic Damage to all enemies in the area and freezing them for 1s (increases by 0.2s for every 100 Magic Power).",
+          "description": "Aurora creates a frost path in the target direction, dealing 100 (+0.4 Total Magic Power) Magic Damage to enemies in its path and slowing them by 80% for 1.2s. The frost path gradually expands into a glacier that shatters at maximum size, dealing 600 (+1.5 Total Magic Power) Magic Damage to enemies in the area and freezing them for 1s (increases by 0.2s for every 100 Magic Power).",
           "cooldown": 50,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -57672,7 +57673,7 @@
           "id": "mlbb:bane:skill:3",
           "name": "Deadly Catch",
           "kind": "active",
-          "description": "Bane summons a school of sharks to charge in the target direction, dealing 700 (+0.8 Total Physical Attack) (+1.5 Total Magic Power) Magic Damage to enemies hit, knocking them airborne for 0.6s, and slowing them by 75% (decays over 3s). This skill deals 40% damage to turrets.",
+          "description": "Bane summons a school of sharks to charge in the target direction, dealing 700 (+0.8 Total Physical Attack) (+1.5 Total Magic Power) Magic Damage to enemies hit, knocking them airborne for 0.6s, and slowing them by 75% (decays over 3s). This skill deals only 40% of its normal damage to Turrets.",
           "cooldown": 40,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -57721,7 +57722,7 @@
           "id": "mlbb:barats:skill:1",
           "name": "So-Called Teamwork",
           "kind": "active",
-          "description": "Detona spits contaminated oil in the target direction, dealing 60 (+0.07 Max HP) Physical Damage to enemies in a fan-shaped area. Barats then ignites the oil with a firecracker, dealing 120 (+1.8 Total Physical Attack) Physical Damage to enemies in the area (only 50% damage to Creeps). The area of effect of So-Called Teamwork increases with the number of Big Guy stacks.",
+          "description": "Detona spits contaminated oil in the target direction, dealing 60 (+0.07 Max HP) Physical Damage to enemies in a fan-shaped area. Barats then ignites the oil with a firecracker, dealing 120 (+1.5 Total Physical Attack) Physical Damage to enemies in the area (only 50% damage to Creeps). The area of effect of So-Called Teamwork increases with the number of Big Guy stacks.",
           "cooldown": 7,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57905,14 +57906,14 @@
           "id": "mlbb:belerick:skill:0",
           "name": "Deadly Thorns",
           "kind": "passive",
-          "description": "Whenever Belerick takes 50 or more damage, he has a 25% chance to shoot the nearest enemy unit, dealing 55 (+5*Hero Level) (+ 1.8% of his Max HP) Magic Damage (scales with level). This attack can be triggered once every 0.4s. His HP obtained from equipment and emblems is increased by 30%.",
+          "description": "Whenever Belerick takes more than 50 damage, he has a 25% chance to shoot the nearest enemy unit, dealing 55 (+5*Hero Level) (+ 1.8% of his Max HP) Magic Damage (scales with level). This attack can be triggered once every 0.4s. His HP obtained from equipment and emblems is increased by 30%.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:belerick:skill:1",
           "name": "Ancient Seed",
           "kind": "active",
-          "description": "Belerick releases vines in a designated direction, dealing 200 (+0.5 Total Magic Power) Magic Damage to enemies along the path and slowing them by 25%. Ancient Seeds left by the vines will erupt into thorns after 0.8s, dealing 200 (+0.5 Total Magic Power) Magic Damage to enemies on the path and taunting them for 1.2s. Deals 80% extra damage against Minions.",
+          "description": "Belerick releases vines in a designated direction, dealing 200 (+0.5 Total Magic Power) Magic Damage to enemies along the path and slowing them by 25% for 1s. Ancient Seeds left by the vines will erupt into thorns after 0.8s, dealing 200 (+0.5 Total Magic Power) Magic Damage to enemies on the path and taunting them for 1.2s. This skill deals 180% damage against minions.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57920,7 +57921,7 @@
           "id": "mlbb:belerick:skill:2",
           "name": "Nature's Strike",
           "kind": "active",
-          "description": "Belerick gains 80% Movement Speed (decays over 2s) and enhances his next Basic Attack. The enhanced Basic Attack deals 300 (+0.6 Total Magic Power) Magic Damage and slows the target by 60% for 1.4s. Belerick also recovers HP equal to 240 + 10% of his Lost HP. Each time Deadly Thorns is triggered, this skill's cooldown is reduced by 1s.",
+          "description": "Belerick gains 80% Movement Speed (decays over 2s) and enhances his next Basic Attack. The enhanced Basic Attack deals 300 (+0.6 Total Magic Power) Magic Damage to the target, slowing them by 60% for 1.4s. Belerick recovers 240 (+ 10% Lost HP) HP on hit. Each trigger of Deadly Thorns reduces this skill's cooldown by 1s.",
           "cooldown": 14,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -57928,7 +57929,7 @@
           "id": "mlbb:belerick:skill:3",
           "name": "Wrath of Dryad",
           "kind": "active",
-          "description": "Belerick conjures spreading vines around him, dealing 100 (+0.3 Total Magic Power) Magic Damage to enemies in the area 4 times, taunting and slowing them for 1.5s.",
+          "description": "Belerick conjures spreading vines around him, taunting all enemies hit for 1.5s. While taunted, they lose 30% Movement Speed and take 100 (+0.3 Total Magic Power) Magic Damage 4 times.",
           "cooldown": 50,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58083,7 +58084,7 @@
         "health": 610,
         "attack": 95,
         "armor": 21,
-        "speed": 245,
+        "speed": 240,
         "range": 180,
         "attackRate": 1.65
       },
@@ -58097,14 +58098,14 @@
           "id": "mlbb:bruno:skill:0",
           "name": "Mecha Legs",
           "kind": "passive",
-          "description": "Bruno gains 2.5% extra Crit Chance each time he deals damage with his skills (up to 8 stacks). Bruno has higher Physical Attack but only gains 80% extra Attack Speed from all sources.",
+          "description": "Each time Bruno deals skill damage, he gains 2.5% extra Crit Chance (up to 8 stacks). Bruno has increased Physical Attack, but gains only 80% of all bonus Attack Speed.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:bruno:skill:1",
           "name": "Volley Shot",
           "kind": "active",
-          "description": "Bruno kicks a Powerball on his next Basic Attack, gaining 1 Movement Speed for 48%s. It deals 75 (+1 Total Physical Attack) Physical Damage to the target, and slows them by 30% for 0.5s. The Powerball then bounces back toward Bruno and lands on the ground. He or allied heroes can retrieve the Powerball for another attack and reduce the cooldown of Slide by 1s.",
+          "description": "Bruno kicks a Powerball on his next Basic Attack, gaining 48% Movement Speed for 1s. It deals 75 (+1 Total Physical Attack) Physical Damage to the target and slows them by 30% for 0.5s. The Powerball then bounces back toward Bruno and lands on the ground. He or allied heroes can retrieve the Powerball for another attack and reduce the cooldown of Slide by 1s.",
           "cooldown": 10,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58120,7 +58121,7 @@
           "id": "mlbb:bruno:skill:3",
           "name": "Worldie",
           "kind": "active",
-          "description": "Bruno kicks an Energy Ball at a target hero, dealing 200 (+0.8 Total Physical Attack) Physical Damage. It knocks them back to the edge of Bruno's attack range, stuns them for 0.5s, and slows them by 80% for 2s. The Energy Ball then bounces among enemy units (up to 10 times), prioritizing enemy heroes. Each bounce deals 100 (+0.4 Total Physical Attack) Physical Damage.",
+          "description": "Bruno kicks an Energy Ball at a target hero, dealing 200 (+0.8 Total Physical Attack) Physical Damage. It knocks them back to the edge of Bruno's attack range, stuns them for 0.5s, and slows them by 80%, rapidly decaying over 2s. The Energy Ball then bounces among enemy units (up to 10 times), prioritizing enemy heroes. Each bounce deals 100 (+0.4 Total Physical Attack) Physical Damage.",
           "cooldown": 38,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58211,7 +58212,7 @@
         "health": 770,
         "attack": 135,
         "armor": 27,
-        "speed": 250,
+        "speed": 255,
         "range": 180,
         "attackRate": 1.65
       },
@@ -58290,14 +58291,14 @@
           "id": "mlbb:chang-e:skill:0",
           "name": "Trouble Maker",
           "kind": "passive",
-          "description": "Each time Chang'e deals damage to an enemy, she leaves a mark on them that reduces their Movement Speed by 1% (up to 20%).",
+          "description": "Each time Chang'e deals damage to an enemy, she leaves a mark on them. Each mark slows the target by 1% (up to 20%).",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:chang-e:skill:1",
           "name": "Starmoon Shockwave",
           "kind": "active",
-          "description": "Chang'e sends an energy sphere in the target direction, dealing 350 (+1.3 Total Magic Power) Magic Damage to enemies in its path and slowing them by 10% for 1.5s. Crescent Moon: The Crescent Moon sends 4 extra energy spheres along with Chang'e's, each dealing 20% damage and slowing enemies hit. The slow effect can stack (up to 20%).",
+          "description": "Chang'e sends an energy sphere in the target direction, dealing 350 (+1.3 Total Magic Power) Magic Damage to the target and slowing them by 10% for 1.5s. Crescent Moon: Crescent Moon sends 4 extra energy spheres along with Chang'e's. Each deals 20% of the energy sphere's damage as Magic Damage and slows enemies hit. The slow effect can stack (up to 20%).",
           "cooldown": 7,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58305,7 +58306,7 @@
           "id": "mlbb:chang-e:skill:2",
           "name": "Crescent Moon",
           "kind": "active",
-          "description": "Chang'e summons the Crescent Moon, gaining a permanent 300 (+1.5 Total Magic Power) shield and 10% Movement Speed until the shield is broken. Each time she casts a skill, she gains an extra 50% Movement Speed that decays over 2.5s. Crescent Moon: Enhances her Basic Attacks to deal 20 (+0.35 Total Magic Power) extra Magic Damage 2 times. Each time Chang'e deals Magic Damage with her Basic Attacks or skills, this skill's cooldown is reduced by 0.2s.",
+          "description": "Chang'e summons the Crescent Moon, gaining a permanent 300 (+1.5 Total Magic Power) shield and 10% Movement Speed until the shield is broken. Each time she casts a skill, she gains 50% extra Movement Speed that decays over 2.5s. Crescent Moon enhances her Basic Attacks to deal 20 (+0.35 Total Magic Power) extra Magic Damage 2 times. Each time Chang'e deals Magic Damage with her Basic Attacks or skills, this skill's cooldown is reduced by 0.2s.",
           "cooldown": 12,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58313,7 +58314,7 @@
           "id": "mlbb:chang-e:skill:3",
           "name": "Meteor Shower",
           "kind": "active",
-          "description": "Chang'e gains 10% Movement Speed for 4s. During this time, she fires 30 meteors in the target direction, each dealing 60 (+0.21 Total Magic Power) Magic Damage to the first enemy hit. This skill deals 100% extra damage to minions and creeps. Crescent Moon: Fires meteors alongside Chang'e, each dealing 33% damage.",
+          "description": "Chang'e gains 10% Movement Speed for 4s. During this time, she fires 30 meteors forward, each dealing 60 (+0.21 Total Magic Power) Magic Damage to the first enemy hit. This skill deals 200% damage to minions and creeps. Crescent Moon: Fires meteors forward alongside Chang'e, each dealing 33% of the damage dealt by Chang'e's meteors.",
           "cooldown": 24,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58419,14 +58420,14 @@
           "id": "mlbb:chou:skill:0",
           "name": "Only Fast",
           "kind": "passive",
-          "description": "After traveling 5 units, Chou deals 180% damage on his next Basic Attack (cannot Crit), briefly slows the target by 90%, and reduces their Physical Defense by 10 (+1*Hero Level) for 3s (up to 2 stacks).",
+          "description": "After traveling 5 units, Chou deals 100 (+16*Hero Level) (+1.2 Total Physical Attack) damage with his next Basic Attack (cannot Crit), briefly slows the target by 90%, and reduces their Physical Defense by 10 (+1*Hero Level) for 3s (up to 2 stacks).",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:chou:skill:1",
           "name": "Jeet Kune Do",
           "kind": "active",
-          "description": "Chou strikes in the target direction, dealing 180 (+0.7 Total Physical Attack) Physical Damage to enemies hit. This skill can be cast 3 times before it goes on cooldown. On the 3rd cast, Chou also knocks enemies hit airborne. Hitting an enemy hero with the 3rd cast resets the cooldown of Shunpo.",
+          "description": "Chou strikes forward, dealing 165 (+0.7 Total Physical Attack) Physical Damage to enemies hit. This skill can be cast 3 times before going on cooldown. The 3rd cast also knocks enemies hit airborne. Hitting an enemy hero with the 3rd cast resets the cooldown of Shunpo.",
           "cooldown": 9.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58442,7 +58443,7 @@
           "id": "mlbb:chou:skill:3",
           "name": "The Way of Dragon",
           "kind": "active",
-          "description": "Chou strikes a roundhouse kick at the target enemy hero, dealing them 400 (+2 Extra Physical Attack) Physical Damage and knocking them back. Cast the skill again to chase up the target, dealing a total of 480 (+2.4 Extra Physical Attack) Physical Damage.",
+          "description": "Chou roundhouse kicks the target enemy hero, dealing 175 (+1.6 Total Physical Attack) Physical Damage and knocking them back. Use Again: Chou chases the target, dealing 215 (+2 Total Physical Attack) Physical Damage.",
           "cooldown": 36,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58490,7 +58491,7 @@
           "id": "mlbb:cici:skill:1",
           "name": "Yo-Yo Blitz",
           "kind": "active",
-          "description": "Cici uses Yoyo to continuously attack the nearest enemy within range (prioritizing heroes) for 3.5s, hitting them up to 10 times, and dealing Physical Damage equal to 65 plus 3.5 (+0.012 Extra Physical Attack)% of the target's Max HP per hit. Cici can move and use other skills during this attack. If there is no enemy within range, Yoyo will attack Turrets or the Base instead. This skill deals 20% extra damage to Minions.",
+          "description": "Cici uses Yoyo to continuously attack the nearest enemy within range (prioritizing heroes) for 3.5s, hitting them up to 10 times, and dealing Physical Damage equal to 65 plus 3 (+0.012 Extra Physical Attack)% of the target's Max HP per hit. Cici can move and use other skills during this attack. If there is no enemy within range, Yoyo will attack Turrets or the Base instead. This skill deals 20% extra damage to Minions.",
           "cooldown": 6.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58506,7 +58507,7 @@
           "id": "mlbb:cici:skill:3",
           "name": "Curtain Call",
           "kind": "active",
-          "description": "Cici throws Yoyo at the target enemy hero and links them with another nearby enemy hero, dealing 100 (+0.1 Total Physical Attack) Physical Damage, slowing them by 30%, and pulling them together for 4s. During this time, Cici can use Yo-Yo Blitz to attack both linked targets at the same time. If only one target is within the range of Yo-Yo Blitz, Cici will attack the target twice, but the damage of the second attack will be reduced to 25%.",
+          "description": "Cici throws Yoyo at the target enemy hero and links them to another nearby enemy hero, dealing 100 (+0.1 Total Physical Attack) Physical Damage. The link lasts 4s. Both heroes are slowed by 30% and cannot move beyond a set distance from each other. Their positions are continuously revealed throughout the link. While linked, Yo-Yo Blitz can attack both targets at once. If only one linked target is within Yo-Yo Blitz's range, Cici attacks that target twice, with the 2nd attack dealing 25% damage.",
           "cooldown": 40,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58562,7 +58563,7 @@
           "id": "mlbb:claude:skill:2",
           "name": "Battle Mirror Image",
           "kind": "active",
-          "description": "Claude conjures a mirror image of Dexter at the target location that automatically attacks nearby enemies for 5.5s. The mirror image's Basic Attacks deal 25 (+0.25 Total Physical Attack) Physical Damage and trigger Claude's Attack Effects. Use Again: Claude switches places with the mirror image.",
+          "description": "Claude conjures a mirror image of Dexter at the target location that automatically attacks nearby enemies for 5.5s. The Dexter mirror image's Basic Attacks deal 25 (+0.25 Total Physical Attack) Physical Damage and trigger Claude's Attack Effects. Use Again: Claude switches places with the Dexter mirror image.",
           "cooldown": 13,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58570,7 +58571,7 @@
           "id": "mlbb:claude:skill:3",
           "name": "Blazing Duet",
           "kind": "active",
-          "description": "Claude and Dexter rapidly fire at nearby enemies for 3s, dealing 40 (+0.4 Total Physical Attack) Physical Damage to up to two enemies with each shot (counts as Basic Attack Damage). Claude also gains a 20 (+0.03 Total Physical Attack) shield each time the Ultimate deals damage to an enemy.",
+          "description": "Claude and Dexter rapidly fire at nearby enemies for 3s, dealing 40 (+0.4 Total Physical Attack) Physical Damage to up to two enemies with each shot (counts as Basic Attack Damage). Claude also gains a 20 (+0.03 Total Physical Attack)shield each time the Ultimate deals damage to an enemy.",
           "cooldown": 50,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58597,7 +58598,7 @@
         "health": 690,
         "attack": 105,
         "armor": 24,
-        "speed": 245,
+        "speed": 240,
         "range": 180,
         "attackRate": 1.65
       },
@@ -58626,7 +58627,7 @@
           "id": "mlbb:clint:skill:2",
           "name": "Trapping Recoil",
           "kind": "active",
-          "description": "Clint shoots a trap net in the target direction, slightly jumping back while dealing 140 (+0.3 Total Physical Attack) (+1.5 Total Magic Power) Physical Damage to the first enemy hit and immobilizing them for 1.2s. Successfully hitting an enemy reduces the cooldown of this skill by 40%.",
+          "description": "Clint shoots a trap net in the target direction, dashing backward while dealing 140 (+0.3 Total Physical Attack) (+1.5 Total Magic Power) Physical Damage to the first enemy hit and immobilizing them for 1.2s. Successfully hitting an enemy reduces the cooldown of this skill by 40%.",
           "cooldown": 10,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58634,7 +58635,7 @@
           "id": "mlbb:clint:skill:3",
           "name": "Grenade Bombardment",
           "kind": "active",
-          "description": "Clint launches a grenade in the target direction that explodes on the first enemy hit, dealing 280 (+1 Total Physical Attack) Physical Damage and slowing them by 50% for 0.5s. Clint gains a grenade charge every 10s (up to 3).",
+          "description": "Clint launches a grenade in the target direction. It explodes upon hitting the first enemy, dealing 280 (+1 Total Physical Attack) Physical Damage and slowing them by 50% for 0.5s. Clint gains 1 grenade charge every 10s (up to 3 charges).",
           "cooldown": 1.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58681,7 +58682,7 @@
           "id": "mlbb:cyclops:skill:1",
           "name": "Stardust Shock",
           "kind": "active",
-          "description": "Cyclops casts two Stardust Disks in the target direction, each dealing 240 (+0.6 Total Magic Power) Magic Damage to enemies in its path.",
+          "description": "Cyclops casts 2 Stardust Disks in the target direction, each dealing 240 (+0.6 Total Magic Power) Magic Damage to enemies in its path.",
           "cooldown": 7.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58697,7 +58698,7 @@
           "id": "mlbb:cyclops:skill:3",
           "name": "Star Power Lockdown",
           "kind": "active",
-          "description": "Cyclops creates a Planetary Sphere that tracks the target enemy hero or creep, dealing 500 (+1.2 Total Magic Power) Magic Damage and immobilizing them for 0.75-1.5s (scales with Planetary Sphere's travel distance).",
+          "description": "Cyclops creates a Planetary Sphere that tracks the target enemy hero or creep, dealing 500 (+1.2 Total Magic Power) Magic Damage and immobilizing them for 0.75 - 1.5s (scales with Planetary Sphere's travel distance).",
           "cooldown": 26,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58745,7 +58746,7 @@
           "id": "mlbb:diggie:skill:1",
           "name": "Auto Alarm Bomb",
           "kind": "active",
-          "description": "Diggie flings an owl alarm to the target location that remains stationary for 25s or until it reacts to the first enemy in range, chasing them and exploding upon collision. The explosion deals 350 (+1 Total Magic Power) Magic Damage to enemies hit and slows them by 30%. Diggie gains 2 stacks of Dangerous Sparks each time an enemy hero is hit by the explosion (up to 60 stacks), each stack increasing the skill's damage by 1%. He loses half the stacks upon death, but can gain 1 stack of Dangerous Sparks each time his skill hits an enemy hero when in egg form. Up to 5 owl alarms can exist at the same time.",
+          "description": "Diggie flings an owl alarm to the target location. It chases the first nearby enemy it detects and explodes on contact, dealing 350 (+1 Total Magic Power) Magic Damage to enemies hit and slowing them by 30%. If no enemies are nearby, it remains in place for 25s. Each enemy hero hit by an explosion grants Diggie 2 stacks of Dangerous Sparks. Each stack increases this skill's damage by 1%, up to 60 stacks. He loses half the stacks upon death. While in egg form, hitting an enemy hero with a skill grants 1 stack(s). Up to 5 owl alarms can exist at once.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58753,7 +58754,7 @@
           "id": "mlbb:diggie:skill:2",
           "name": "Reverse Time",
           "kind": "active",
-          "description": "Diggie marks the target enemy hero for 4s and pulls them back to their previous location after the duration ends, dealing 150 (+1 Total Magic Power) Magic Damage and briefly slowing them by 80%. If the enemy moves out of the circle, the pull will be triggered early.",
+          "description": "Diggie marks the target enemy hero for 4s. When the mark expires, the target is pulled back to where they were marked, taking 150 (+1 Total Magic Power) Magic Damage and being slowed by 80% for 0.8s. If the target moves out of the circle, they are pulled back early and take the damage immediately.",
           "cooldown": 15,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58771,6 +58772,69 @@
       "description": "Guard · Poke",
       "lore": "Scholars and thinkers from all over the world are known to finally gather at the city of Antoinerei. It is here where the commonly overlooked Diggie lives. Many don't take five seconds to look to Diggie due to his small frame, until they come upon his research in chronoscience. Diggie loves clocks, he believes that within these little mechanical toys lies many more yet to be discovered secrets. Through, the use of his \"Time Nest,\" Diggie can control the flow of time. He is also able to release his friends from the physical shackles of time, taking them along with him. Beware though, for if you anger him, be prepared for the taste of a Hoot Hoot \"Time Bomb!\" Diggie Species Anthropomorphic owl Nature Spirit Gender Male Age 15 Birthday July 11 Powers Time travel Time manipulation Control immunity and negativity removal Affiliations Eruditio Eruditio Rangers Relationships Dr. Rooney (master) Johnson, Chou, Beatrix, Bruno, Layla, Lolita, Ixia, Kimmy, Novaria, Nolan(companions) Alpha, Octavius, X.Borg (enemies) Did you know? He, Akai, Bane, Sun and Chip are the only anthropomorphous heroes in the game. His design is inspired by owls, symbolizing wisdom and intelligence. Diggie held the record for longest gap between hero release and new skin at almost 18 months (November 2017 - May 2019), but this record was later broken by Vale, who has not had a new skin ever since he was released in January 2019 (Cerulean Wind) and was offcialy announched in January 2021 (Kannagi). Diggie is the only hero where he can still be controlled by the player, even upon death. His in-game file name is \"digger\". Although Diggie description says it is a male, he is voiced by a female voice actor, Feena Glynn. His voicelines. \"I have a clumsy new apprentice called Einstein\", is a reference to a famous scientist named Albert Einstein. He has voicelines that break the fourth wall. Before the release of Marcel, Diggie was the only pure support hero whose primary abilities did not include healing.",
       "loreSource": "MLBBDex Lore (Mobile Legends Wiki, CC BY-SA)"
+    },
+    {
+      "id": "mlbb:dori",
+      "name": "Dori",
+      "game": "mlbb",
+      "gameLabel": "Mobile Legends: Bang Bang",
+      "title": "Shepherd of Smiles",
+      "image": "https://mlbbdex.com/visuels/heros/dori/portrait.webp",
+      "battleImage": "https://mlbbdex.com/visuels/heros/dori/illustrations/shepherd-of-smiles.webp",
+      "roles": [
+        "Mage"
+      ],
+      "attackType": "ranged",
+      "stats": {
+        "health": 690,
+        "attack": 125,
+        "armor": 24,
+        "speed": 245,
+        "range": 180,
+        "attackRate": 1.65
+      },
+      "abilities": [
+        "Timid Courage",
+        "Banner Twirl",
+        "Starlit Parade"
+      ],
+      "abilityDetails": [
+        {
+          "id": "mlbb:dori:skill:0",
+          "name": "Merry Mark",
+          "kind": "passive",
+          "description": "Dori's skill damage applies a mark to targets for 4.5s. Hitting a marked enemy with a skill again detonates the mark, dealing 215 (+15*Hero Level) (+1.1 Total Magic Power) extra Magic Damage. Each time Dori casts a skill, she gains 30% Movement Speed for 1s.",
+          "source": "MLBBDex / Mobile Legends Wiki"
+        },
+        {
+          "id": "mlbb:dori:skill:1",
+          "name": "Timid Courage",
+          "kind": "active",
+          "description": "Dori gains a 300 (+1.5 Total Magic Power) shield for 3s, knocking back nearby enemies and dealing 250 (+0.8 Total Magic Power) Magic Damage.",
+          "cooldown": 14,
+          "source": "MLBBDex / Mobile Legends Wiki"
+        },
+        {
+          "id": "mlbb:dori:skill:2",
+          "name": "Banner Twirl",
+          "kind": "active",
+          "description": "After a short delay, Dori deals 300 (+1.2 Total Magic Power) Magic Damage to enemies in a ring around her, slowing them by 15% for 1.5s.",
+          "cooldown": 3.5,
+          "source": "MLBBDex / Mobile Legends Wiki"
+        },
+        {
+          "id": "mlbb:dori:skill:3",
+          "name": "Starlit Parade",
+          "kind": "active",
+          "description": "After a short delay, Dori deals 360 (+1.5 Total Magic Power) Magic Damage to enemies in a large ring area, stunning them for 1s.",
+          "cooldown": 14,
+          "source": "MLBBDex / Mobile Legends Wiki"
+        }
+      ],
+      "source": "MLBBDex / Mobile Legends Wiki",
+      "sourceUrl": "https://mlbbdex.com/en/heroes/dori",
+      "description": "Poke · Control",
+      "lore": ""
     },
     {
       "id": "mlbb:dyrroth",
@@ -58802,14 +58866,14 @@
           "id": "mlbb:dyrroth:skill:0",
           "name": "Wrath of the Abyss",
           "kind": "passive",
-          "description": "When Dyrroth's Rage reaches 50%, he will enhance Burst Strike - Abyss Enhanced and Spectre Step - Abyss Enhanced. After each 2 Basic Attacks, Dyrroth will release Circle Strike, dealing (+160% Total Physical Attack) Physical Damage to enemies in the circle and regenerating [50 + 40% of the damage dealt HP] (Circle Strike doesn't have ATK Effect). Each time he hits an enemy hero, the CD of Burst Strike and Spectre Step will be decreased by 1 second.",
+          "description": "When Dyrroth's Rage reaches 50%, he enhances Burst Strike and Spectre Step. After every 2 Basic Attacks, Dyrroth releases a Circle Strike, dealing 125 (+0.75 Total Physical Attack) - 475 (+0.75 Total Physical Attack) (scales with level) Physical Damage to enemies in the circle (enhanced damage does not apply to turrets), and recovering 5% - 12% Max HP (scales with level, halved against minions or turrets). This strike does not trigger Attack Effect. Each time he damages an enemy, the cooldown of Burst Strike and Spectre Step is reduced by 1s. Dyrroth recovers 2% - 5% Rage per second (scales with level).",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:dyrroth:skill:1",
           "name": "Burst Strike",
           "kind": "active",
-          "description": "Dyrroth releases a burst strike in a designated direction. Each burst deals 240 (+0.6 Total Physical Attack) Physical Damage to enemies and slows them by 25% for 1.5s. (The damage decays against the same target and decreases to only 75% on minions.) Abyss Enhanced: Burst Strike has a longer range, deals 140% of the original damage, and its Slowing Effect is doubled.",
+          "description": "Dyrroth releases a burst strike in a designated direction. Each burst deals 200 (+0.7 Total Physical Attack) Physical Damage to enemies and slows them by 25% for 1.5s. (The damage decays against the same target and decreases to only 75% on minions.) Abyss Enhanced: Burst Strike has a longer range, deals 140% of the original damage, and its Slowing Effect is doubled.",
           "cooldown": 6,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58873,7 +58937,7 @@
           "id": "mlbb:edith:skill:1",
           "name": "Earth Shatter",
           "kind": "active",
-          "description": "After a 0.75s delay, Edith controls Phylax to launch an earth-shattering blow in a designated direction, dealing 225 (+0.1 Max HP) Physical Damage to enemies hit (deals 120% damage to minions) and knocking them airborne for 0.8s. This skill can only be interrupted by Suppression.",
+          "description": "After a 0.75s delay, Edith controls Phylax to launch an earth-shattering blow in a designated direction, dealing 210 (+0.1 Max HP) Physical Damage to enemies hit (deals 120% damage to minions) and knocking them airborne for 0.8s. This skill can only be interrupted by Suppression.",
           "cooldown": 8.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -58889,7 +58953,7 @@
           "id": "mlbb:edith:skill:3",
           "name": "Primal Wrath",
           "kind": "active",
-          "description": "Passive: When inside Phylax, Edith accumulates Wrath by dealing skill damage to enemies and taking damage (calculated before damage reduction). Active: Edith ejects herself forward from Phylax, knocking back nearby enemies and taking flight for up to 8s (gaining 30 Movement Speed). During this time, she gains new skills and can perform ranged Basic Attacks, each dealing 35 (+0.75 Total Physical Attack) (+0.25 Total Magic Power) Magic Damage. She also gains 350 (+0.05 Max HP) - 350 (+0.2 Max HP) extra shield, 50% - 150% extra Attack Speed, and 5% - 20% Hybrid Lifesteal based on accumulated Wrath, and converts each point of Extra Physical Defense and Extra Magic Defense into 3.5 Magic Power.",
+          "description": "Passive: When inside Phylax, Edith accumulates Wrath by dealing skill damage to enemies and taking damage (calculated before damage reduction). Active: Edith ejects herself forward from Phylax, knocking back nearby enemies and taking flight for up to 8s (gaining 30 Movement Speed). During this time, she gains new skills and can perform ranged Basic Attacks, each dealing 130 (+0.25 Total Magic Power) Magic Damage. She also gains 350 (+0.05 Max HP) - 350 (+0.2 Max HP) extra shield, 50% - 150% extra Attack Speed, and 5% - 20% Hybrid Lifesteal based on accumulated Wrath, and converts each point of Extra Physical Defense and Extra Magic Defense into 3.5 Magic Power.",
           "cooldown": 40,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -58946,7 +59010,7 @@
           "id": "mlbb:esmeralda:skill:2",
           "name": "Stardust Dance",
           "kind": "active",
-          "description": "Esmeralda waves Stardust and Frostmoon, dealing 240 (+0.6 Total Physical Attack) Physical Damage and 300 (+1.2 Total Magic Power) Magic Damage to nearby enemies. Each time she deals damage to a hero, the cooldown of Frostmoon Shield is reduced by 1.5s (damaging non-hero units grants a 0.5s reduction) and the enemy's Movement Speed is reduced by 20% for 1.5s.",
+          "description": "Esmeralda waves Stardust and Frostmoon, dealing 220 (+0.6 Total Physical Attack) Physical Damage and 280 (+1.2 Total Magic Power) Magic Damage to nearby enemies. Each time she deals damage to a hero, the cooldown of Frostmoon Shield is reduced by 1.5s (damaging non-hero units grants a 0.5s reduction) and the enemy's Movement Speed is reduced by 20% for 1.5s.",
           "cooldown": 4.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59018,7 +59082,7 @@
           "id": "mlbb:estes:skill:3",
           "name": "Blessing of Moon Goddess",
           "kind": "active",
-          "description": "Estes casts an enhanced Moonlight Immersion on himself and all nearby allied heroes, refreshing Moonlight Immersion on them and enhancing it for 8s. Enhanced Moonlight Immersion: Doubles the Instant Basic Healing and Hybrid Defense Increase, and heals the target for 1020 (+2.25 Total Magic Power) HP over time.",
+          "description": "Estes casts an enhanced Moonlight Immersion on himself and all nearby allied heroes, refreshing Moonlight Immersion on them and enhancing it for 8s. Enhanced Moonlight Immersion: Doubles initial healing and Hybrid Defense bonus, and heals the target for 1020 (+2.25 Total Magic Power) HP over time.",
           "cooldown": 55,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -59059,14 +59123,14 @@
           "id": "mlbb:eudora:skill:0",
           "name": "Superconductor",
           "kind": "passive",
-          "description": "Eudora's skills inflict Superconductor for 5s on non-minion units hit and can trigger additional effects against enemies affected by Superconductor.",
+          "description": "Eudora's skills inflict Superconductor for 5s on non-minion units hit. Her skills can trigger additional effects against enemies affected by Superconductor.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:eudora:skill:1",
           "name": "Forked Lightning",
           "kind": "active",
-          "description": "Eudora casts Forked Lightning in a fan-shaped area, dealing 275 (+1 Total Magic Power) Magic Damage (increased to 200% against minions) to enemies within. When hitting targets affected by Superconductor, Eudora forms a lightning chain with the target, gaining 40% Movement Speed during the chain for up to 1s. The lightning chain deals 10 (+0.04 Total Magic Power) Magic Damage over time and an additional 275 (+1 Total Magic Power) Magic Damage when it ends. If this hit lands, it reduces this skill's cooldown by 50%.",
+          "description": "Eudora casts Forked Lightning in a fan-shaped area, dealing 275 (+1 Total Magic Power) Magic Damage to enemies within (increased to 200% against minions). When hitting a target affected by Superconductor, Eudora links herself to the target with a lightning chain and gains 40% Movement Speed for up to 1s. The lightning chain deals 10 (+0.04 Total Magic Power) Magic Damage over time and an additional 275 (+1 Total Magic Power) Magic Damage when it ends. If the final hit lands, this skill's cooldown is reduced by 50%.",
           "cooldown": 5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59074,7 +59138,7 @@
           "id": "mlbb:eudora:skill:2",
           "name": "Ball Lightning",
           "kind": "active",
-          "description": "Eudora hurls an orb of lightning at the target enemy, reducing their Magic Defense by 10 for 1.8s, dealing 300 (+0.5 Total Magic Power) Magic Damage, and stunning them for 1s. If the target is affected by Superconductor, the lightning orb reduces nearby enemies' Magic Defense, deals AOE damage centered on the target, and stuns all nearby enemies.",
+          "description": "Eudora hurls an orb of lightning at the target enemy, dealing 300 (+0.5 Total Magic Power) Magic Damage, stunning them for 1s, and reducing their Magic Defense by 10 for 1.8s. If the target is affected by Superconductor, the lightning orb explodes, dealing 300 (+0.5 Total Magic Power) Magic Damage to the target and nearby enemies, stunning them for 1s, and reducing their Magic Defense by 10 for 1.8s.",
           "cooldown": 11,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59122,7 +59186,7 @@
           "id": "mlbb:fanny:skill:0",
           "name": "Air Superiority",
           "kind": "passive",
-          "description": "While flying, Fanny deals 10%-20% extra damage to enemies hit based on her flying speed and applies 1 stack of Prey Mark with each hit (up to 2 stacks). Her subsequent skill hits on marked enemy heroes restore 8 energy per stack. Energy restoration is reduced when multiple enemy heroes are hit within a short period.",
+          "description": "While flying, Fanny deals 10% - 20% extra damage to enemies hit based on her flying speed and applies 1 stack of Prey Mark with each hit (up to 2 stacks). Her subsequent skill hits on marked enemy heroes restore 8 energy per stack. Energy restoration is reduced when multiple enemy heroes are hit within a short period.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -59144,7 +59208,7 @@
           "id": "mlbb:fanny:skill:3",
           "name": "Cut Throat",
           "kind": "active",
-          "description": "Fanny leaps at the target enemy hero or Creep with her blades, dealing 400 (+2 Extra Physical Attack) Physical Damage. Each stack of Prey Mark on the target increases this damage by 30%.",
+          "description": "Fanny leaps at the target enemy hero or creep with her blades, dealing 400 (+2 Extra Physical Attack) Physical Damage. Each stack of Prey Mark on the target increases this damage by 30%.",
           "cooldown": 35,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -59172,7 +59236,7 @@
         "health": 770,
         "attack": 95,
         "armor": 27,
-        "speed": 240,
+        "speed": 245,
         "range": 180,
         "attackRate": 1.65
       },
@@ -59314,7 +59378,7 @@
           "id": "mlbb:franco:skill:0",
           "name": "Wasteland Force",
           "kind": "passive",
-          "description": "If Franco takes no damage for 5s, he gains 10% Movement Speed, recovers 1% Max HP per second, and begins gaining Wasteland Force (up to 10 stacks). Franco's next skill consumes all Wasteland Force stacks, increasing its damage by up to 150%.",
+          "description": "If Franco takes no damage for 5s, he gains 10% Movement Speed, recovers 2% Max HP per second, and begins gaining Wasteland Force (up to 10 stacks). Franco's next skill consumes all Wasteland Force stacks, increasing its damage by up to 150%.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -59322,7 +59386,7 @@
           "name": "Iron Hook",
           "kind": "active",
           "description": "Franco launches an Iron Hook in the target direction. The hook snags the first enemy unit hit, dealing 400 (+1 Total Physical Attack) Physical Damage and dragging them to him.",
-          "cooldown": 15,
+          "cooldown": 14,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -59357,8 +59421,8 @@
       "image": "https://mlbbdex.com/visuels/heros/fredrinn/portrait.webp",
       "battleImage": "https://mlbbdex.com/visuels/heros/fredrinn/illustrations/rogue-appraiser.webp",
       "roles": [
-        "Fighter",
-        "Tank"
+        "Tank",
+        "Fighter"
       ],
       "attackType": "melee",
       "stats": {
@@ -59456,7 +59520,7 @@
           "id": "mlbb:freya:skill:2",
           "name": "Valkyrie Slash",
           "kind": "active",
-          "description": "Freya charges forward and slashes, dealing 150 (+0.5 Total Physical Attack) Physical Damage and slowing enemies by 30% for 0.5s. This skill has no base cooldown but consumes 2 Sacred Orbs per cast. This skill deals 50% damage to creeps.",
+          "description": "Freya charges forward and slashes, dealing 130 (+0.5 Total Physical Attack) Physical Damage and slowing enemies by 30% for 0.5s. This skill has no base cooldown but consumes 2 Sacred Orbs per cast. This skill deals 70% damage to creeps.",
           "cooldown": 0.396,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59464,7 +59528,7 @@
           "id": "mlbb:freya:skill:3",
           "name": "Valkyrie Descent",
           "kind": "active",
-          "description": "Freya dives toward the target area, gaining Control Immunity. She deals 300 (+0.75 Total Physical Attack) Physical Damage to enemies along her path and in the landing area. Enemies hit are slowed by 40% for 2s. Upon landing, Freya enters the Valkyrie state for 10s and gains 30 Movement Speed. Her Basic Attacks deal 100 (+0.7 Total Physical Attack) Splash Damage (only the bonus Physical Damage can Crit).",
+          "description": "Freya dives toward the target area, gaining Control Immunity. She deals 300 (+0.75 Total Physical Attack) Physical Damage to enemies along her path and in the landing area. Enemies hit are slowed by 40% for 2s. Upon landing, Freya enters the Valkyrie state for 10s and gains 30 Movement Speed. Her Basic Attacks deal 100 (+0.6 Total Physical Attack) Splash Damage (only the bonus Physical Damage can Crit).",
           "cooldown": 60,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -59513,7 +59577,7 @@
           "id": "mlbb:gatotkaca:skill:1",
           "name": "Blast Iron Fist",
           "kind": "active",
-          "description": "Gatotkaca slams the ground, creating a shattered zone in the target direction while dealing 200 (+1.5 Total Magic Power) Magic Damage to enemies within. Enemies in the shattered zone will take 100 (+0.2 Total Magic Power) Magic Damage per second and be slowed by 30%.",
+          "description": "Gatotkaca slams the ground, dealing 200 (+1.5 Total Magic Power) Magic Damage to enemies in the target direction and leaving shattered ground. Enemies on the shattered ground take 100 (+0.2 Total Magic Power) Magic Damage per second and are slowed by 30%.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59521,7 +59585,7 @@
           "id": "mlbb:gatotkaca:skill:2",
           "name": "Unbreakable",
           "kind": "active",
-          "description": "Gatotkaca begins channeling, then sprints in the target direction with a battle cry, taunting enemies on the path to attack him, dealing 200 (+1 Total Magic Power) Magic Damage for 0.9 - 1.5s. The taunt duration and sprint distance scale with the channel time. Canceling the skill reduces 50% of the remaining cooldown.",
+          "description": "Gatotkaca begins channeling, then dashes in the target direction with a battle cry, dealing 200 (+1 Total Magic Power) Magic Damage to enemies on the path and taunting them for 0.9 - 1.5s. The taunt duration and sprint distance scale with the channel time. Canceling the skill reduces 50% of the remaining cooldown.",
           "cooldown": 12,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59529,7 +59593,7 @@
           "id": "mlbb:gatotkaca:skill:3",
           "name": "Avatar of the Guardian",
           "kind": "active",
-          "description": "Gatotkaca jumps to the target location, dealing 500 (+3 Total Magic Power) Magic Damage to nearby enemies and knocking them airborne for 1s. Enemies near the center of the area will be knocked airborne for a longer duration, while enemies on the fringes will be pulled to the center. The camera will move with the skill indicator but won't grant extra sight.",
+          "description": "Gatotkaca jumps to the target location, dealing 500 (+3 Total Magic Power) Magic Damage to enemies within and knocking them airborne for 1s. Enemies near the center are knocked airborne for longer, while those at the edge are pulled into the center. Dragging the skill indicator moves the camera with it but does not provide additional vision.",
           "cooldown": 54,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -59570,7 +59634,7 @@
           "id": "mlbb:gloo:skill:0",
           "name": "Stick, Stick",
           "kind": "passive",
-          "description": "Gloo's skills apply a stack of Sticky to enemies on hit, decreasing their Movement Speed by 4% for 6s (up to 5 stacks). Each Sticky stack on an attacker reduces their damage dealt to Gloo by 3%.",
+          "description": "Gloo's skills apply a stack of Sticky to enemies on hit, slowing them by 4% for 6s (up to 5 stacks). Sticky continuously reveals the target's position while at max stacks. Each Sticky stack on an attacker reduces their damage dealt to Gloo by 3%.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -59619,7 +59683,7 @@
         "health": 530,
         "attack": 105,
         "armor": 18,
-        "speed": 250,
+        "speed": 240,
         "range": 180,
         "attackRate": 1.65
       },
@@ -59640,7 +59704,7 @@
           "id": "mlbb:gord:skill:1",
           "name": "Mystic Projectile",
           "kind": "active",
-          "description": "Gord conjures a Mystic Orb that bounces in the target direction and explodes on the first enemy hit, dealing 225 (+0.65 Total Magic Power) Magic Damage to enemies in the area, while stunning them and revealing their locations for 1s.",
+          "description": "Gord conjures a Mystic Orb bouncing in the target direction. It explodes upon hitting the first enemy, dealing 225 (+0.65 Total Magic Power) Magic Damage to enemies in the area, revealing their positions, and stunning them for 1s.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59728,7 +59792,8 @@
       "source": "MLBBDex / Mobile Legends Wiki",
       "sourceUrl": "https://mlbbdex.com/en/heroes/granger",
       "description": "Burst · Finisher",
-      "lore": ""
+      "lore": "A bard, a famed Demon Hunter Granger, a demon hunter who walks the line between human and demon, always preferred to keep to himself. But if someone could enter his world, they would realize how terrifying it is—the incessant howls and shrill cries constantly deafening his ears and heart. When he draws his demon-devouring weapons and unleashes a hail of bullets, the agonizing howls of demons become a requiem playing in the depths of his soul. Only the intertwining of their death shrieks and the sound of gunfire can drown out the noise that torments him daily. Each shot fired by Granger is not only his performance against the Abyss, but also an expression of his lament. Sonata of Bullets An unnamed town on the edge of the Moniyan Empire is Granger's destination for this journey He walked quietly, the bright red scarf around his neck giving off an eerie aura. His skin was as pale as parchment, with a high collar covering half his face, revealing only a pair of somber eyes Granger made his way to the outskirts of town, fully aware of what was waiting for him. Although their deep growls were hard to catch, the ringing in his ears that he despises was getting louder Suddenly, a familiar melody caught Granger's attention. A child is sitting on the street, playing a tune on a flute. It's the \"Hymn of Light,\" a song he often heard when he was young. Granger's childhood was tragic, to say the least One night, his town was attacked by demons. With no place to run, Granger's parents hid him in a small space under the floorboards. As the demons broke in and dragged his parents away, their cries and the demonic snarls left an indelible shadow in his young heart. That memory turned into a constant ringing in his ears, torturing Granger night after night. The pain caused him to distance himself from others and he became increasingly reclusive. Until the day a beautiful and gentle melody calmed the ringing, like a warm hand across his heart, granting him a moment of peace that he had almost forgotten. For the first time, he stepped out of his chaotic world and looked up to see a priest playing the violin. \"What's the name of this piece?\" The priest took out a pen and paper from his pocket and wrote down the words \"Hymn of Light.\" It turned out that the priest was once the lead of the Monastery of Light's choir. It was his job to soothe the suffering hearts of the people with his voice. But years ago, when Alice infiltrated Lumina City and sent the city into chaos, the priest was struck by a demon and lost the ability to speak. But instead of wallowing in despair, he picked up the violin and continued to help others through music. Perhaps the violin's sound was too inviting. Granger came out of his world and followed the priest to the monastery. He even tried learning the violin but could only produce discordant noises. \"Looks like I don't have any talent,\" a discouraged Granger lamented. The priest smiled and showed him that true melody doesn't come from talent, but from the kindness and perseverance in one's heart, and in this aspect, he believed Granger had plenty. Granger, who failed to make much progress with music, showed exceptional talent in hunting demons. The church's leaders personally invited him to join the ranks of their demon hunters, even gifting him a specialized weapon—a pair of demon-devouring guns that could absorb demonic energy and convert it into special demon-slaying bullets. The few friends he had, including Alucard, invited him to hunt demons together, but Granger refused. Although the priest's music had healed his chaotic world, the night his parents died still remained in his heart like a permanent wound, bleeding at the slightest touch. The priest respected Granger's decision. He believed that even the deepest wounds could heal one day, and this introverted and gentle child would eventually accept the past and walk into a brighter future. But that day would never come. Dyrroth, the Prince of the Abyss, led his Abyssal legions through the Moonlit Forest to attack the Moniyan Empire. In response, the Church of Light recruited demon hunters to prepare for the oncoming war. Seeing Granger unsettled by this, the pri",
+      "loreSource": "MLBBDex Lore (Mobile Legends Wiki, CC BY-SA)"
     },
     {
       "id": "mlbb:grock",
@@ -59761,14 +59826,14 @@
           "id": "mlbb:grock:skill:0",
           "name": "Bastion of Stone",
           "kind": "passive",
-          "description": "Grock gains a shield equal to 14% Max HP and empowers the next Basic Attack to deal 4 (+0.02 Total Physical Defense)% target's Max HP Physical Damage (capped at 300 (+20*Hero Level) against non-hero units). Cooldown: 18s - 12s (decreases with level). This cooldown is reduced by 200% when near terrain. Grock's skills cannot be interrupted, and he gains 30 (+6*Hero Level)% extra Physical Defense while the shield is active.",
+          "description": "Grock gains a shield equal to 14% of his Max HP and empowers his next Basic Attack to deal 4 (+0.02 Total Physical Defense)% of the target's Max HP as Physical Damage (capped at 300 (+20*Hero Level) against non-hero units). Cooldown: 18s - 12s (decreases with level). This cooldown is reduced by 200% when near terrain. Grock's skills cannot be interrupted by any control effects, and he gains 30 (+6*Hero Level) extra Physical Defense while the shield is active.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:grock:skill:1",
           "name": "Mighty Swing",
           "kind": "active",
-          "description": "Grock strikes forward with massive force, dealing 240 (+1 Extra Physical Attack) Physical Damage. Enemies with obstacles behind them are knocked back into the obstacle, knocked airborne, and take 4 (+0.02 Total Physical Defense)% Max HP extra Physical Damage (capped at 300 (+20*Hero Level) against non-hero units). If there are no obstacles behind, enemies are only knocked back slightly.",
+          "description": "Grock strikes forward with massive force, dealing 240 (+1 Extra Physical Attack) Physical Damage to enemies. Enemies with an obstacle behind them are knocked back into it, knocked airborne, and take 4 (+0.02 Total Physical Defense)% of the target's Max HP as Physical Damage (capped at 300 (+20*Hero Level) against non-hero units). Without an obstacle behind them, enemies are only knocked back slightly.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59776,7 +59841,7 @@
           "id": "mlbb:grock:skill:2",
           "name": "Earthen Rampart",
           "kind": "active",
-          "description": "After a brief delay, Grock summons a stone wall in the target area, dealing 100 (+0.6 Extra Physical Attack) Physical Damage and knocking enemies towards him. Use Again: Cancel the wall early.",
+          "description": "After a brief delay, Grock summons a stone wall in the target area, dealing 100 (+0.6 Extra Physical Attack) Physical Damage to enemies within and knocking them toward him. Use Again: Grock removes the wall early.",
           "cooldown": 14,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59784,7 +59849,7 @@
           "id": "mlbb:grock:skill:3",
           "name": "Tectonic Charge",
           "kind": "active",
-          "description": "Grock charges forward and gains Control Immunity, dealing 100 (+0.5 Total Physical Attack) Physical Damage to enemies in his path. Upon hitting terrain, he immediately stops and triggers a massive explosion that knocks nearby enemies airborne for 1s and deals 650 (+3 Total Physical Attack) Physical Damage. If this skill doesn't hit terrain, 50% of its cooldown is refunded.",
+          "description": "Grock charges forward with Control Immunity, dealing 100 (+0.5 Total Physical Attack) Physical Damage to enemies in his path. Upon hitting terrain, he immediately stops and triggers a massive explosion, dealing 650 (+3 Total Physical Attack) Physical Damage to nearby enemies and knocking them airborne for 1s. If this skill does not hit terrain, 50% of its cooldown is refunded.",
           "cooldown": 55,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -59832,7 +59897,7 @@
           "id": "mlbb:guinevere:skill:1",
           "name": "Energy Wave",
           "kind": "active",
-          "description": "Guinevere releases an energy orb in the target direction, dealing 300 (+1.25 Total Magic Power) Magic Damage and slowing enemies by 25% for 1.2s. Successfully hitting an enemy reduces all her skill cooldowns by 1s.",
+          "description": "Guinevere releases an energy orb in the target direction, dealing 280 (+1.25 Total Magic Power) Magic Damage and slowing enemies by 25% for 1.2s. Successfully hitting an enemy reduces all her skill cooldowns by 1s.",
           "cooldown": 4,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59889,7 +59954,7 @@
           "id": "mlbb:gusion:skill:0",
           "name": "Dagger Specialist",
           "kind": "passive",
-          "description": "Each skill cast adds a rune to Gusion's dagger (stacks up to 4 times). Each stack enhances Gusion's next Basic Attack to deal additional damage equal to 3% of the target's Max HP and recover 50 (+0.25 Total Magic Power) HP for himself.",
+          "description": "Each skill cast adds a rune to Gusion's dagger (up to 4 stacks). Each stack enhances Gusion's next Basic Attack to deal extra damage equal to 3% of the target's Max HP. The attack also recovers 50 (+0.25 Total Magic Power) HP for Gusion per stack.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -59904,7 +59969,7 @@
           "id": "mlbb:gusion:skill:2",
           "name": "Shadowblade Slaughter",
           "kind": "active",
-          "description": "Gusion throws a volley of daggers in the target direction, each dealing 100 (+0.4 Total Magic Power) Magic Damage to enemies hit and slowing them by 6% for 2s (when hit by multiple daggers, the slow effect can stack up to 30%). Use Again: Gusion recalls the daggers, each dealing 65 (+0.4 Total Magic Power) Magic Damage to enemies in its path.",
+          "description": "Gusion throws a volley of daggers forward, each dealing 100 (+0.4 Total Magic Power) Magic Damage to enemies hit and slowing them by 6% for 2s (when hit by multiple daggers, the slow effect can stack up to 30%). Use Again: Gusion recalls the daggers, each dealing 65 (+0.4 Total Magic Power) Magic Damage to enemies in its path.",
           "cooldown": 9,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59912,7 +59977,7 @@
           "id": "mlbb:gusion:skill:3",
           "name": "Incandescence",
           "kind": "active",
-          "description": "Gusion dashes to the target location, resetting the cooldowns of Sword Spike and Shadowblade Slaughter. If Shadowblade Slaughter was cast once before the reset, Gusion can throw another five daggers on his next Shadowblade Slaughter cast, and recall a total of ten daggers afterward. Use Again: Gusion dashes a short distance in the target direction.",
+          "description": "Gusion dashes to the target location, resetting the cooldowns of Sword Spike and Shadowblade Slaughter. If Shadowblade Slaughter was cast once before the reset, Gusion can throw another 5 daggers on his next Shadowblade Slaughter cast, and recall a total of 10 daggers afterward. Use Again: Gusion dashes a short distance in the target direction.",
           "cooldown": 24,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -59953,7 +60018,7 @@
           "id": "mlbb:hanabi:skill:0",
           "name": "Ninjutsu: Petal Barrage",
           "kind": "passive",
-          "description": "Hanabi's Basic Attacks and skills launch Petal Blades upon hitting a target, dealing 30% damage and bouncing up to 4 times to nearby enemies. Petal Blades launched by Basic Attacks inherit Attack Effects. If bounces from the same Basic Attack or skill hit the same target multiple times, subsequent bounces deal 30% less damage.",
+          "description": "Hanabi's Basic Attacks and skills launch Petal Blades upon hitting an enemy. The blades bounce to nearby enemies up to 4 times, dealing 30% damage per bounce (Basic Attack bounces can trigger attack effects). If bounces from the same Basic Attack or skill hit the same target multiple times, each subsequent hit deals 30% less damage to that target.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -59968,7 +60033,7 @@
           "id": "mlbb:hanabi:skill:2",
           "name": "Ninjutsu: Soul Scroll",
           "kind": "active",
-          "description": "Hanabi fires the energy Kunai in the targeted direction, dealing 350 (+0.8 Total Physical Attack) Physical Damage to enemies along the way and reducing their Movement Speed by 60% for 1s. Enemy units hit will also be marked, allowing Hanabi's next Bounce Damage from Basic Attacks to deal 30 (+1 Total Physical Attack) Physical Damage on them with no damage decay.",
+          "description": "Hanabi fires an energy Kunai in the target direction, dealing 350 (+0.8 Total Physical Attack) Physical Damage to the target and slowing them by 60% for 1s. Enemy units hit are also marked. Hanabi's next Basic Attack bounce deals 30 (+1 Total Physical Attack) Physical Damage to marked targets without damage decay.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -59976,7 +60041,7 @@
           "id": "mlbb:hanabi:skill:3",
           "name": "Forbidden Jutsu: Higanbana",
           "kind": "active",
-          "description": "Hanabi throws Higanbana in the targeted direction, dealing 300 (+0.5 Total Physical Attack) Physical Damage to the first enemy hero hit and immobilizing them for 0.8s. After 1s, Higanbana will bloom at the location of the first hit, dealing 300 (+0.5 Total Physical Attack) Physical Damage to nearby enemies. Subsequent hits on the same target decay to 30% damage.",
+          "description": "Hanabi throws Higanbana in the target direction, dealing 300 (+0.5 Total Physical Attack) Physical Damage to enemy heroes hit and immobilizing them for 0.8s. After 1s, Higanbana blooms at the location of each target hit. The first bloom deals 300 (+0.5 Total Physical Attack) Physical Damage to enemies in the area. Damage from each subsequent bloom is reduced to 30%.",
           "cooldown": 40,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -60024,7 +60089,7 @@
           "id": "mlbb:hanzo:skill:1",
           "name": "Ninjutsu: Demon Feast",
           "kind": "active",
-          "description": "The skill can only be used on targets with max stacks of Dark Ninjutsu. When targeting a creep, Hanzo will immediately devour it and digest it over a period of time to recover 20% HP. When targeting the Turtle, Lord, or enemy heroes, he deals 600 (+1.2 Extra Physical Attack) Physical Damage, recovers 150 (+0.8 Total Physical Attack) HP, and reduces this skill's cooldown by 60%.",
+          "description": "Hanzo can only cast this skill on targets with max Dark Ninjutsu stacks. If the target is a common creep, he devours it, then recovers 20% Max HP HP after digesting it over time. Against the Turtle, Lord, or enemy heroes, Hanzo deals 600 (+1.2 Extra Physical Attack) Physical Damage and recovers 150 (+0.8 Total Physical Attack) HP. This also reduces the skill's cooldown by 60%.",
           "cooldown": 30,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60032,7 +60097,7 @@
           "id": "mlbb:hanzo:skill:2",
           "name": "Ninjutsu: Dark Mist",
           "kind": "active",
-          "description": "Hanzo dashes in the target direction, leaving dark mist in front that deals 90 (+0.45 Extra Physical Attack) Physical Damage to enemies in the area every 0.5s, up to 5 times (this damage counts as Basic Attack damage but cannot Crit). The dark mist slows enemies in the area by 40% and grants Hanzo 20% Movement Speed.",
+          "description": "Hanzo dashes in the target direction, leaving dark mist in front that deals 90 (+0.45 Extra Physical Attack) Physical Damage to enemies in the area every 0.5s, up to 5 times (this damage counts as Basic Attack damage but cannot Crit). The Dark Mist slows enemies in the area by 40% and grants Hanzo 20% Movement Speed.",
           "cooldown": 10,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60146,14 +60211,14 @@
           "id": "mlbb:harley:skill:0",
           "name": "Magic Master",
           "kind": "passive",
-          "description": "Harley's mastery of magic allows his Basic Attacks and skills to reduce the enemy's Magic Defense by 2 and increase his Attack Speed by 5% - 10% (scales with hero level) for 3s on hit. This effect stacks up to 10 times. Harley's Basic Attacks deal 60 (+0.5 Total Physical Attack)(+0.6 Total Magic Power) Magic Damage.",
+          "description": "Harley's mastery of magic allows his Basic Attacks and skills to reduce the enemy's Magic Defense by 2 and increase his Attack Speed by 5% - 10% (scales with hero level) for 3s on hit. This effect stacks up to 10 times. Harley's Basic Attacks deal 60 (+0.5 Total Physical Attack) - (+0.6 Total Magic Power) Magic Damage.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:harley:skill:1",
           "name": "Poker Trick",
           "kind": "active",
-          "description": "Harley throws 3 waves of cards, 3 cards per wave. Each card deals 120 (+0.25 Total Magic Power) Magic Damage to enemies. After the same target is hit 3 time(s), the damage will decay to 50% on subsequent hits.",
+          "description": "Harley throws 3 waves of cards, 3 cards per wave. Each card deals 120 (+0.25 Total Magic Power) Magic Damage to enemies. After 3 hits on the same target, subsequent damage is reduced to 50%.",
           "cooldown": 6,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60161,7 +60226,7 @@
           "id": "mlbb:harley:skill:2",
           "name": "Space Escape",
           "kind": "active",
-          "description": "Harley blinks in the designated direction, leaving a magic hat at his starting location. His Movement Speed increases by 60% for 2s, then rapidly decays to normal over 4s. Use Again: Return to the hat's location.",
+          "description": "Harley blinks in the target direction, leaving a magic hat at his starting location. He gains 60% Movement Speed for 4s, which rapidly decays to 15% over 2s. Use Again: Harley returns to the hat's location.",
           "cooldown": 9,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60169,7 +60234,7 @@
           "id": "mlbb:harley:skill:3",
           "name": "Deadly Magic",
           "kind": "active",
-          "description": "Harley casts a magic ring of fire at an enemy hero, dealing 200 (+0.6 Total Magic Power) Magic Damage and a 40% slow effect that decays to 15% after 1.5s. The ring will stay around the target, during which Harley can hit the ring to damage the target. The ring will explode after 4s, dealing Magic Damage equal to 200 (+0.5 Total Magic Power) plus 30% of the damage taken by the target while the ring was active.",
+          "description": "Harley casts a magic ring of fire on an enemy hero, dealing 200 (+0.6 Total Magic Power) Magic Damage and slowing them by 40%. The effect decays to 15% after 1.5s. The ring surrounds the target, and Harley's skills can hit it to damage the target. After 4s, the ring explodes, dealing 200 (+0.5 Total Magic Power) plus 30% of the damage the target took while the ring was active as Magic Damage.",
           "cooldown": 36,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -60209,14 +60274,14 @@
           "id": "mlbb:hayabusa:skill:0",
           "name": "Ninjutsu: Trace of Shadow",
           "kind": "passive",
-          "description": "Hayabusa's attacks apply a stack of Shadow Mark on hit (up to 4 stacks). Each stack lasts 6s and increases Hayabusa's damage to the enemy by 5%.",
+          "description": "Hayabusa's attacks apply 1 stack of Shadow Mark on hit (up to 4 stacks). Each stack lasts 6s and increases Hayabusa's damage to the enemy by 5%.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:hayabusa:skill:1",
           "name": "Ninjutsu: Phantom Shuriken",
           "kind": "active",
-          "description": "Passive: Hayabusa permanently gains 3% Spell Vamp. Active: Hayabusa throws three returning shurikens in the target direction, each dealing 220 (+0.75 Extra Physical Attack) Physical Damage to enemies hit and slowing them by 35% for 2s. Subsequent hits on the same enemy deal 70% less damage (only 50% less to creeps). He also restores 10 Energy when hitting non-minion enemies.",
+          "description": "Passive: Hayabusa permanently gains 3% Spell Vamp. Active: Hayabusa throws 3 returning shurikens in the target direction, each dealing 220 (+0.75 Extra Physical Attack) Physical Damage to enemies hit and slowing them by 35% for 2s. Subsequent hits on the same enemy deal 70% less damage (only 50% less to creeps). He also restores 10 Energy when hitting non-minion enemies.",
           "cooldown": 4,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60224,7 +60289,7 @@
           "id": "mlbb:hayabusa:skill:2",
           "name": "Ninjutsu: Quad Shadow",
           "kind": "active",
-          "description": "Hayabusa dashes in the target direction and releases four phantoms that travel in separate directions. The phantoms will remain at the end of their paths or attach themselves to the first enemy hero hit, dealing 130 (+0.3 Extra Physical Attack) Physical Damage and slowing them by 40% for 2s. Hayabusa will immediately stop if he hits an enemy hero during the dash. Use Again: Hayabusa teleports to a phantom's location and reduces the cooldown of Ninjutsu: Phantom Shuriken by 1s. If the phantom is attached to an enemy hero, he also deals 130 (+0.3 Extra Physical Attack) Physical Damage to the enemy.",
+          "description": "Hayabusa dashes in the target direction and releases 4 phantoms that travel in separate directions. Each phantom remains at the end of its path or attaches to the first enemy hero it hits, dealing 130 (+0.3 Extra Physical Attack) Physical Damage and slowing them by 40% for 2s. Hayabusa stops upon hitting an enemy hero during the dash. Use Again: Hayabusa teleports to a phantom's location, reducing Ninjutsu: Phantom Shuriken's cooldown by 1s. If the phantom is attached to an enemy hero, he deals 130 (+0.3 Extra Physical Attack) Physical Damage to that enemy.",
           "cooldown": 16,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60232,7 +60297,7 @@
           "id": "mlbb:hayabusa:skill:3",
           "name": "Ougi: Shadow Kill",
           "kind": "active",
-          "description": "Hayabusa blends into the shadows and launches 6 single-target attacks on enemies in the area, each dealing 130 (+0.3 Extra Physical Attack) Physical Damage. The attacks prioritize enemies with Shadow Mark and each will consume a mark to deal 90 (+0.4 Extra Physical Attack) extra Physical Damage. Shadow Kill does not apply Shadow Mark.",
+          "description": "Hayabusa blends into the shadows and launches 6 single-target attacks at enemies in the area, each dealing 130 (+0.3 Extra Physical Attack) Physical Damage. The attacks prioritize enemies with Shadow Mark. Each attack consumes 1 mark from its target to deal 90 (+0.4 Extra Physical Attack) extra Physical Damage. Shadow Kill does not apply additional Shadow Mark or benefit from Shadow Mark's damage bonus.",
           "cooldown": 40,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -60272,14 +60337,14 @@
           "id": "mlbb:helcurt:skill:0",
           "name": "Shadow of Styx",
           "kind": "passive",
-          "description": "Helcurt remains in Prowler state until spotted by the enemy team, gaining 15% extra Movement Speed, and continuously regenerating (+0.3 Total Physical Attack) HP if he has not dealt any damage. He gains 50% extra Attack Speed and 50% extra Movement Speed (decreasing over time) for 4s upon being spotted and leaves Prowler state 0.75s later. Any hero killed after being hit by Helcurt leaves a dark fog that explodes and spreads with a cooldown of 10s. Helcurt Conceals himself while within the dark fog.",
+          "description": "Helcurt enters the Prowler state while out of enemies' sight range, gaining 15% Movement Speed and recovering (+0.3 Total Physical Attack) HP per second while not dealing damage. Upon entering enemies' sight range, Helcurt gains 50% Movement Speed that gradually decays and 50% Attack Speed for 4s. He leaves the Prowler state after 0.75s. When an enemy hero dies after taking damage from Helcurt, a spreading Dark Fog forms at their location. Helcurt becomes Concealed within the Dark Fog. Cooldown: 10s.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:helcurt:skill:1",
           "name": "Hidden Terror",
           "kind": "active",
-          "description": "Passive: When Helcurt is in the Prowler state, Terrify also affects enemy heroes hit and briefly reveals them. Its cooldown decreases 3 times as fast as normal. Active: Helcurt blinks to the target location and deals 150 (+0.7 Total Physical Attack) Physical Damage to enemies in the area, reducing their Movement Speed by 60% for 0.75s.",
+          "description": "Passive: When Helcurt is in the Prowler state, this skill's cooldown counts down at 3 times the normal rate. Enemies hit are Terrified and briefly revealed. Active: Helcurt blinks to the target location, dealing 150 (+0.7 Total Physical Attack) Physical Damage to enemies in the area and slowing them by 60% for 0.75s.",
           "cooldown": 15,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60287,7 +60352,7 @@
           "id": "mlbb:helcurt:skill:2",
           "name": "Deadly Stinger",
           "kind": "active",
-          "description": "Passive: Helcurt gains 1 Deadly Stinger for every 1.5s spent in Prowler state or on each Basic Attack. Up to 5 Deadly Stingers can be stored. Active: Helcurt fires all Deadly Stingers forward, each dealing 180 (+0.5 Extra Physical Attack) Physical Damage to enemies (minions and creeps take only 70% of the damage). Deadly Stinger counts as a Basic Attack but cannot Crit.",
+          "description": "Passive: While Helcurt is in the Prowler state, he gains 1 Deadly Stinger every 1.5s and with each Basic Attack. He can store up to 5 Deadly Stingers. Active: Helcurt fires all Deadly Stingers forward, each dealing 180 (+0.5 Extra Physical Attack) Physical Damage to enemies (damage against minions and creeps is reduced to 70%). Deadly Stinger counts as a Basic Attack but cannot Crit.",
           "cooldown": 4,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60295,7 +60360,7 @@
           "id": "mlbb:helcurt:skill:3",
           "name": "Dark Night Falls",
           "kind": "active",
-          "description": "Helcurt summons the Dark Night, reducing all enemies' sight range and blocking ally vision sharing for 3s. During Dark Night, Helcurt gains 40% extra Movement Speed. The Dark Night makes it easier for Helcurt to leave enemies' sight range.",
+          "description": "Helcurt summons the Dark Night, reducing all enemies' sight range and blocking ally vision sharing for 3s. During this time, Helcurt gains 40% Movement Speed. The Dark Night makes it easier for Helcurt to leave enemies' sight range.",
           "cooldown": 60,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -60337,7 +60402,7 @@
           "id": "mlbb:hilda:skill:0",
           "name": "Blessing of Wilderness",
           "kind": "passive",
-          "description": "Hilda recovers 2% HP per second while in the bush. Entering a bush enhances her next Basic Attack, which deals 110 (+1.3 Total Physical Attack)(+12*Hero Level) Physical Damage to the target, reduces the target's Movement Speed by 40%, and deals 40 (+1 Total Physical Attack)(+10*Hero Level) Physical Damage to enemies behind the target. After using the enhanced Basic Attack, this effect enters a 6s cooldown. Hilda's Basic Attack and skills apply a Wilderness Mark on hit, which lasts up to 4s and stacks up to 6 times. Each stack reduces the enemy hero's Hybrid Defense by 3%.",
+          "description": "Hilda recovers 2% Max HP per second while in a bush. Entering a bush enhances her next Basic Attack, which deals 110 (+1.3 Total Physical Attack)(+12*Hero Level) Physical Damage to the target, reduces their Movement Speed by 40%, and deals 40 (+1 Total Physical Attack)(+10*Hero Level) Physical Damage to enemies behind the target. After using the enhanced Basic Attack, this effect enters a 6s cooldown. Hilda's Basic Attack and skills apply 1 stack of Wilderness Mark on hit. The mark lasts 4s and stacks up to 6 times. Each stack reduces the enemy hero's Hybrid Defense by 3%.",
           "cooldown": 6,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60353,7 +60418,7 @@
           "id": "mlbb:hilda:skill:2",
           "name": "Art of Hunting",
           "kind": "active",
-          "description": "Hilda locks onto an enemy target, dealing 200 (+0.9 Total Physical Attack) Physical Damage per hit. This skill can be cast up to 3 times. The 2nd attack deals extra damage to nearby enemies. The 3rd attack deals damage to the target and nearby enemies, knocking them back briefly.",
+          "description": "Hilda locks onto and strikes the target enemy, dealing 200 (+0.9 Total Physical Attack) Physical Damage. This skill can be cast up to 3 times. The 2nd cast deals extra damage to enemies around the target. The 3rd cast deals extra damage and knocks back the target and nearby enemies.",
           "cooldown": 7,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60471,7 +60536,7 @@
           "id": "mlbb:hylos:skill:1",
           "name": "Law and Order",
           "kind": "active",
-          "description": "Hylos gains 50% Movement Speed and causes his next Basic Attack within 3s to deal 300 (+0.8 Total Magic Power) Magic Damage to the target, knocking back and stunning them for 1s. The extra Movement Speed rapidly decays over the duration and vanishes after the next Basic Attack.",
+          "description": "Hylos gains 50% Movement Speed that rapidly decays over 3s. During this time, his next Basic Attack deals 300 (+0.8 Total Magic Power) Magic Damage to the target, knocking them back and stunning them for 1s. The Movement Speed boost ends after the attack.",
           "cooldown": 12,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60479,7 +60544,7 @@
           "id": "mlbb:hylos:skill:2",
           "name": "Ring of Punishment",
           "kind": "active",
-          "description": "Hylos releases the Ring of Punishment, dealing 100 (+0.2 Total Magic Power) Magic Damage to nearby enemies per second while slowing them by 4% and reducing their Attack Speed by 7.5% for 2.5s (up to 8 stacks). Each stack also increases the enemy's damage taken from the Ring of Punishment by 5%. The Ring of Punishment consumes 30 Mana per second when it's active. Use Again: Hylos cancels the Ring of Punishment.",
+          "description": "Hylos releases the Ring of Punishment, dealing 100 (+0.2 Total Magic Power) Magic Damage to nearby enemies per second and reducing their Movement Speed by 4% and Attack Speed by 7.5% for 2.5s (up to 8 stacks). Each stack increases Ring of Punishment's damage by 5%. While active, it consumes 30 Mana per second. Use Again: Cancels the Ring of Punishment.",
           "cooldown": 1,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60487,7 +60552,7 @@
           "id": "mlbb:hylos:skill:3",
           "name": "Glorious Pathway",
           "kind": "active",
-          "description": "Hylos creates a huge pathway in the target direction, reducing enemies' Movement Speed by 75% for 1s. The pathway lasts 6s. When on the pathway, Hylos gains Slow Immunity and recovers 3% Max HP per second. Allied heroes moving along the pathway gain 60% extra Movement Speed, while enemy heroes on the pathway will be slowed by 25%.",
+          "description": "Hylos creates a huge pathway in the target direction, reducing enemies' Movement Speed by 75% for 1s. The pathway lasts 6s. While on the pathway, Hylos gains Slow Immunity and recovers 3% Max HP per second. Allied heroes moving in the pathway's direction gain 60% extra Movement Speed, while enemy heroes moving on it are slowed by 25%.",
           "cooldown": 40,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -60578,7 +60643,7 @@
         "health": 690,
         "attack": 105,
         "armor": 24,
-        "speed": 250,
+        "speed": 240,
         "range": 180,
         "attackRate": 1.65
       },
@@ -60655,14 +60720,14 @@
           "id": "mlbb:jawhead:skill:0",
           "name": "Mecha Suppression",
           "kind": "passive",
-          "description": "Each time Jawhead deals damage to an enemy hero or a Creep, he inflicts a stack of Mecha Suppression on them for 3s (up to 6 stacks). Each stack of Mecha Suppression increases all damage dealt to the target by 2% (limited to 50% for Creeps).",
+          "description": "Each time Jawhead deals damage to an enemy hero or a creep, he applies a stack of Mecha Suppression for 3s (up to 6 stacks). Each stack increases all damage dealt to the target by 2% (reduced to 50% against creeps).",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:jawhead:skill:1",
           "name": "Smart Missiles",
           "kind": "active",
-          "description": "Jawhead launches up to 12 missiles at random nearby enemies over 5s, each missile dealing 135 (+0.3 Total Physical Attack) Physical Damage to the enemy hit.",
+          "description": "Jawhead launches up to 12 missiles at random nearby enemies over 5s. Each missile deals 115 (+0.5 Total Physical Attack) Physical Damage to the enemy hit.",
           "cooldown": 5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60670,7 +60735,7 @@
           "id": "mlbb:jawhead:skill:2",
           "name": "Ejector",
           "kind": "active",
-          "description": "Jawhead gains 30% Movement Speed and a 500 (+1.0 Total Physical Attack) shield for 5s. Use Again: Jawhead flings the nearest unit (prioritizes heroes) to the target location, dealing 300 (+0.8 Total Physical Attack) Physical Damage to enemies in the area and stunning them for 0.5s. Can be used on allied heroes and they will not take damage.",
+          "description": "Jawhead gains 30% Movement Speed and a 500 (+1.0 Total Physical Attack) shield for 5s. Use Again: Jawhead flings the nearest unit (prioritizes heroes) to the target location. This deals 300 (+0.8 Total Physical Attack) Physical Damage to the target and enemies around it, stunning them for 0.5s. Can be used on allied heroes, who will not take damage.",
           "cooldown": 15,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60678,7 +60743,7 @@
           "id": "mlbb:jawhead:skill:3",
           "name": "Unstoppable Force",
           "kind": "active",
-          "description": "Jawhead charges into the target enemy hero, dealing 350 (+1.5 Total Physical Attack) Physical Damage and briefly stunning them. Enemies around the target are knocked back and dealt the same amount of damage. Jawhead is immune to control effects during the charge.",
+          "description": "Jawhead charges into the target enemy hero, dealing 350 (+1.5 Total Physical Attack) Physical Damage and stunning them for 0.2s. Enemies around the target are knocked back and dealt the same amount of damage. Jawhead is immune to control effects during the charge",
           "cooldown": 35,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -60735,7 +60800,7 @@
           "id": "mlbb:johnson:skill:2",
           "name": "Electromagnetic Waves",
           "kind": "active",
-          "description": "Johnson raises his shield, continuously dealing 120 (+0.6 Total Magic Power) Magic Damage to enemies in a fan-shaped area in the target direction, reducing their Movement Speed and Magic Defense by 10% (stacks up to 3 times) for 2s. While his shield is raised, Johnson can perform Basic Attacks and cast skills.",
+          "description": "Johnson raises his shield, continuously dealing 120 (+0.6 Total Magic Power) Magic Damage to enemies in a fan-shaped area in the target direction. Each hit reduces their Movement Speed by 10% and Magic Defense by 10% for 2s (up to 3 stacks). While holding up his shield, Johnson can still use Basic Attacks and skills.",
           "cooldown": 10,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60743,7 +60808,7 @@
           "id": "mlbb:johnson:skill:3",
           "name": "Full Throttle",
           "kind": "active",
-          "description": "Passive: Johnson's Physical Defense is increased by 10%. Active: Johnson transforms into a car. Nearby allied heroes can use Hop In to ride with him (only 1 at a time). When the car hits an enemy hero, it explodes and deals 300 (+2.4 Total Physical Defense)–450 (+3.6 Total Physical Defense) Magic Damage to nearby enemies, stunning them for 0.5–1s (scales with driving time). It also creates an electrified zone at the location that continuously deals 60 (+0.2 Total Magic Power) Magic Damage and slows enemies within. Johnson's location is revealed to enemies for 3s when he casts this skill.",
+          "description": "Passive: Johnson's Physical Defense is increased by 10%. Active: Johnson transforms into a car. Nearby allied heroes can use Hop In to ride with him (only 1 at a time). When the car hits an enemy hero, it explodes and deals 300 (+2.4 Total Physical Defense)–450 (+3.6 Total Physical Defense) Magic Damage to nearby enemies, stunning them for 0.5–1s (scales with driving time). It also creates an electrified zone at the location that continuously deals 60 (+0.2 Total Magic Power) Magic Damage and slows enemies within. Johnson's location is revealed to enemies for 5s when he casts this skill.",
           "cooldown": 36,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -60986,7 +61051,7 @@
           "id": "mlbb:kagura:skill:1",
           "name": "Seimei Umbrella Open",
           "kind": "active",
-          "description": "Kagura sends the Seimei Umbrella to the target location, dealing 365 (+1.05 Total Magic Power) Magic Damage to enemies in its path and slowing them by 60% for 0.5s. The Umbrella will automatically return to Kagura when she's too far away. This skill deals 130% damage to non-hero enemies.",
+          "description": "Kagura sends the Seimei Umbrella to the target location, dealing 365 (+1.05 Total Magic Power) Magic Damage to enemies in its path and slowing them by 60% for 0.5s. The Umbrella automatically returns to Kagura when she moves too far away from it. This skill deals 130% damage to non-hero enemies.",
           "cooldown": 5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -60994,7 +61059,7 @@
           "id": "mlbb:kagura:skill:2",
           "name": "Rasho Umbrella Flee",
           "kind": "active",
-          "description": "Kagura removes all debuffs on her and leaps in the target direction, while leaving the Seimei Umbrella behind.",
+          "description": "Kagura removes all debuffs and leaps in the target direction, leaving the Seimei Umbrella behind.",
           "cooldown": 12,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61042,14 +61107,14 @@
           "id": "mlbb:kaja:skill:0",
           "name": "Wings of Lightning",
           "kind": "passive",
-          "description": "Kaja's skill damage applies the Paralysis effect to enemy units, briefly slowing heroes or summoned units and reducing their damage by 8% for 5s.",
+          "description": "Kaja's skill damage applies Paralysis to heroes and summoned units. This briefly slows them and reduces their damage output by 8% for 5s.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:kaja:skill:1",
           "name": "Ring of Order",
           "kind": "active",
-          "description": "Kaja summons a ring of Primal Lightning that expands and returns to him. Enemies hit take 160 (+0.7 Total Magic Power) Magic Damage and recover 78 (+0.45 Total Magic Power) HP to Kaja. Healing from subsequent hits is reduced to 33%.",
+          "description": "Kaja summons a ring of Primal Lightning that expands and returns to him. Enemies hit take 160 (+0.7 Total Magic Power) Magic Damage, and Kaja recovers 78 (+0.45 Total Magic Power) HP after each hit. Healing from subsequent hits is reduced to 33%.",
           "cooldown": 5.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61057,7 +61122,7 @@
           "id": "mlbb:kaja:skill:2",
           "name": "Soaring Wings",
           "kind": "active",
-          "description": "Kaja dashes to the target area, gaining Control Immunity during the dash. On arrival, he deals 250 (+1.2 Total Magic Power) Magic Damage, knocking back and stunning nearby enemies for 0.5s, then enters the Soaring state. The Soaring state lasts 6.6s. During this time, he ignores obstacles and gains 15% Movement Speed, but his turn radius is restricted. He can use Basic Attacks while moving, dealing 100 (+0.25 Total Magic Power) (+ 2% target's Max HP) Magic Damage to surrounding enemies. Each Basic Attack hit extends the Soaring state by 0.2s. Upon entering the Soaring state, the cooldown of Soaring Wings is reduced to 4s (unaffected by Cooldown Reduction). Hitting an enemy with Soaring Wings extends the Soaring state by 2.6s.",
+          "description": "Kaja dashes to the target area, gaining Control Immunity during the dash. On arrival, he deals 250 (+1.2 Total Magic Power) Magic Damage, knocking back and stunning nearby enemies for 0.5s, then enters the Soaring state. The Soaring state lasts 6.6s. During this time, he ignores obstacles and gains 15% Movement Speed, but his turn radius is restricted. He can use Basic Attacks while moving, dealing 100 (+0.25 Total Magic Power) (+ 2% target's Max HP) Magic Damage to surrounding enemies. Upon entering the Soaring state, the cooldown of Soaring Wings is reduced to 4s (unaffected by Cooldown Reduction). Hitting a hero or creep extends the Soaring state by 2.6s.",
           "cooldown": 14,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61114,7 +61179,7 @@
           "id": "mlbb:kalea:skill:1",
           "name": "Wavebreaker",
           "kind": "active",
-          "description": "Kalea slams her fist into the ground, creating a wave that deals 200 (+0.05 Max HP) Physical Damage to nearby enemies and slows them by 40% for 1.5s.",
+          "description": "Kalea slams her fist into the ground, creating a wave that deals 150 (+0.05 Max HP) Physical Damage to nearby enemies and slows them by 40% for 1.5s.",
           "cooldown": 3.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61177,7 +61242,7 @@
           "id": "mlbb:karina:skill:1",
           "name": "Dance of Blades",
           "kind": "active",
-          "description": "Karina enters the Dance of Blades state for up to 3.5s, gaining 45% Movement Speed and blocking all Basic Attacks. Blocked attacks trigger a counterattack that deals 100 (+0.3 Total Magic Power) Magic Damage to the attacker (firing a Shadowblade at ranged attackers or triggering Dance of Blades against melee attackers). This effect has a 0.4s cooldown). Casting a Basic Attack or Shadow Assault ends the Dance of Blades state, empowering Karina's next Basic Attack to deal 160 (+0.6 Total Magic Power) critical Magic Damage and slow the target by 45% for 1s.",
+          "description": "Karina enters the Dance of Blades state for up to 3.5s, gaining 45% Movement Speed and blocking all Basic Attacks. Blocked attacks trigger a counterattack that deals 100 (+0.3 Total Magic Power) Magic Damage to the attacker (firing a Shadowblade at ranged attackers or triggering Dance of Blades against melee attackers). This effect has a 0.4s cooldown. Casting a Basic Attack or Shadow Assault ends the Dance of Blades state, empowering Karina's next Basic Attack to deal 160 (+0.6 Total Magic Power) critical Magic Damage and slow the target by 45% for 1s.",
           "cooldown": 6,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61234,14 +61299,14 @@
           "id": "mlbb:karrie:skill:0",
           "name": "Lightwheel Mark",
           "kind": "passive",
-          "description": "Karrie's Basic Attacks and skills apply a stack of Lightwheel Mark on hit. Once a target has 5 stacks of Lightwheel Marks, the marks will turn into a lightwheel, dealing True Damage equal to 5 of the target's Max HP to them (only up to 5 damage against creeps).",
+          "description": "Karrie's Basic Attacks and skills apply 1 stack of Lightwheel Mark on hit, lasting 5s. Once a target has 5 stacks, the marks form a lightwheel that pierces the target, dealing True Damage equal to 5 (+0.01 Extra Physical Attack)% of their Max HP. Damage dealt to creeps is capped at 300.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:karrie:skill:1",
           "name": "Spinning Lightwheel",
           "kind": "active",
-          "description": "Karrie releases a sphere of surging energy in the target direction, dealing 250 (+0.2 Total Physical Attack) Physical Damage to enemies in its path. The sphere will stop upon hitting an enemy hero or reaching its max travel distance, continuously dealing 150 (+0.1 Total Physical Attack) Physical Damage to nearby enemies and slowing them by 80% for 1s.",
+          "description": "Karrie releases a sphere of surging energy in the target direction, dealing 250 (+0.2 Total Physical Attack) Physical Damage to enemies in its path. The sphere stops upon hitting an enemy hero or reaching its max travel distance, continuously dealing 150 (+0.1 Total Physical Attack) Physical Damage to nearby enemies and slowing them by 80% for 1s.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61249,7 +61314,7 @@
           "id": "mlbb:karrie:skill:2",
           "name": "Phantom Step",
           "kind": "active",
-          "description": "Karrie dashes in the target direction while throwing a lightwheel at the nearest enemy, dealing 150 (+0.7 Total Physical Attack) Physical Damage and applying a stack of Lightwheel Mark on them. When in Dual Wield state, Karrie throws two lightwheels instead.",
+          "description": "Karrie dashes in the target direction while launching 1 lightwheel(s) at the nearest enemy. Each lightwheel deals 150 (+0.7 Total Physical Attack) Physical Damage and applies 1 stack of Lightwheel Mark. While in the Dual Wield state, Karrie launches 2 lightwheels at the nearest enemy instead.",
           "cooldown": 4.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61257,7 +61322,7 @@
           "id": "mlbb:karrie:skill:3",
           "name": "Speedy Lightwheel",
           "kind": "active",
-          "description": "Karrie enters Dual Wield state for 10s, gaining 30% Movement Speed. Each Basic Attack deals 50 (+0.5 Total Physical Attack) Physical Damage and throws 2 lightwheels that inherit a portion of Attack Effects.",
+          "description": "Karrie enters Dual Wield state for 10s, gaining 30% Movement Speed. Each Basic Attack throws 2 lightwheels that inherit a portion of Attack Effects. While in the Dual Wield state, each Basic Attack deals only 50 (+0.5 Total Physical Attack) Physical Damage.",
           "cooldown": 35,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -61442,7 +61507,7 @@
           "id": "mlbb:kimmy:skill:2",
           "name": "Starlium Beam",
           "kind": "active",
-          "description": "Kimmy fires a Starlium Beam in the target direction, immobilizing enemies in its path and dealing 300 (+0.5 Total Physical Attack) (+0.6 Total Magic Power) Magic Damage for 1s. Each enemy hero hit grants 20 Starlium.",
+          "description": "Kimmy fires a Starlium Beam in the target direction, immobilizing enemies in its path for 1s and dealing 300 (+0.5 Total Physical Attack) (+0.6 Total Magic Power) Magic Damage. Each enemy hero hit grants 20 Starlium.",
           "cooldown": 12,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61450,7 +61515,7 @@
           "id": "mlbb:kimmy:skill:3",
           "name": "Traction Pulse",
           "kind": "active",
-          "description": "Kimmy charges up and fires a Traction Pulse in the target direction. Upon hitting an enemy or reaching its max range, it explodes, dealing 150 (+0.45 Total Physical Attack) (+0.54 Total Magic Power) Magic Damage to nearby enemies and creating a force field that slows enemies within by 50%. After 1s, the field contracts, pulling enemy heroes within it to its center and dealing 15% of their current Max HP as Magic Damage. It also slows them by 50% for 2s. Each enemy hero hit grants Kimmy 40 Starlium.",
+          "description": "After charging, Kimmy fires a Traction Pulse in the target direction. Upon hitting an enemy or reaching its max range, it explodes, dealing 150 (+0.45 Total Physical Attack) (+0.54 Total Magic Power) Magic Damage to nearby enemies. The explosion leaves a force field that slows enemies within by 50%. After 1s, the field contracts, pulling all enemy heroes within to its center. The contraction deals 15% of each target's current Max HP as Magic Damage and slows them by 50% for 2s. Each hero hit by this damage grants Kimmy 40 Starlium.",
           "cooldown": 50,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -61490,7 +61555,7 @@
           "id": "mlbb:lancelot:skill:0",
           "name": "Soul Cutter",
           "kind": "passive",
-          "description": "Each time Lancelot charges, his damage is increased by 7.5% for 4s, up to 30%.",
+          "description": "Each time Lancelot dashes, his skill and Basic Attack damage increases by 7.5% for 4s. This effect can stack, up to 30%.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
@@ -61498,14 +61563,14 @@
           "name": "Puncture",
           "kind": "active",
           "description": "Lancelot charges in the target direction, dealing 150 (+0.5 Total Physical Attack) Physical Damage to enemies in his path and marking the first unmarked enemy hit with Sword Mark for 3s. If a new Sword Mark is applied, this skill's cooldown resets.",
-          "cooldown": 14,
+          "cooldown": 10,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:lancelot:skill:2",
           "name": "Thorned Rose",
           "kind": "active",
-          "description": "Lancelot strikes in the target direction 3 times, each time dealing 220 (+1.2 Extra Physical Attack) Physical Damage to enemies hit (damage is reduced when multiple enemies are hit). He's untargetable during this process. Enemies in the center of the area take all the 3 hits and are slowed by 20% for 0.5s. The slow effect can stack.",
+          "description": "Lancelot strikes enemies in the area, dealing 220 (+1.2 Extra Physical Attack) Physical Damage up to 3 times. Damage is reduced when multiple enemies are hit. He is untargetable while casting. Enemies hit are slowed by 20% for 0.5s. The slow effect can stack.",
           "cooldown": 11,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61513,8 +61578,8 @@
           "id": "mlbb:lancelot:skill:3",
           "name": "Phantom Execution",
           "kind": "active",
-          "description": "After a short delay, Lancelot performs an executioner's strike in the target direction, dealing 350 (+1.7 Total Physical Attack) Physical Damage to enemies hit. He is invincible throughout the process.",
-          "cooldown": 36,
+          "description": "After briefly charging, Lancelot performs an executioner's strike in the target direction, dealing 300 (+1.7 Total Physical Attack) Physical Damage to enemies hit. He is invincible while charging.",
+          "cooldown": 27,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
       ],
@@ -61561,7 +61626,7 @@
           "id": "mlbb:lapu-lapu:skill:1",
           "name": "Justice Blades",
           "kind": "active",
-          "description": "Lapu-Lapu releases two boomerangs in the target direction, each boomerang dealing 140 (+0.5 Total Physical Attack) Physical Damage to enemies hit on its way out and back. Enemies hit by both boomerangs take 50% damage from the second hit.",
+          "description": "Lapu-Lapu throws two boomerangs in the target direction. Each deals 130 (+0.5 Total Physical Attack) Physical Damage to enemies hit on its way out and back. Enemies hit by both boomerangs take 50% damage from the second hit.",
           "cooldown": 6,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61604,7 +61669,7 @@
         "health": 530,
         "attack": 115,
         "armor": 18,
-        "speed": 250,
+        "speed": 240,
         "range": 180,
         "attackRate": 1.65
       },
@@ -61697,7 +61762,7 @@
           "id": "mlbb:leomord:skill:2",
           "name": "Decimation Assault",
           "kind": "active",
-          "description": "Leomord charges in a designated direction, dealing 300 (+0.5 Total Physical Attack) Physical Damage to enemies along the way and slowing them by 30% for 1s.",
+          "description": "Leomord charges in the target direction, dealing 300 (+0.5 Total Physical Attack) Physical Damage to enemies along the way and slowing them by 30% for 1s.",
           "cooldown": 12,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61747,14 +61812,14 @@
           "id": "mlbb:lesley:skill:0",
           "name": "Lethal Shot",
           "kind": "passive",
-          "description": "If Lesley doesn't take damage for 5s, her next Basic Attack gains extra range and 50% Crit Chance and deals 100 (+1 Total Physical Attack) True Damage (20% extra damage against minions). Each point of fixed Physical Penetration and each 1% Physical Penetration Lesley acquires is converted into 1% Crit Damage, but her base Crit Damage is reduced to 130%. Lesley's Basic Attack restores 5 points of energy and her Lethal Shot doubles the amount of energy restored. The Lethal Shot effect will activate immediately after Lesley uses a skill.",
+          "description": "If Lesley takes no damage for 5s, her next Basic Attack gains extra attack range and 50% crit chance. It deals 100 (+1 Total Physical Attack) True Damage (increased to 120% against minions). For every point of fixed Physical Penetration and every 1% Physical Penetration she gains, Lesley gains 1% crit damage. Her base crit damage is reduced to 130%. Each Basic Attack restores 5 energy, doubled for Lethal Shot. Using a skill resets Lethal Shot's cooldown.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:lesley:skill:1",
           "name": "Master of Camouflage",
           "kind": "active",
-          "description": "Lesley enters the Camouflage state, gaining double Energy Regen, 40% extra Movement Speed, and 85 extra Physical Attack. The state lasts 3s or until Lesley takes or deals damage. Enemies can detect Lesley's position through distortions of their surroundings.",
+          "description": "Lesley enters the Camouflage state for 3s, gaining double Energy Regen, 40% extra Movement Speed, and 85 extra Physical Attack. Camouflage ends when Lesley deals or takes damage. Enemies can spot her through distortions around her.",
           "cooldown": 3.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61770,7 +61835,7 @@
           "id": "mlbb:lesley:skill:3",
           "name": "Ultimate Snipe",
           "kind": "active",
-          "description": "Passive: Lesley's Crit Chance is increased by 10%. Active: Lesley locks onto an enemy hero and fires 4 Fatal Bullets in succession. Each bullet deals 250 (+0.8 Extra Physical Attack) (+ 5% of the target's lost HP) Physical Damage and restores 10 Energy on hit. Bullets can be blocked by other enemy heroes. If this skill is interrupted, each remaining bullet reduces this skill's cooldown by 10%.",
+          "description": "Passive: Lesley's Crit Chance is increased by 10%. Active: Lesley locks onto an enemy hero and fires 4 Fatal Bullets in succession. Each bullet deals 250 (+0.8 Extra Physical Attack) (+ 5% target's Lost HP) Physical Damage. Each hit restores 10 Energy to Lesley. Bullets can be blocked by other enemy heroes. If this skill is interrupted, each remaining bullet reduces its cooldown by 10%.",
           "cooldown": 40,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -61875,14 +61940,14 @@
           "id": "mlbb:lolita:skill:0",
           "name": "Noumenon Energy Core",
           "kind": "passive",
-          "description": "Every 6s to 3s (scales with Noumenon Blast level), the Noumenon Energy Core grants Lolita 20 (+0.025 Max HP) (+0.20 Total Magic Power) shield. When Lolita casts a skill, the Noumenon Energy Core grants Lolita and nearby allied heroes an extra shield. This shield can stack up to 3 times and lasts 30s.",
+          "description": "Every 6s to 3s (scales with Noumenon Blast level), the Noumenon Energy Core grants Lolita a 20 (+0.025 Max HP) (+0.20 Total Magic Power) shield for 30s (up to 3 stacks). When Lolita casts an active skill, the Noumenon Energy Core grants her and nearby allied heroes 1 shield stack(s).",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:lolita:skill:1",
           "name": "Power Charge",
           "kind": "active",
-          "description": "Lolita dashes in the target direction. Her next Basic Attack within 4s will perform a short dash to the target, dealing 400 (+1 Total Physical Attack) Physical Damage and stunning them for 0.5s. This damage is doubled against Minions.",
+          "description": "Lolita dashes in the target direction. Her next Basic Attack within 4s causes her to dash toward the target, dealing 400 (+1 Total Physical Attack) Physical Damage and stunning them for 0.5s. This skill deals 200% damage to minions.",
           "cooldown": 10,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61890,7 +61955,7 @@
           "id": "mlbb:lolita:skill:2",
           "name": "Guardian's Reflection",
           "kind": "active",
-          "description": "Lolita raises her shield and reflects all incoming ranged Basic Attacks and Projectiles in the direction of the shield for 3s. The shield will break after taking 1000 (+0.15 Max HP) damage. The damage and effects from the Unique Passives of an attacker's equipment will not apply to the shield and will not be reflected. This skill can be interrupted by high level control effects.",
+          "description": "Lolita raises her shield, reflecting incoming ranged Basic Attacks and Projectiles in the direction of the shield for 3s. The shield breaks after absorbing 1000 (+0.15 Max HP) damage. Damage and effects from the unique passives of attackers' equipment do not affect the shield and cannot be reflected. This skill can only be interrupted by high-level control effects.",
           "cooldown": 15,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -61898,7 +61963,7 @@
           "id": "mlbb:lolita:skill:3",
           "name": "Noumenon Blast",
           "kind": "active",
-          "description": "Passive: Reduces the interval of Noumenon Energy Core by 1s each time this skill is upgraded. Active: Lolita begins charging for 2s while slowing enemies in a fan-shaped area by 60%. When the charging is complete or is stopped, Lolita slams her hammer on the ground, dealing up to 600 (+1 Total Physical Attack) Physical Damage to enemies in the area and stunning them for up to 2s (damage and stun duration scale with charge time). Use Again: Lolita immediately stops charging and slams her hammer on the ground.",
+          "description": "Passive: Each upgrade reduces the trigger interval of Noumenon Energy Core by 1s. Active: Lolita charges for up to 2s while slowing enemies in a fan-shaped area by 60%. When she finishes or stops charging, she slams her hammer into the ground, dealing up to 600 (+1 Total Physical Attack) Physical Damage to enemies in the area and stunning them for up to 2s (damage and stun duration scale with charge time). Use Again: Ends the charging early.",
           "cooldown": 55,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -61946,7 +62011,7 @@
           "id": "mlbb:lukas:skill:1",
           "name": "Flash Combo",
           "kind": "active",
-          "description": "Passive: Basic Attacks grant Vigor (up to 2 stacks), each stack lasting 4s. Vigor enhances Flash Combo. Lukas consumes all Vigor to unleash Pulverize, dealing 400 (+0.6 Total Physical Attack) Physical Damage and recovering 8% of his Max HP when hitting a hero or minion. 1 Stack: Lukas briefly stuns the target and spins his tonfa hammers to deal 95 (+0.25 Total Physical Attack) Physical Damage 3 times, pulling the enemy toward him. 2 Stacks: Lukas briefly stuns the target, then delivers 2 attacks dealing 50 (+0.2 Total Physical Attack) Physical Damage each. Afterward, he spins his tonfa hammers, dealing 95 (+0.25 Total Physical Attack) Physical Damage 3 times while gaining Control Immunity for the duration.",
+          "description": "Passive: Basic Attacks grant Vigor (up to 2 stacks), each stack lasting 4s. Vigor enhances Flash Combo. Lukas consumes all Vigor to unleash Pulverize, dealing 500 (+0.6 Total Physical Attack) Physical Damage and recovering 8% of his Max HP when hitting a hero or minion. 1 Stack: Lukas briefly stuns the target and spins his tonfa hammers to deal 95 (+0.25 Total Physical Attack) Physical Damage 3 times, pulling the enemy toward him. 2 Stacks: Lukas briefly stuns the target, then delivers 2 attacks dealing 50 (+0.2 Total Physical Attack) Physical Damage each. Afterward, he spins his tonfa hammers, dealing 95 (+0.25 Total Physical Attack) Physical Damage 3 times while gaining Control Immunity for the duration.",
           "cooldown": 5.5,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -62009,7 +62074,7 @@
           "id": "mlbb:lunox:skill:1",
           "name": "Starlight Pulse",
           "kind": "active",
-          "description": "Lunox summons a rain of starlight upon nearby enemies, dealing 200 (+1.1 Total Magic Power) Magic Damage. The starlight then returns to Lunox, each recovering 75 (+0.3 Total Magic Power) HP to her (doubled when hitting enemy heroes). This skill shares a cooldown with Chaos Assault. It grants Power of Order and ends the Power of Chaos state.",
+          "description": "Lunox summons a rain of starlight upon nearby enemies, dealing 200 (+1.1 Total Magic Power) Magic Damage. The starlight then returns to Lunox, each recovering 75 (+0.3 Total Magic Power) HP for her (doubled when hitting enemy heroes). This skill shares a cooldown with Chaos Assault. It grants Power of Order and ends the Power of Chaos state.",
           "cooldown": 2,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -62025,7 +62090,7 @@
           "id": "mlbb:lunox:skill:3",
           "name": "Order & Chaos",
           "kind": "active",
-          "description": "Lunox is twisted by the powers of Chaos and Order. When Power of Order is dominant, she can cast Brilliance to become invincible and deal continuous damage to nearby enemies. When Power of Chaos is dominant, she can cast Darkening to blink in a target direction and greatly reduce the cooldown of Chaos Assault for a brief period.",
+          "description": "Lunox is twisted by the powers of Chaos and Order. When Power of Order is dominant, Lunox can use Brilliance to become invincible while dealing continuous Magic Damage to nearby enemies. When Power of Chaos is dominant, Lunox can use Darkening to dash in a target direction, dealing Magic Damage to enemies in her path, and remove the cooldown of Chaos Assault for a brief period.",
           "cooldown": 30,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -62257,14 +62322,14 @@
           "id": "mlbb:martis:skill:0",
           "name": "Asura's Wrath",
           "kind": "passive",
-          "description": "Each time Martis uses a skill, his Attack Speed will be increased by 30%, 120% maximum. Lasts 4s. He gains (+8*Hero Level) extra Attack at full stacks.",
+          "description": "Martis gains 30% Attack Speed for 4s each time he uses a skill (up to 120%). He gains (+8*Hero Level) extra Attack at full stacks.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:martis:skill:1",
           "name": "Asura Aura",
           "kind": "active",
-          "description": "Martis draws enemies to a fan-shaped area in front of him and deals 350 (+1.3 Extra Physical Attack) Physical Damage, slowing them by 40% for 2s.",
+          "description": "Martis draws enemies to a fan-shaped area in front of him, dealing 350 (+1.3 Extra Physical Attack) Physical Damage, and slowing them by 40% for 2s.",
           "cooldown": 7,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -62272,7 +62337,7 @@
           "id": "mlbb:martis:skill:2",
           "name": "Mortal Coil",
           "kind": "active",
-          "description": "Martis strikes in the target direction three times, each time dealing 225 (+1.2 Extra Physical Attack) Physical Damage to enemies hit. Enemies hit by the first and third strike are also knocked back. The attack direction can be changed once using the Joystick. Use Again: Martis leaps in the target direction, dealing 300 (+1.5 Extra Physical Attack) Physical Damage to enemies in his path and knocking them airborne. Martis gains Control Immunity and 60% Damage Reduction when casting this skill.",
+          "description": "Martis strikes enemies in a rectangular area ahead, dealing 225 (+1.2 Extra Physical Attack) Physical Damage and knocking them back. He can change direction once using the Joystick and knock enemies back again. Use Again: Martis charges forward, dealing 300 (+1.5 Extra Physical Attack) Physical Damage to enemies in his path and knocking them airborne. Martis gains Control Immunity and 60% Damage Reduction when casting this skill.",
           "cooldown": 8,
           "source": "MLBBDex / Mobile Legends Wiki"
         },
@@ -62280,7 +62345,7 @@
           "id": "mlbb:martis:skill:3",
           "name": "Decimation",
           "kind": "active",
-          "description": "Martis lunges at a designated enemy hero, dealing 700 (+1.2 Total Physical Attack) Physical Damage (deals True Damage if the enemy's HP is below 50%). If the enemy is killed by this skill, Martis can cast the skill again within 10s and gains 100% extra Movement Speed that gradually decays over 5s. Each successive cast also increases the skill's damage by 15% (up to 30%).",
+          "description": "Martis lunges at the target enemy hero, dealing 700 (+1.2 Total Physical Attack) Physical Damage (deals True Damage if the enemy's HP is below 50%). Use Again: If the enemy is killed by this skill, Martis can cast it again within 10s and gains 100% extra Movement Speed that gradually decays over 5s. Each successive cast also increases the skill's damage by 15% (up to 30%).",
           "cooldown": 36,
           "source": "MLBBDex / Mobile Legends Wiki"
         }
@@ -62298,7 +62363,7 @@
       "gameLabel": "Mobile Legends: Bang Bang",
       "title": "Wild-oats Fist",
       "image": "https://mlbbdex.com/visuels/heros/masha/portrait.webp",
-      "battleImage": "https://mlbbdex.com/visuels/heros/masha/illustrations/wild-oats-fist.webp",
+      "battleImage": "https://mlbbdex.com/visuels/heros/masha/portrait.webp",
       "roles": [
         "Fighter",
         "Tank"
@@ -62308,45 +62373,42 @@
         "health": 850,
         "attack": 105,
         "armor": 30,
-        "speed": 250,
+        "speed": 260,
         "range": 180,
         "attackRate": 1.65
       },
       "abilities": [
-        "Feral Swipe",
-        "Claw Strike",
-        "Savage Maul"
+        "Skill 2",
+        "Skill 3",
+        "Skill 4"
       ],
       "abilityDetails": [
         {
           "id": "mlbb:masha:skill:0",
-          "name": "Primal Pact",
+          "name": "Skill 1",
           "kind": "passive",
-          "description": "Bear's Blessing: Masha has 3 HP bars, each inheriting 50% of her Equipment HP bonuses. Each time an HP bar breaks, she removes control effects on herself and blocks one instance of damage. Dealing damage to enemy heroes or creeps builds Feral, which converts into HP after she leaves combat. Power of Wildness: When Masha's skills damage an enemy hero, a Wound appears on a random side of the target. Breaking a Wound with a Basic Attack puts her into the Feral state. Feral State: For 3s, Masha gains 15 (+1*Hero Level)% Resilience, Attack Speed, and Movement Speed. Her next 3 Basic Attacks become fan-shaped claw strikes, dealing extra Physical Damage equal to 3 (+0.005 Extra Physical Attack) (+0.2*Hero Level)% Max HP to enemies in the area (not against Turrets) and recovering 4 (+0.4*Hero Level)% HP. [C8Breaking another Wound during the Feral state refreshes the state's duration. Up to 6 claw strikes can be stored.]",
+          "description": "",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:masha:skill:1",
-          "name": "Feral Swipe",
+          "name": "Skill 2",
           "kind": "active",
-          "description": "Masha releases energy forward, dealing 250 (+0.55 Total Physical Attack) Physical Damage to enemies in its path. It deals 150% damage to minions.",
-          "cooldown": 8,
+          "description": "",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:masha:skill:2",
-          "name": "Claw Strike",
+          "name": "Skill 3",
           "kind": "active",
-          "description": "Masha dashes in the target direction, dealing 120 (+0.8 Extra Physical Attack) Physical Damage and reducing enemy heroes' Movement Speed by 50% for 1s on hit. [C8Whenever an HP bar is depleted, the cooldown of Claw Strike resets.]",
-          "cooldown": 9,
+          "description": "",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
           "id": "mlbb:masha:skill:3",
-          "name": "Savage Maul",
+          "name": "Skill 4",
           "kind": "active",
-          "description": "Masha charges toward an enemy hero, dealing 300 (+0.5 Extra Max HP) Physical Damage and stunning them for 1s while knocking back nearby enemies.",
-          "cooldown": 42,
+          "description": "",
           "source": "MLBBDex / Mobile Legends Wiki"
         }
       ],
