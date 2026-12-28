@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T13:15:10.202Z",
+  "generatedAt": "2026-12-28T14:34:54.009Z",
   "sources": [
     {
       "id": "brawlapi",
@@ -18100,7 +18100,7 @@
       "nativeName": "Airi",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ninja rồng",
+      "title": "Đảo Sương mù",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/04999ff87145b9005694ffd78e1530a660017059a8fc11.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/airi-default.jpg",
       "roles": [
@@ -18170,7 +18170,7 @@
       "nativeName": "Aleister",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ác thần xảo quyệt",
+      "title": "Vực hỗn mang\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/15600.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aleister-00.jpg",
       "roles": [
@@ -18240,7 +18240,7 @@
       "nativeName": "Alice",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tiểu thần thiện lương",
+      "title": "Vương quốc Norman\nTháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b9dd8e24c0fbad107475f6e31f5e36365847d373da15b1.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/9b84b7e2b3f71361cc8d0178afb6696e58462fa58e8e01.jpg",
       "roles": [
@@ -18310,7 +18310,7 @@
       "nativeName": "Allain",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Cuồng bạo song kiếm",
+      "title": "Hội ám hoàng (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3aa1f0f335f87801117dbfa1d69b072b5ef1f1c297fe21.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d0ca908065803d3600f0faa0dd7ac14d5ef1fa859abe71.jpg",
       "roles": [
@@ -18380,7 +18380,7 @@
       "nativeName": "Amily",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Sát thủ lưu vong",
+      "title": "Hội ám hoàng (đào tẩu)\nLưu vong (hiện tại)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/65b8d8e674af00ee4ecbb4030e8fac385b88ea13824d31.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7cf166510b07a9996810020bc87d806a5b88ea310908e1.jpg",
       "roles": [
@@ -18450,7 +18450,7 @@
       "nativeName": "Annette",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nàng phù thủy nhỏ",
+      "title": "Học viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/17f4f562b9121128b4aff9e7b41644185f041e77964551.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5f93999a6586945b8d85258d67cee9195ef60dbbc355e1.jpg",
       "roles": [
@@ -18520,7 +18520,7 @@
       "nativeName": "Aoi",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hậu duệ Thần long",
+      "title": "Đảo Sương mù",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f1db425eba8ea88e5d4d8427c1706bcf6100183de1cc11.jpeg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/903116d41657ef05bd406f336674d7166100211c25e9f1.png",
       "roles": [
@@ -18590,7 +18590,7 @@
       "nativeName": "Arduin",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Linh hồn phẫn nộ",
+      "title": "Vực hỗn mang\nVương quốc Norman (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8ac7305489de39cfaa10eb13f5a7824559bb7d0c7f2cc1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d2fbd3a426cf020c1e2e6ad564e50e8c59bb7ee4047461.jpg",
       "roles": [
@@ -18660,7 +18660,7 @@
       "nativeName": "Arthur",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thanh gươm chính nghĩa",
+      "title": "Vương quốc Okka",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/06/Honeyview_Arthur_111-e1718875297358.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/06/Honeyview_Arthur_1.jpg",
       "roles": [
@@ -18730,7 +18730,7 @@
       "nativeName": "Arum",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nữ vương linh thú",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7faf7c96faeb8721b936e323becb57265afea9c3c8b281.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/73118eb1f1b222ddb80c532b489d49955afeba86eeda11.jpg",
       "roles": [
@@ -18800,7 +18800,7 @@
       "nativeName": "Astrid",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nữ kiếm sư",
+      "title": "Vương quốc Norman",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/91a969152f4340611e12e4eeb96a9aa259e021a48fbe91.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/15b20fb97ed730bbcffba74eec32be4659e0233890e451.jpg",
       "roles": [
@@ -18870,7 +18870,7 @@
       "nativeName": "Ata",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Mèo hải tặc",
+      "title": "Tân liên hiệp\nHọc viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/71f7a36c0dd250ce0affeffcf14360f45e57c0420b4b61.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/206f1bf38f4e3caf5dcf853618e17a1f5e57c0578a9db1.jpg",
       "roles": [
@@ -18939,7 +18939,7 @@
       "nativeName": "Aya",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ca sĩ tinh linh",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d4510fa53f153c5e259543597c96bb88658d3efcbcd0f1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b34ed5ce773e49a1dd2e3f4d126c946f658d3f10b6bf7-2.jpg",
       "roles": [
@@ -19009,7 +19009,7 @@
       "nativeName": "Azzen’Ka",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ma Thần Tư Tế",
+      "title": "Đế quốc Helios\nVực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/12700_B51-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2025/10/12700_B51.jpg",
       "roles": [
@@ -19078,7 +19078,7 @@
       "nativeName": "Baldum",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nhân mã thần lực",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e751e70db18557783c2d23c9e5383e095b6bb947482b11.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d9c34b86f1ad89c132e316672bfcd7f55b6bb975badd41.jpg",
       "roles": [
@@ -19148,7 +19148,7 @@
       "nativeName": "Bijan",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Mãnh tướng Thần địa",
+      "title": "Đế quốc Helios",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/856d30cb10953b9480dce5c5470bf81c658d50d87305a1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0c8d05c3314999644164ba2ea4fd6ef8658d51ffb29831.jpg",
       "roles": [
@@ -19217,7 +19217,7 @@
       "nativeName": "Billow",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thích khách biển sâu",
+      "title": "Tân liên hiệp\nThành bang Losane",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2025/01/59900-2.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2025/01/59900-1.jpg",
       "roles": [
@@ -19287,7 +19287,7 @@
       "nativeName": "Biron",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Chiến binh Cuồng Thiết",
+      "title": "Tân liên hiệp\nMildar\nThành bang Bodrene",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/10/biron-artwork-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/10/biron-artwork.jpg",
       "roles": [
@@ -19356,7 +19356,7 @@
       "nativeName": "Bolt Baron",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Bá chủ Thiên Lôi",
+      "title": "Vương quốc Rồng (lữ khách)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/11/bolt-baron-225.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/11/59800.jpg",
       "roles": [
@@ -19426,7 +19426,7 @@
       "nativeName": "Bonnie",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thiếu nữ sấm sét",
+      "title": "Tân liên hiệp\nBodrene",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a2ed1b1815df9c719e4f9b4be5eb3a74658d4cd7d3ef61.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/Honeyview_840992a8ab634a71a411da6f2e91ddb4658d4eacca321.jpg",
       "roles": [
@@ -19496,7 +19496,7 @@
       "nativeName": "Bright",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Đệ nhất thánh giả",
+      "title": "Tháp quang minh\nVương quốc Okka",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0045a9d59dc140647f4fa67b446c732c5fc55919650441.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a7628c4829025419770e545fe49e6ed95fc55aa8f2cf21.jpg",
       "roles": [
@@ -19566,7 +19566,7 @@
       "nativeName": "Butterfly",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Siêu cấp sát thủ",
+      "title": "Vương quốc Norman",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/769a9fe6cb9b9725127a094bb6dd36545f0ed6543592e1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/594f025c153d363cb992cd9d6f77d3905f0ed5818ffe61.jpg",
       "roles": [
@@ -19636,7 +19636,7 @@
       "nativeName": "Capheny",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Khẩu pháo anh thư",
+      "title": "Tân liên hiệp\nHội ám hoàng (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5c3212f3d7a6f95ad04a309d4d1f340a5ca5c222bda911.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f3c1c5a6dfdc7610f57568f84b7075d85ca5c237e25871.jpg",
       "roles": [
@@ -19706,7 +19706,7 @@
       "nativeName": "Celica",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Pháo thủ thần công",
+      "title": "Tân liên hiệp\nMildar",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/194741793e21d4392965d4d63515e78b5d6fa738d07e61.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5c7448ebdafee8605d0006eb3045c0845d6fa7633f2d91.jpg",
       "roles": [
@@ -19776,7 +19776,7 @@
       "nativeName": "Charlotte",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Kiếm sĩ hoa hồng",
+      "title": "Chưa rõ",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/07/20600s.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/07/20600.jpg",
       "roles": [
@@ -19845,7 +19845,7 @@
       "nativeName": "Chaugnar",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Sứ giả hư vô",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3eb3c69cef807c5706a98cc4b799619b5b3456990e6501.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/11300.jpg",
       "roles": [
@@ -19915,7 +19915,7 @@
       "nativeName": "Cresht",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Chiến binh thủy quái",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/04b0a1140d89b8ef0cd4a655753bbb895c4938662bc9f1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/795198870c5e6cfb68023c3fd65eb3bd5c4938766fb281.jpg",
       "roles": [
@@ -19984,7 +19984,7 @@
       "nativeName": "D’Arcy",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Pháp sư thứ nguyên",
+      "title": "Học viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/903191ed8212c2c6c91f1f6f0a677a565c6102d8ecf4a1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c545d29232eefe7a4d455fa68e7a60305c6105982cb3c1.jpg",
       "roles": [
@@ -20054,7 +20054,7 @@
       "nativeName": "Dextra",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Huyết luân cưa",
+      "title": "Hội ám hoàng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/38f3158929eb4b95500db65559e52d525fc5244a521d11.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f6eb117d5a3dbb00aeaba0d20c16090f5fc5245f969631.jpg",
       "roles": [
@@ -20124,7 +20124,7 @@
       "nativeName": "Dirak",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Pháp sư tử quang",
+      "title": "Học viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ab0b68ebd2e8df3116d91231ec0e55fc5e16e1f05c8701-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ab0b68ebd2e8df3116d91231ec0e55fc5e16e1f05c8701.jpg",
       "roles": [
@@ -20194,7 +20194,7 @@
       "nativeName": "Dolia",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Công chúa nhân ngư",
+      "title": "Chưa rõ",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/07/15900s.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/07/15900.jpg",
       "roles": [
@@ -20264,7 +20264,7 @@
       "nativeName": "Dyadia",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tiểu thần Chúc Duyên",
+      "title": "Rừng nguyên sinh (lữ khách)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2026/01/SeaTalk_IMG_20260119_104427.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2026/01/SeaTalk_IMG_20260119_104243.jpg",
       "roles": [
@@ -20333,7 +20333,7 @@
       "nativeName": "Điêu Thuyền",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tuyệt sắc giai nhân",
+      "title": "Vương quốc Rồng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d93ee5059a95c391548419e69b6b9d1a5d2564f4eba891.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3168dfb2fc31f95f3a735fccc752acfa5d2564561915a1.jpg",
       "roles": [
@@ -20403,7 +20403,7 @@
       "nativeName": "Edras",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thánh quang đạo sư",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2025/10/edrashead-2.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2025/10/59500.jpg",
       "roles": [
@@ -20472,7 +20472,7 @@
       "nativeName": "Eland’orr",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Du hiệp tinh linh",
+      "title": "Rừng nguyên sinh\nHọc viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/060f8e35db2f7fb1be51d7e5bdd1724a5db174d49d9de1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d5592bb2109b1367451f11bb876a58ce5db1778ec8cde1.jpg",
       "roles": [
@@ -20542,7 +20542,7 @@
       "nativeName": "Elsu",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Đôi cánh tự do",
+      "title": "Tân liên hiệp\nMildar",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/449789489494c0f108a3db5db3098e585bc98d17e666b1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fec52948b2886e191fa03b45047ae6e45bc98f982cf5d1.jpg",
       "roles": [
@@ -20612,7 +20612,7 @@
       "nativeName": "Enzo",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Kẻ hành quyết",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/81d7c827262287ce87639f3bfa048f5a5d149a6d571091.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/829bb771c29c1cc0bd2019cab9e101ec5d149a837935f1.jpg",
       "roles": [
@@ -20682,7 +20682,7 @@
       "nativeName": "Erin",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thánh quang tinh linh",
+      "title": "Rừng nguyên sinh (lữ khách)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a1d3b1c36a643cb6d58c704139a2c24d65af7afac34cb1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d283b5fb9c1b8f7d86a8b189e123361765af7b2c55e681.jpg",
       "roles": [
@@ -20752,7 +20752,7 @@
       "nativeName": "Errol",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Cánh tay ác ma",
+      "title": "Vương quốc Norman",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5067bb53ba6435e11cc8777645d8de115cc136a9ca3b31.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4f1fac31ccf43069c43da3c95af27ead5cc134b34b3ab1.jpg",
       "roles": [
@@ -20822,7 +20822,7 @@
       "nativeName": "Evita",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tạo Vật Hắc Ám",
+      "title": "Vực hỗn mang (?)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2026/10/200x200.jpeg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2026/10/SeaTalk_IMG_20261014_172710-1.jpeg",
       "roles": [
@@ -20891,7 +20891,7 @@
       "nativeName": "Fennik",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Cáo siêu thanh",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ab3f51a9731ffa085fd56a87139b8a775860e26837e191.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a00ae755390f1a8fbc90b078679647295ef5e8ff15ce61.jpg",
       "roles": [
@@ -20961,7 +20961,7 @@
       "nativeName": "Florentino",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tay kiếm hào hoa",
+      "title": "Vương quốc Norman",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/9527c1cbad1c0656d0a4adf1dcec38e35c25f62d77d671.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/62cda115a78344fc4fa5154881c9da255c25f64ee32a71.jpg",
       "roles": [
@@ -21031,7 +21031,7 @@
       "nativeName": "Flowborn",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hậu Duệ Khởi Nguyên",
+      "title": "Flowborn",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2026/04/IMG-SQR-0200x0200-080148-2.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2026/04/SeaTalk_IMG_20260403_100333.jpg",
       "roles": [
@@ -21100,7 +21100,7 @@
       "nativeName": "Flowborn",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hậu Duệ Khởi Nguyên",
+      "title": "Flowborn",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2026/04/IMG-SQR-0200x0200-080150-ket-thuc.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2026/04/SeaTalk_IMG_20260403_100333.jpg",
       "roles": [
@@ -21169,7 +21169,7 @@
       "nativeName": "Gildur",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Vua hoàng kim",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/10800_B40-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/gildur.jpg",
       "roles": [
@@ -21239,7 +21239,7 @@
       "nativeName": "Goverra",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Bông hồng thiết giáp",
+      "title": "Tân liên hiệp",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2025/07/goverra-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2025/07/goverra.jpg",
       "roles": [
@@ -21308,7 +21308,7 @@
       "nativeName": "Grakk",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Kẻ phàm ăn",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/040403525e2882c0e3a6794c31976c89585357ba19a351.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6e915f887da89ab7e327625a739c75c05ef5e9788f06e1.jpg",
       "roles": [
@@ -21378,7 +21378,7 @@
       "nativeName": "Hayate",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ninja tà long",
+      "title": "Vực hỗn mang\nĐảo Sương mù (phản đồ)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/02c8e3d1db8ee8f32913b478884f33e05c8f254a7686f1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d0c33087d442efacbb2b543cee4527c45c8f29a4c7a521.jpg",
       "roles": [
@@ -21447,7 +21447,7 @@
       "nativeName": "Heino",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thiên Mệnh thuật sư",
+      "title": "Học viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2025/04/heino-2.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2025/04/heino.jpg",
       "roles": [
@@ -21516,7 +21516,7 @@
       "nativeName": "Helen",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thần rừng hộ mệnh",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e645dfa331fa48d593b33352e1f8030e636e1b3e19b951.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/Honeyview_3716a3efabe82c8eddbefd724e6d7a6f658d37928a262-1.jpg",
       "roles": [
@@ -21586,7 +21586,7 @@
       "nativeName": "Iggy",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hắc hỏa hủy diệt",
+      "title": "Vương quốc Norman (phản diện)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b4563fbfd5756caeea04b7ef488ee39f60fffd803e9ab1.jpeg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6ac7db04e9ac98ca09584ce0b326d28260feffae629381.jpeg",
       "roles": [
@@ -21656,7 +21656,7 @@
       "nativeName": "Ignis",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Sứ giả lửa thiêng",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a2c0e8ef7742c926f9bb10fbab12b03d5970da7009dc11.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/93ef18ffc1f43ef4966ef996bbf1aca65970de686b8c71.jpg",
       "roles": [
@@ -21726,7 +21726,7 @@
       "nativeName": "Ilumia",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nữ thần ánh sáng",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7ae8bcd437d0787c9f3bb9aa54907ede5ef5e858aff141.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/36f894796b86becd37dd6a8ad804a7bd5ef5ba26128291.jpg",
       "roles": [
@@ -21796,7 +21796,7 @@
       "nativeName": "Ishar",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thuần thú sư",
+      "title": "Học viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1009dcdfe78de2f6bc7fbdaea21cabc05df2198341d451.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1009dcdfe78de2f6bc7fbdaea21cabc05df21983343f81.jpg",
       "roles": [
@@ -21866,7 +21866,7 @@
       "nativeName": "Jinna",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Đại thiền sư",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f3b0dc924b34f76c9265adb57758817a5b752794c417a1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a14ad9098b8b55a4f61df1c72c2ad2345b3458cc777cb1.jpg",
       "roles": [
@@ -21936,7 +21936,7 @@
       "nativeName": "Kahlii",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nữ thần nghiệp chướng",
+      "title": "Vực hỗn mang\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fe313975ef498b33a7bf995a05d6f8b75847d42a599181.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8721728df19c947374c8943ea44b6095583ff29cecd041.jpg",
       "roles": [
@@ -22006,7 +22006,7 @@
       "nativeName": "Kaine",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Huyết dực phi phong",
+      "title": "Tân liên hiệp",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/bb649e26633a61d78f7147d56c0828c6658d3bb600ae01.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/Honeyview_33fd0d5e6525e30f70365665736f768a658d3bf7a2129.jpg",
       "roles": [
@@ -22076,7 +22076,7 @@
       "nativeName": "Keera",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Dạ yêu linh",
+      "title": "Học viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8491520381ab2a66489a6c5e1ec98e785e452a5c9fd3c1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/44334c5ab6109cd916d2cffd37124d525e452c34b621c.jpg",
       "roles": [
@@ -22146,7 +22146,7 @@
       "nativeName": "Kil’Groth",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Đồ tể đại dương",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4dd76a3f07965ade3c71b89874b64b935a29291ca4a111.gif",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e23f0872bf3974b176e45684ba99dfc75a29fbcfa57491.jpg",
       "roles": [
@@ -22216,7 +22216,7 @@
       "nativeName": "Kriknak",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Bọ báo tử",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0dac2ca73eb28c03de2e43f85e868df458e710b5baeb41.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/96415e6f9da45b94a0590e3a08028c8958e7138edc4ce1-1.jpg",
       "roles": [
@@ -22286,7 +22286,7 @@
       "nativeName": "Krixi",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tinh linh thiên nhiên",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7f04b1fd7f0520dd1ccbd1caad6faf1a5847d3f72e85b1.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3fa6fb1c1695570e79df259229e7a6c9583ff18bcefb91.jpg",
       "roles": [
@@ -22356,7 +22356,7 @@
       "nativeName": "Krizzix",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thần ẩn đại sư",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a7e49f01ef9804d479cb6537a9b51dee5db6c75c945151.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/332b544d59f6be44c5bcd9a42e315adc5db122625b37d1.jpg",
       "roles": [
@@ -22426,7 +22426,7 @@
       "nativeName": "Lauriel",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Đại thiên sứ",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18d4327ac2e366a736a060be082bbbef5943917dab8d81.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ef13b29ffd78bd266a4a076030458fa35d6f9976e118d1.jpg",
       "roles": [
@@ -22495,7 +22495,7 @@
       "nativeName": "Laville",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tay súng thần quang",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c30059d2dc46ed31b72a4b02aa9e61f75eb136829228d1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/04a252fe1bade19ca0afc2ce206f5beb5eb1369ea820a1.jpg",
       "roles": [
@@ -22565,7 +22565,7 @@
       "nativeName": "Liliana",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Cửu vĩ yêu hồ",
+      "title": "Học viện Carano\nTháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/28b06811cb721a8ecb28d6a1db401e745a9fd3a39ae401.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4b3a1b156a571f4c9cf270dabeb637c25aa0b6e3393031.jpg",
       "roles": [
@@ -22634,7 +22634,7 @@
       "nativeName": "Lindis",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ẩn sĩ ngân nguyệt",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4b2928793044600d4ca60ec95fb31f205a73d88927ca01.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/741faa9b25ae476cda4ade9402d9498f5a617bf350b501.jpg",
       "roles": [
@@ -22703,7 +22703,7 @@
       "nativeName": "Lorion",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Pháp sư điện từ",
+      "title": "Học viện Carano (phản diện)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dab2c45af3206cd0ac30b450357aa8ce5fc5264d71f451.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4566ea9393c80328b2b695f9471fa4e05fc526067cb71.jpg",
       "roles": [
@@ -22773,7 +22773,7 @@
       "nativeName": "Lumburr",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Khổng lồ lục địa",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/119dc57d5a3a59b520b93a42301ffb135e7dedbf1c28a1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a30b48a090dae27485d5b60ca3a5865d587859276d69a1.jpg",
       "roles": [
@@ -22843,7 +22843,7 @@
       "nativeName": "Lữ Bố",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Chiến thần",
+      "title": "Vương quốc Rồng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ecbf2434edb2b16cc0d5b286a88ab4335d2565110472b1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/01636074d1a9826c4db917dae38a7de25d2562df2144b1.jpg",
       "roles": [
@@ -22913,7 +22913,7 @@
       "nativeName": "Maloch",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ma vương quản ngục",
+      "title": "Vực hỗn mang\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/752c4c954aa4a8f05a1b0be72aa5dc895c0def4d435aa1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/55b9bf4fb03f6003cfd70c03f75075b25c0def90947e01.jpg",
       "roles": [
@@ -22983,7 +22983,7 @@
       "nativeName": "Marja",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Oán hồn vực thẳm",
+      "title": "Vực hỗn mang\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1303e95b29e784888ae02d97848aed775b2b84e0372771.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/56dc9927ba2066213596079eb4e2a0ac5b2b86f3972b91.jpg",
       "roles": [
@@ -23053,7 +23053,7 @@
       "nativeName": "Max",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thần đồng cơ giới",
+      "title": "Tân liên hiệp\nMildar",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18000_B52-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18000_B52.jpg",
       "roles": [
@@ -23122,7 +23122,7 @@
       "nativeName": "Mganga",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tên hề ma quái",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/053654897539713c86a745376bc8e8125d25652cf33f01.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/956abd3fa2d1e8ac9dd80970323d22f45d25634f484341.jpg",
       "roles": [
@@ -23192,7 +23192,7 @@
       "nativeName": "Mina",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nữ hoàng lưỡi hái",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/09d93eb47007482254115f99686694d25847d3e83fdf41.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/bb5c20dee5d6cd3a3c849064b9cfef405b345b1ac2e1e1.jpg",
       "roles": [
@@ -23261,7 +23261,7 @@
       "nativeName": "Ming",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Dị giới thuật sư",
+      "title": "Vương quốc Rồng (lữ khách)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/58ba051be8f5ab56c0ea840ceb29c489658d529e847cf1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/94b141b6a7a9f000afd4997de18796e1658d53c7eda711.jpg",
       "roles": [
@@ -23331,7 +23331,7 @@
       "nativeName": "Moren",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tông sư quân khí",
+      "title": "Tân liên hiệp",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/acqqwc-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/SeaTalk_IMG_20260119_104511.jpg",
       "roles": [
@@ -23400,7 +23400,7 @@
       "nativeName": "Murad",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Lãng khách thời không",
+      "title": "Đế quốc Helios",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7dba55e7f433ab78ac6bd2cdfeec13495983e122346461.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e3db6ff94f1becebd8f742e611ed285f5983e664388801.jpg",
       "roles": [
@@ -23469,7 +23469,7 @@
       "nativeName": "Nakroth",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Lưỡi đao phán xét",
+      "title": "Vực hỗn mang\nNorman (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c7b840bdacd7e5a8b83af72ccd9ca1815ec64fdc5ffeb1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/50a88477e44151ee8ef4cfb354c22fdc5ec64ff164ffc1.jpg",
       "roles": [
@@ -23539,7 +23539,7 @@
       "nativeName": "Natalya",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hiểm họa địa ngục",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a450850337d6a5d19250b1d1e39692f15eccc530c915e1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8f90ee32d1d033379b0062f5388370045eccc50b0f8f71.jpg",
       "roles": [
@@ -23608,7 +23608,7 @@
       "nativeName": "Ngộ Không",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tề thiên đại thánh",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aea009bf921dd684d19ee76c0c1441215ef5c39d1bd6b1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f7caf66293969fdd7da4342e57c5cc525e45321aebe5f1.jpg",
       "roles": [
@@ -23677,7 +23677,7 @@
       "nativeName": "Omega",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Cỗ máy thần binh",
+      "title": "Không\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/cb7b811e7978882aefac079de6c93daf5fbcc5716f8ad1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1e85e21c964a18bba0550510c4ec18995fbcbaf76aa391.jpg",
       "roles": [
@@ -23747,7 +23747,7 @@
       "nativeName": "Omen",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Quỷ kiếm dạ xoa",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/00a78d4f7222a428cd06b45252f88a565a73df2c56ad81.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ac091c4f83f63e5fe0d04d1d27d6c7f85a73df52368631.jpg",
       "roles": [
@@ -23816,7 +23816,7 @@
       "nativeName": "Ormarr",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Cuồng chiến sĩ",
+      "title": "Vương quốc Norman",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fd2a04f2b129ef58988f2d311eac83e45b6d0919e7d901.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/25b4f6bda1363a60445f8ab1c32449d25ec27a5a1d7411.jpg",
       "roles": [
@@ -23886,7 +23886,7 @@
       "nativeName": "Paine",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Đoạt hồn giả",
+      "title": "Học viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/47861c6d53d72d0dbea2d1dba0b0e0365e8ade6f180931.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ac573ac740f322af334f248108f37fe45e8adea44437b.jpg",
       "roles": [
@@ -23956,7 +23956,7 @@
       "nativeName": "Preyta",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Kỵ sĩ tai ương",
+      "title": "Vực hỗn mang\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/p1.jpeg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/SeaTalk_IMG_20261015_101919.jpeg",
       "roles": [
@@ -24025,7 +24025,7 @@
       "nativeName": "Qi",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Võ sư bánh bao",
+      "title": "Vương quốc Rồng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6da178e8a2c2871aeb856bec0f669ccd5d5684e01acd31.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ea8c78314832bcfd0425b344bed537895d568654b3ddf1.jpg",
       "roles": [
@@ -24095,7 +24095,7 @@
       "nativeName": "Quillen",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ám đao thanh trừng",
+      "title": "Hội ám hoàng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f6004ed060dcff380fc5b13574986bbc5bf778bc905561.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8ecc35d079463abfc3fd50d96e0897cd5bf778de39e711.jpg",
       "roles": [
@@ -24165,7 +24165,7 @@
       "nativeName": "Raz",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Quyền vương",
+      "title": "Vương quốc Norman\nVực hỗn mang (gián điệp, từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6b79035779ab9195c76d91b3f2e7ca79591e6857831601.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c5cdd906de9c6f1e2a9f349a0c8a64ad591e6990ac0621.jpg",
       "roles": [
@@ -24234,7 +24234,7 @@
       "nativeName": "Richter",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Lưỡi gươm diệt quỷ",
+      "title": "Vương quốc Norman",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e6e08d2cc322676442cf420e4aefb6d85bd7d7620754b1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/774475336079e3d014b6e462e419cba85bd7d95d6ebbb1.jpg",
       "roles": [
@@ -24304,7 +24304,7 @@
       "nativeName": "Rouie",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tinh linh ánh sáng",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7f7ce6b3593a8ea52de5fa3be55469f85eb1402d093b71.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4ca89a4045850a44beaff09d25aca0e55eb13f364f5f71.jpg",
       "roles": [
@@ -24374,7 +24374,7 @@
       "nativeName": "Rourke",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Lão tướng lạc quan",
+      "title": "Tân liên hiệp\nVương quốc Norman",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/749d47479eb9744d656b5e7c59f213555b1914bf90d291.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f8aa14696ccc1cf02e6d2be8bb0676cc5b191602b90891.jpg",
       "roles": [
@@ -24444,7 +24444,7 @@
       "nativeName": "Roxie",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nhà thám hiểm mù đường",
+      "title": "Tân liên hiệp\nMildar",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/51400-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/51400.jpg",
       "roles": [
@@ -24514,7 +24514,7 @@
       "nativeName": "Ryoma",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Kiếm khách tài ba",
+      "title": "Vương quốc Rồng\nĐảo Sương mù",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2f3fe854b98e664415c024a1e9f0396259d9b9ddb39921.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d6387bf2921a4e035684e94bdb92b66859d9beed58d161.jpg",
       "roles": [
@@ -24583,7 +24583,7 @@
       "nativeName": "Sephera",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thiên mệnh thủy sư",
+      "title": "Học viện Carano",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/eef053fb25793d536185559e8bf5a82d5c132caaa102e1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dd1d860625744c7456f2b184666458995c132cd3c0e771.jpg",
       "roles": [
@@ -24652,7 +24652,7 @@
       "nativeName": "Sinestrea",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Huyết kiếm hỗn mang",
+      "title": "Hội ám hoàng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/680ef284724e077237f33cfc2d8fa72d5fa194bad60f31.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7d7d0372a94df56d5a0dd83f2a5980365fbcc4432bd961.jpg",
       "roles": [
@@ -24722,7 +24722,7 @@
       "nativeName": "Skud",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Cỗ máy cuồng nộ",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2b128ebef47ab5a8a2ae9d3db754cd585ee5e21149f621.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/33ff4bfdda333cb5b7af2f2cbb4256a95ee5e258988741.jpg",
       "roles": [
@@ -24792,7 +24792,7 @@
       "nativeName": "Slimz",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thỏ tài phiệt",
+      "title": "Rừng nguyên sinh\nTân liên hiệp",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/122fe2fc229ca42dcbe6946db07ccd435b345a87702a11.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/634c22afa7d0cd2415d839aef09467b658f97ecbd99a31.jpg",
       "roles": [
@@ -24861,7 +24861,7 @@
       "nativeName": "Stuart",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Huyết nhãn tà nhân",
+      "title": "Tân liên hiệp (phản diện)\nHội ám hoàng (hợp tác)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aaba7b63f6e2f5577fbb3465925c8026658d3d704767f1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/adbf6c46a0a33999cf187726ec876538658d3d2928408-scaled.jpg",
       "roles": [
@@ -24931,7 +24931,7 @@
       "nativeName": "Superman",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Siêu nhân",
+      "title": "Không (bản quyền DC)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3310a88f1a679a6940e2f6e0da287c415a02b6ac709e01.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/bc68101bdb00f4729a25fa5d94ab04d95a02b802549cc1.jpg",
       "roles": [
@@ -25000,7 +25000,7 @@
       "nativeName": "Taara",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Búa cuồng bạo",
+      "title": "Vực hỗn mang\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f69423f533b12cbcd8ab15a7127e1e445e79e0b77e4ec1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f277ef736ed11c5cafa8c9a03624d15d5e4531fb5cc2d1.jpg",
       "roles": [
@@ -25069,7 +25069,7 @@
       "nativeName": "Tachi",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Long tước bội đao",
+      "title": "Đảo Sương mù",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ea94a6f76e867283974c8ced9d3aa2c5658d3150230cf1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/Honeyview_8c3022ef9a08c13742633d33ff24bbc7658d3166d78f4.jpg",
       "roles": [
@@ -25138,7 +25138,7 @@
       "nativeName": "Tamyn",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Chiến Thần Quang Minh",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2026/07/SeaTalk_IMG_20260722_163230-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2026/07/Screenshot-2026-07-06-102529-1.png",
       "roles": [
@@ -25207,7 +25207,7 @@
       "nativeName": "TeeMee",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Trái tim biển cả",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d048143eef92ff2734c99f53b46e19db5a4dabef8a0fe1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/25e974e952adeaf416ea2bf3c751f7c05a4df884a0bf41.jpg",
       "roles": [
@@ -25277,7 +25277,7 @@
       "nativeName": "Teeri",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Xạ thủ song luân",
+      "title": "Tháp quang minh\nTân liên hiệp",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3499773a79087475e48194e0fd02e27d658d428c2cbe51.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/Honeyview_5c07ecc416b587cc22f3e4f0cca52ec9658d4a77a0867.jpg",
       "roles": [
@@ -25347,7 +25347,7 @@
       "nativeName": "Tel’Annas",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nữ vương tinh linh",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5064b1bbcb8dcac94f88292537d6c35459e96577aa90c1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/10ff0b5efd014145033937ecb15582c05ef5f6565f24f1.jpg",
       "roles": [
@@ -25417,7 +25417,7 @@
       "nativeName": "Thane",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thanh gươm anh dũng",
+      "title": "Vương quốc Norman",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/71e488144b7dc9f13d40321ce0556efc5847d39f2071a1.png",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fd622bcdb9db848f9487f4c599adec97583ff08deb2382.jpg",
       "roles": [
@@ -25487,7 +25487,7 @@
       "nativeName": "The Flash",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hiệp sĩ Thần tốc",
+      "title": "Không (bản quyền DC)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dbb8d783c711cc0d2961e72cc8ed122c5ad9685dd58c11.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/efc981c9e4534651441b90a4b4945e055ad9688b050131.jpg",
       "roles": [
@@ -25556,7 +25556,7 @@
       "nativeName": "Thorne",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ma súng khế ước",
+      "title": "Hội ám hoàng\nTân liên hiệp",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dd8031b80a4fc5978cdd4886a65a6eb35f5070fd5d0221.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/02d261484bcffc9e2df47a9a0e9fa4995fbcbc6f479781.jpg",
       "roles": [
@@ -25625,7 +25625,7 @@
       "nativeName": "Toro",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ngưu ma vương",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ffd2c29391b67831e97a0b16534a65d45ef5921c2bcb41.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b7b9e1d6feade741ed789349815ddabc5ef592310c8611.jpg",
       "roles": [
@@ -25695,7 +25695,7 @@
       "nativeName": "Triệu Vân",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Kỵ sĩ rồng",
+      "title": "Vương quốc Rồng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d7088075d6e144e11f476782718320865d256521539c41.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6ee0ca6c7839effd7b244bbe29f50a9e5d256414a590a1.jpg",
       "roles": [
@@ -25764,7 +25764,7 @@
       "nativeName": "Tulen",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hoàng tử lôi quang",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/07210c9e529faa7766ba324bd86b75165a81722f3eab81.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/Tulen.jpg",
       "roles": [
@@ -25833,7 +25833,7 @@
       "nativeName": "Valhein",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Thợ săn quỷ",
+      "title": "Tân liên hiệp",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4b36c6e5e2d1ce9dd9e2841d2902043c5ee04efeb2f2d1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/83d9de6ce9963f9ea406db2edd81707f5ee04e75516431-1.jpg",
       "roles": [
@@ -25903,7 +25903,7 @@
       "nativeName": "Veera",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Nữ hoàng bóng đêm",
+      "title": "Vực hỗn mang\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/82a7e1d31f6b20d3faa502e1a215b76c6595119091e7a2-e1718879982854.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/82a7e1d31f6b20d3faa502e1a215b76c659511907dc242.jpg",
       "roles": [
@@ -25972,7 +25972,7 @@
       "nativeName": "Veres",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Huyết luyện xích",
+      "title": "Hội ám hoàng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/46c5f246040b9e750779aa41ffcbeaa15c3f06d63ce241.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c936a8d04e8d9b32b73311fa8ca6535f5c3f06ebd1a3d1.jpg",
       "roles": [
@@ -26042,7 +26042,7 @@
       "nativeName": "Violet",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tay súng quả cảm",
+      "title": "Tân liên hiệp",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f91d8c95b3b0c11c6fe5b8ac20e48cbd5d25650254d571.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ed92932b8d6258aec8ac2cf8fbe571675d2564bb257571.jpg",
       "roles": [
@@ -26111,7 +26111,7 @@
       "nativeName": "Volkath",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Chúa tể hắc ám",
+      "title": "Vực hỗn mang\nTháp quang minh (từng)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/219b09a656af5274629409109ea2802d5d9472fe58bd81.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16727f5198e91db68433cb19b8bacc785d9479be738231.jpg",
       "roles": [
@@ -26250,7 +26250,7 @@
       "nativeName": "Wisp",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hiểm họa bé bỏng",
+      "title": "Tân liên hiệp\nMildar",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f3a7fe63c79a26ea789064ea3361781f5aec0b6084aa01.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/71f565c806c353f86bd8f20476f7fdad5aec0b90eba101.jpg",
       "roles": [
@@ -26319,7 +26319,7 @@
       "nativeName": "Wonder Woman",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Chiến thần Amazon",
+      "title": "Không (bản quyền DC)",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/108ae03944a6aa1eb4313a2baa64efcd5a0e6c1551db11.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e0501e9f37b168c4782c85431ed330e95a0e6d4a2ecf31.jpg",
       "roles": [
@@ -26388,7 +26388,7 @@
       "nativeName": "Xeniel",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Sứ giả thần thánh",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a56369ce162e24700689527a54d89b755a179e8628f391.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/81f4a6d7c3f6bce399233e13f984bfe45a17a07e712b11.jpg",
       "roles": [
@@ -26457,7 +26457,7 @@
       "nativeName": "Y’bneth",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Đại thụ viễn cổ",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/173809566ede28d1fee0731e43a1912c5b98deb97c82f1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8276a829e1e1559b0a57f38ce7e1ac255b98deeacc49e1.jpg",
       "roles": [
@@ -26526,7 +26526,7 @@
       "nativeName": "Yan",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Kiếm họa Thiên Sơn",
+      "title": "Vương quốc Rồng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f9471319a98fac8dce266dc86cd1efea658d4042ae0051.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c981df9f322a34a4bc1ba3eaed5f1e1b658d4055d310e-2.jpg",
       "roles": [
@@ -26596,7 +26596,7 @@
       "nativeName": "Yena",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Vũ nữ bán nguyệt",
+      "title": "Đế quốc Helios",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/61fa157164bf9d99e65bf40b802fb5745cfe1cd72c4671.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/70ea305ed24716682532486c9625a8315cfe1cf6922681.jpg",
       "roles": [
@@ -26666,7 +26666,7 @@
       "nativeName": "Yorn",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Mũi tên mặt trời",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/44086d0bc26a170b21038a7cbf9413365c4938b95b2f91.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/212b5120d63099d26da82b8ff1ed11875c49389ad616a1.jpg",
       "roles": [
@@ -26735,7 +26735,7 @@
       "nativeName": "Yue",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ngọc Phiến công chúa",
+      "title": "Vương quốc Rồng",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3ee26051086fee856dc6df74811e9e35658d4142ce14c1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/Honeyview_8a768c6b749bbc7534111a8ad65ebe12658d4ab8e8a25.jpg",
       "roles": [
@@ -26805,7 +26805,7 @@
       "nativeName": "Zata",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Hoàng tử Dạ ưng",
+      "title": "Tháp quang minh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fcd5c439a7cc37896ab98d568b662bec5ec66637da75d1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/de6c9c3fd4c4a6faa9d49124d72d0a145ec66697a07151.jpg",
       "roles": [
@@ -26875,7 +26875,7 @@
       "nativeName": "Zephys",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Lãnh chúa bất tử",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/zephys-1.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/zephys.jpg",
       "roles": [
@@ -26944,7 +26944,7 @@
       "nativeName": "Zill",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Ma phong ba",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b1a6c37ad9558ac5767e25ded5b6fcf759966ca7c1d431.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/256b32f0089b83919788d8a4d0cf88cc59966ed3684ca1.jpg",
       "roles": [
@@ -27013,7 +27013,7 @@
       "nativeName": "Zip",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Tiểu quỷ quái",
+      "title": "Vực hỗn mang",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e0f8f382d1be41adc8947bf1b849479b5d3823c7418f71.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/608c1ed2a2d799a34dab477918c665565d3824106c1b51.jpg",
       "roles": [
@@ -27083,7 +27083,7 @@
       "nativeName": "Zuka",
       "game": "aov",
       "gameLabel": "Arena of Valor",
-      "title": "Đại sư gấu mèo",
+      "title": "Rừng nguyên sinh",
       "image": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d5166c51f37b444810f2ae3df056920d5c4938c59a4821.jpg",
       "battleImage": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ba9f847a4e2c11b8bb91aeb40dacb9865c4938a68a1261.jpg",
       "roles": [
@@ -59890,7 +59890,7 @@
           "id": "mlbb:guinevere:skill:0",
           "name": "Super Magic",
           "kind": "passive",
-          "description": "Guinevere deals 25% extra damage to airborne enemies and deals (+80% Total Physical Attack) (+60% Total Magic Power) Magic Damage with her Basic Attacks. Guinevere builds up Super Magic each time she deals damage and when she's fully charged, her next Basic Attack becomes guided, dealing 80 (+100% Total Physical Attack) (+90% Total Magic Power) Magic Damage on hit and restoring 80 (+8% of Guinevere's Lost HP) HP. Enemies hit by Guinevere's enhanced Basic Attack, Energy Wave, or Spatial Migration are marked for 5 seconds. Those with 3 marks will be knocked airborne when hit by her Violet Requiem.",
+          "description": "Guinevere deals 25% extra damage to airborne enemies and deals (+80% Total Physical Attack) (+60% Total Magic Power) Magic Damage with her Basic Attacks. Guinevere builds up Super Magic each time she deals damage and when she's fully charged, her next Basic Attack becomes guided, dealing 80 (+100% Total Physical Attack) (+90% Total Magic Power) Magic Damage on hit and restoring 40 (+3*Hero Level) (+8% of Guinevere's Lost HP) HP. Enemies hit by Guinevere's enhanced Basic Attack, Energy Wave, or Spatial Migration are marked for 5 seconds. Those with 3 marks will be knocked airborne when hit by her Violet Requiem.",
           "source": "MLBBDex / Mobile Legends Wiki"
         },
         {
